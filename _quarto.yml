@@ -57,5 +57,7 @@ filters:
   - filters/manuscript-options.lua
   - filters/back-matter.lua
   - filters/fit-tables.lua
+  - path: filters/turkish-suffix.lua # only active with `lang: tr`
+    at: post-quarto
   - path: filters/book-as-article.lua
     at: post-finalize

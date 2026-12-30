@@ -120,6 +120,23 @@ To leave out the number, write the heading as `# Appendix {.unnumbered}`.
 An unnumbered appendix cannot be referenced with `@sec-appendix`; write "see the Appendix" instead.
 For several appendices, add more `#` headings to the same file, or add more files to the list.
 
+### Articles in Turkish
+
+Write `lang: tr` in `_quarto.yml`.
+Quarto then prints "Tablo", "Şekil" and "Bölüm", and `filters/turkish-suffix.lua` corrects the case suffixes after cross-references.
+
+The right suffix depends on how the number is read: "Tablo 4'teki", but "Tablo 6'daki" and "Tablo 7'deki".
+Write any spelling of the suffix, e.g. `@tbl-name'deki` or `Tablo [-@tbl-name]'deki`.
+The filter keeps the case and changes the spelling to match the printed number, also when tables or sections move.
+
+- Supported suffixes: `'de`, `'deki`, `'dedir`, `'den`, `'in`, `'e`, `'i`, `'le` and all their spellings (`'ta`, `'nın`, `'ya`, `'yla`, ...).
+- Other suffixes, e.g. `'ünde`, are kept as typed and the render prints a warning.
+- Roman numerals (IEEE) and letters ("Ek A'da") work too.
+  A lone I, V or X is read as a number.
+- Only suffixes directly after a cross-reference are changed, not those after citations or numbers you typed yourself.
+- The readings of numbers and letters are in `filters/turkish-suffix-words.json`.
+- After changing the filter, run `python3 tests/turkish-suffix/run.py`.
+
 ## Journal settings
 
 Each profile lives in `_quarto-<profile>.yml`. Things you will typically change there:
@@ -154,6 +171,8 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 
 - `filters/back-matter.lua`: acknowledgements and funding for each journal.
 - `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
+- `filters/turkish-suffix.lua`: Turkish case suffixes after cross-references, only with `lang: tr`.
+  In PDF only LaTeX knows the numbers, so the filter writes a `\trsuffix` command that picks the suffix while compiling.
 - `filters/book-as-article.lua`: removes the LaTeX that Quarto adds for books, which would replace the journal's running heads and change spacing.
 - Book settings in `_quarto.yml` that keep the output an article: `top-level-division: section` (journal classes have no `\chapter`), `toc: false`, `crossref: chapters: false` ("Table 1" instead of "Table 2.1") and `papersize: ""` (the journal class decides).
 - `sections/_back-matter.qmd` is included by `sections/conclusion.qmd` instead of being listed in `chapters:`, because a listed file without its own `#` heading gets an empty numbered heading.
