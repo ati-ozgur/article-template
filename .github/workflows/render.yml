@@ -51,6 +51,6 @@ jobs:
           name: ${{ steps.meta.outputs.name }}
           if-no-files-found: error
           path: |
-            _output/${{ inputs.profile }}/article.pdf
-            _output/${{ inputs.profile }}/article.docx
+            _output/${{ inputs.profile }}/article*.pdf
+            _output/${{ inputs.profile }}/article*.docx
             _output/${{ inputs.profile }}/${{ inputs.profile }}-submission.zip

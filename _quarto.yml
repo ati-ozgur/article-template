@@ -5,7 +5,7 @@ project:
 
 book:
   title: "Example title here"
-  output-file: article # article.pdf, article.docx, article.tex
+  output-file: article # no extension; keep the "article" prefix, e.g. article-short-name
   chapters:
     - index.qmd # introduction; Quarto books require this file name
     - sections/related-works.qmd
@@ -56,5 +56,6 @@ doublespacing: true
 filters:
   - filters/manuscript-options.lua
   - filters/back-matter.lua
+  - filters/fit-tables.lua
   - path: filters/book-as-article.lua
     at: post-finalize

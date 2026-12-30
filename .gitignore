@@ -311,7 +311,7 @@ _output/
 !templates/word/*.docx
 
 **/*.quarto_ipynb
-/article.tex
+/article*.tex
 /ecrc.sty
 /elsarticle.cls
 /*.cls

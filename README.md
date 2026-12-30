@@ -40,7 +40,9 @@ It passes all its arguments on to `quarto preview`.
 
 Output goes to `_output/<profile>/` (git-ignored):
 
-- `article.pdf` or `article.docx`
+- `article.pdf` or `article.docx`.
+  To use another name, change `output-file:` in `_quarto.yml`, e.g. `article-short-name`.
+  Write no extension, and keep the `article` prefix: the GitHub workflow and `.gitignore` look for `article*`.
 - `submission/` and `<profile>-submission.zip`: everything a journal's submission
   system needs to compile the article: `article.tex`, the journal class and its
   companion files, images and `.bib` files. Built by `scripts/bundle-submission.py`.
@@ -69,6 +71,7 @@ Files starting with `_` are not listed there; another file includes them.
   `@eq-name`.
 - **Tables** written as Markdown work in both PDF and Word.
   <https://www.tablesgenerator.com/markdown_tables> converts Excel/CSV data.
+- **Wide or tall tables and figures** are shrunk to fit the page in PDF, see [Tables and figures that do not fit](#tables-and-figures-that-do-not-fit).
 - **Acknowledgements and funding** are written as `::: {.acknowledgements}` and
   `::: {.funding}` divs in `sections/_back-matter.qmd`, which `sections/conclusion.qmd` includes. Sage gets its own `acks` /
   `funding` environments, other journals an unnumbered section
@@ -76,6 +79,23 @@ Files starting with `_` are not listed there; another file includes them.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:
   `::: {.content-visible when-profile="sage"}` ... `:::`.
+
+### Tables and figures that do not fit
+
+In PDF output, `filters/fit-tables.lua` shrinks tables and figures that are wider than the text or taller than 80% of the page.
+Those that already fit keep their size, and Word output is not affected.
+
+- The filter applies only to tables and figures with a `#tbl-` or `#fig-` label.
+- Tables are not split across pages.
+  LaTeX may move them away from where you wrote them, so refer to them with `@tbl-name`.
+- **Long tables**: a table longer than a page would become too small to read.
+  Add the `.longtable` class to let it continue on the next page: `: Caption {#tbl-name .longtable}`.
+- **Overlapping columns**: if any row of a Markdown table is longer than 72 characters in the source, its columns get fixed widths and the text wraps.
+  This suits tables with long text, but in tables with many number columns the numbers can overlap.
+  Shorten the rows, or write `columns: 500` in `_quarto.yml`: columns then get their natural width and the table is shrunk to fit.
+  This setting affects all tables, so text in long cells no longer wraps.
+- Tables with merged cells or a footer row are not changed.
+- To turn it off, write `fit-tables: false` or `fit-figures: false` in `_quarto.yml`, or in `_quarto-<profile>.yml` for one journal.
 
 ### Adding an appendix
 
@@ -133,6 +153,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
   makes CSL citations work with classes that load natbib.
 
 - `filters/back-matter.lua`: acknowledgements and funding for each journal.
+- `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
 - `filters/book-as-article.lua`: removes the LaTeX that Quarto adds for books, which would replace the journal's running heads and change spacing.
 - Book settings in `_quarto.yml` that keep the output an article: `top-level-division: section` (journal classes have no `\chapter`), `toc: false`, `crossref: chapters: false` ("Table 1" instead of "Table 2.1") and `papersize: ""` (the journal class decides).
 - `sections/_back-matter.qmd` is included by `sections/conclusion.qmd` instead of being listed in `chapters:`, because a listed file without its own `#` heading gets an empty numbered heading.
