@@ -1,0 +1,9 @@
+# Conclusion {#sec-conclusion}
+
+Conclusion here.
+
+{{< lipsum 1 >}}
+
+<!-- Acknowledgements, funding: see filters/back-matter.lua.
+Included here because a chapter file without its own heading gets an empty numbered one. -->
+{{< include /sections/_back-matter.qmd >}}

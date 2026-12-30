@@ -20,7 +20,13 @@ Each target journal is a [project profile](https://quarto.org/docs/projects/prof
 ```bash
 quarto render                              # quick preview: plain PDF + Word
 quarto render --profile elsevier           # one journal profile
+quarto preview --profile elsevier          # live preview, renders again when you save
+python3 scripts/preview.py --profile elsevier   # same, also watches tables, abstract, ...
 ```
+
+`quarto preview` only watches the chapter files listed in `_quarto.yml`.
+`scripts/preview.py` runs `quarto preview` and also renders again when the abstract, authors, tables, images, `.bib` files or `sections/_*.qmd` files change.
+It passes all its arguments on to `quarto preview`.
 
 | Profile            | Output                                        | Citation style (CSL)          |
 |--------------------|-----------------------------------------------|-------------------------------|
@@ -43,29 +49,56 @@ Output goes to `_output/<profile>/` (git-ignored):
 
 | File / folder        | What goes in it                                                |
 |----------------------|----------------------------------------------------------------|
-| `article.qmd`        | Title, keywords and the list of included sections              |
+| `_quarto.yml`        | Title, keywords and the ordered list of sections (`chapters:`) |
+| `index.qmd`          | Introduction (Quarto books require this file name)             |
 | `abstract.yml`       | Abstract (Markdown, indented under `abstract: \|`)             |
 | `authors.yml`        | Authors and affiliations ([Quarto author schema](https://quarto.org/docs/journals/authors.html)) |
-| `sections/_*.qmd`    | One file per section (introduction, methods, ...)              |
+| `sections/*.qmd`     | One file per section (related works, methods, ...)             |
 | `tables/_*.qmd`      | Tables as Markdown pipe tables, one file per table             |
 | `images/`            | Figures                                                        |
 | `references/*.bib`   | BibTeX references                                              |
 
-Files starting with `_` are only included, never rendered on their own.
+The project is a [Quarto book](https://quarto.org/docs/books/) that is set up to render as a single article.
+To add, remove or reorder sections, edit the `chapters:` list in `_quarto.yml`.
+Each listed file must start with a `#` heading.
+Files starting with `_` are not listed there; another file includes them.
 
-- **Include** a file with `{{< include /sections/_methods.qmd >}}`. Paths start with `/`
+- **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`
   (the project root), also for images: `![Caption](/images/figure.png){#fig-name}`.
 - **Cite** with `[@key]`; **cross-reference** with `@fig-name`, `@tbl-name`, `@sec-name`,
   `@eq-name`.
 - **Tables** written as Markdown work in both PDF and Word.
   <https://www.tablesgenerator.com/markdown_tables> converts Excel/CSV data.
 - **Acknowledgements and funding** are written as `::: {.acknowledgements}` and
-  `::: {.funding}` divs in `sections/_back-matter.qmd`. Sage gets its own `acks` /
+  `::: {.funding}` divs in `sections/_back-matter.qmd`, which `sections/conclusion.qmd` includes. Sage gets its own `acks` /
   `funding` environments, other journals an unnumbered section
   (see `filters/back-matter.lua`).
-- **Appendices**: include `sections/_appendices.qmd` in `article.qmd`.
+- **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:
   `::: {.content-visible when-profile="sage"}` ... `:::`.
+
+### Adding an appendix
+
+1. Write the appendix in `sections/appendices.qmd`.
+   It already starts with the heading `# Appendix {#sec-appendix}`.
+2. In `_quarto.yml`, uncomment its line in the `chapters:` list:
+
+   ```yaml
+   book:
+     chapters:
+       # ... other sections ...
+       - sections/conclusion.qmd # also includes sections/_back-matter.qmd
+       - sections/appendices.qmd
+       - sections/references.qmd
+   ```
+
+3. Refer to it in the text with `@sec-appendix`, which prints e.g. "Section 7".
+
+The appendix appears after the acknowledgements and funding, and before the references.
+It is numbered like any other section (e.g. "7. Appendix"), not with a letter.
+To leave out the number, write the heading as `# Appendix {.unnumbered}`.
+An unnumbered appendix cannot be referenced with `@sec-appendix`; write "see the Appendix" instead.
+For several appendices, add more `#` headings to the same file, or add more files to the list.
 
 ## Journal settings
 
@@ -98,6 +131,11 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
   `authors.yml` to each class's author and affiliation commands.
 - `filters/manuscript-options.lua`: line numbers, double spacing, and a fix that
   makes CSL citations work with classes that load natbib.
+
+- `filters/back-matter.lua`: acknowledgements and funding for each journal.
+- `filters/book-as-article.lua`: removes the LaTeX that Quarto adds for books, which would replace the journal's running heads and change spacing.
+- Book settings in `_quarto.yml` that keep the output an article: `top-level-division: section` (journal classes have no `\chapter`), `toc: false`, `crossref: chapters: false` ("Table 1" instead of "Table 2.1") and `papersize: ""` (the journal class decides).
+- `sections/_back-matter.qmd` is included by `sections/conclusion.qmd` instead of being listed in `chapters:`, because a listed file without its own `#` heading gets an empty numbered heading.
 
 ### Adding a journal
 

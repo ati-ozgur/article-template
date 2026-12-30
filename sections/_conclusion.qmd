@@ -1,5 +1,0 @@
-# Conclusion {#sec-conclusion}
-
-Conclusion here.
-
-{{< lipsum 1 >}}
