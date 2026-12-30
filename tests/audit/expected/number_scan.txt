@@ -1,0 +1,14 @@
+NUMBER SCAN, written by code/audit/audit.py: numbers that no claim covers.
+
+NO SOURCE        not in any data file: add a claim, add it to CONSTANTS, or fix the text.
+looks like data  equals a number in a data file after rounding, perhaps from the wrong row:
+                 add a claim if it matters.
+constant         listed in CONSTANTS (not shown below).
+
+Not covered: 1 NO SOURCE, 1 looks like data, 0 constant
+
+===== NO SOURCE =====
+sections/results.qmd:9 [2] 123,4 :: …ltü düzeyinde aynıdır. Açıklanmayan bir sayı 123,4 burada durmaktadır. Eşik…
+
+===== looks like data =====
+sections/results.qmd:10 [2] 2,71 :: …adır. Eşik 50 m alınmıştır, medyan bir yerde 2,71 olmuştur. Tablo 1: Medya…

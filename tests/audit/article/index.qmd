@@ -1,0 +1,8 @@
+# Giriş {#sec-giris}
+
+İlk yöntem 1998 yılında önerilmiştir.
+Bu çalışmada yöntem A **%94,5**–99,0 başarı vermiştir (bkz. @sec-sonuc).
+
+# Abstract {.unnumbered}
+
+Method A succeeds in 94.5% to 99.0% of 12,765 runs.

@@ -1,0 +1,18 @@
+# Sonuçlar {#sec-sonuc}
+
+Toplam 12 765 koşu yapılmıştır.
+<!-- eski: yöntem A %11,1–22,2 başarı vermiştir -->
+Beklendiği gibi yöntem A %94,5–98,0 başarı vermiştir.
+Ortalama fark −7,3 puandır ve maliyet $7{,}4 \times 10^{9}$ işlemdir.
+Medyan hata @tbl-hata'de verilmiştir.
+Sıralama her gürültü düzeyinde aynıdır.
+Açıklanmayan bir sayı 123,4 burada durmaktadır.
+Eşik 50 m alınmıştır, medyan bir yerde 2,71 olmuştur.
+
+| Gürültü | Medyan |
+|:--------|:-------|
+| 0,25°   | 1,22   |
+| 0,5°    | 2,71   |
+| 1°      | 5,50   |
+
+: Medyan hata {#tbl-hata}

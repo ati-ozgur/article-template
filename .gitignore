@@ -312,6 +312,7 @@ _output/
 
 **/*.quarto_ipynb
 /article*.tex
+__pycache__/
 /ecrc.sty
 /elsarticle.cls
 /*.cls

@@ -1,0 +1,7 @@
+claims: 8, with problems: 4
+  K01: MISMATCH: sections/results.qmd:5 (section 2) text '98,0', data 99.04
+  K05: NOT FOUND: 0 matches in the text, at least 2 expected
+  P02: FALSE: A [1.2204, 2.7149, 5.4961], B [1.31, 2.6, 6.02]
+  K06: DATA ERROR: data/results.json: no value at 'success.C' (stopped at 'C')
+numbers not covered by a claim: 1 NO SOURCE, 1 looks like data, 0 constant
+written: code/audit/out/claim_table.md, number_scan.txt

@@ -1,0 +1,16 @@
+# Small Turkish article with planted errors, see ../run.py
+project:
+  type: book
+book:
+  title: Deneme
+  output-file: article
+  chapters:
+    - index.qmd
+    - sections/results.qmd
+    - sections/appendix.qmd
+metadata-files:
+  - abstract.yml
+lang: tr
+toc: false
+crossref:
+  chapters: false

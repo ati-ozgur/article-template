@@ -1,0 +1,7 @@
+# Used by code/audit/audit.py, not a journal profile: a plain Word file whose text is audited.
+project:
+  output-dir: _output/audit
+
+format:
+  docx:
+    number-sections: true

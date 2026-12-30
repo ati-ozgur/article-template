@@ -54,3 +54,7 @@ jobs:
             _output/${{ inputs.profile }}/article*.pdf
             _output/${{ inputs.profile }}/article*.docx
             _output/${{ inputs.profile }}/${{ inputs.profile }}-submission.zip
+
+      # After the upload, so that the files are available even if a claim fails.
+      - name: Check the numbers in the text against data/
+        run: python3 code/audit/audit.py --no-write

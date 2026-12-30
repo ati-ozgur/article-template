@@ -137,6 +137,74 @@ The filter keeps the case and changes the spelling to match the printed number, 
 - The readings of numbers and letters are in `filters/turkish-suffix-words.json`.
 - After changing the filter, run `python3 tests/turkish-suffix/run.py`.
 
+## Checking numbers against the data
+
+A result often appears several times: in the abstract, the results, the discussion and the conclusion.
+`code/audit/` checks that every copy still equals the value in `data/`.
+It is optional: without claims it only lists the numbers in the article.
+
+```bash
+python3 code/audit/audit.py            # check, and write code/audit/out/
+python3 code/audit/audit.py --strict   # also fail on numbers without a source
+```
+
+The article is rendered to Word first, so section and table numbers are Quarto's own.
+Every problem is reported with the source file and line, e.g. `K01: MISMATCH: sections/results.qmd:5 (section 2) text '98,0', data 99.04`.
+
+**Files you edit**
+
+| File                    | What goes in it                                              |
+|-------------------------|--------------------------------------------------------------|
+| `data/`                 | Results of your experiments (JSON, CSV or text)              |
+| `code/audit/sources.py` | Functions that read values from `data/`                      |
+| `code/audit/claims.py`  | What the article says about these values, and constants      |
+
+**Adding a claim**
+
+```python
+# sources.py
+def medians():
+    return C("errors.csv", "median")             # also: J() for JSON, V() and VA() for text files
+
+# claims.py
+S("K01", "Median error at three noise levels", "errors.csv", medians,
+  [(r"median error of " + en.D + ", " + en.D + " and " + en.D + " m", [0, 1, 2]),
+   (r"at 1 degree the median is " + en.D + " m", [2])],
+  at_least=3)                                    # number of copies in the article
+
+O("P01", "The error grows with noise", "errors.csv",
+  lambda: (medians() == sorted(medians()), f"medians {medians()}"),
+  [r"error increases with noise"])
+```
+
+- `S` checks numbers, `O` checks a statement without a number.
+- Write the text around the number in the pattern, not the number itself.
+  An old value is then found and reported.
+- `[0, 1, 2]` says which value of `medians()` each number must equal.
+  Rounding is allowed: `11.36` matches 11.3609.
+- Use `tr.D` for `12,5` and `en.D` for `12.5`.
+  `SD` also accepts a sign and `B` accepts `12 765`.
+- `at_least` makes the claim fail when a copy is reworded or deleted, so that text and claims change together.
+- Set `RESULT_FILES` in `claims.py` to your result files, without raw data.
+
+**Results**
+
+| Message         | Meaning                                                                 |
+|-----------------|-------------------------------------------------------------------------|
+| `MISMATCH`      | A number in the text differs from the data                              |
+| `NOT FOUND`     | Fewer copies than `at_least`: the text was reworded or deleted          |
+| `FALSE`         | The data does not support a statement                                   |
+| `DATA ERROR`    | The value is not in the data file                                       |
+| `CLAIM ERROR`   | A mistake in the claim itself                                           |
+| `NO SOURCE`     | No claim covers this number and it is not in a result file              |
+| `looks like data` | No claim covers this number, but a result file contains an equal one  |
+
+Fix a failing claim in the text or in the pattern; do not raise `tol` or lower `at_least` without a reason.
+Commit `code/audit/out/`: the diff then shows which claims changed.
+After changing the audit itself, run `python3 tests/audit/run.py`.
+
+The audit does not check numbers inside images, and it reads the Word version: letters or Roman numerals that a journal class uses for sections and tables are not seen.
+
 ## Journal settings
 
 Each profile lives in `_quarto-<profile>.yml`. Things you will typically change there:
@@ -189,7 +257,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 
 *Actions → Render article → Run workflow*, pick a profile. The workflow renders only
 that profile and uploads an artifact `<profile>-<commit>` with the PDF/DOCX and the
-submission zip. When you fork the repository you can render your article on GitHub
+submission zip. It then checks the numbers in the text; the run fails if a claim fails, but the files are still uploaded. When you fork the repository you can render your article on GitHub
 without installing anything.
 
 ## Customizing Word output
