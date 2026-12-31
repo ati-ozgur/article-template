@@ -8,6 +8,21 @@ local function str(v)
   return s
 end
 
+-- Elsevier's logos are not part of the template. Without them the title page has no logos.
+local LOGOS = { "elsevier-logo-3p.pdf", "SDlogo-3p.pdf" }
+local NO_LOGOS = [[
+\makeatletter
+\def\elslogo{}
+\def\sdlogo{}
+\def\reprintline{\parbox[t]{\@tempdima}{\centering\mbox{\footnotesize\@journalname~xx~(xxxx)~xxx-xxx}}}
+\makeatother]]
+
+local function exists(name)
+  local file = io.open(quarto.utils.resolve_path(name), "rb")
+  if file then file:close() end
+  return file ~= nil
+end
+
 function Meta(meta)
   if not quarto.doc.is_format("latex") then
     return meta
@@ -15,11 +30,20 @@ function Meta(meta)
 
   -- files needed by ecrc.sty (copied next to the generated .tex)
   quarto.doc.add_format_resource("ecrc.sty")
-  quarto.doc.add_format_resource("elsevier-logo-3p.pdf")
-  quarto.doc.add_format_resource("SDlogo-3p.pdf")
+  local has_logos = exists(LOGOS[1]) and exists(LOGOS[2])
+  if has_logos then
+    for _, logo in ipairs(LOGOS) do
+      quarto.doc.add_format_resource(logo)
+    end
+  else
+    quarto.log.warning("elsevier-crc: rendering without Elsevier's logos, see article/README.md")
+  end
 
   local crc = meta["crc"] or {}
   local lines = { "\\usepackage{ecrc}" }
+  if not has_logos then
+    table.insert(lines, NO_LOGOS)
+  end
   local function add(cmd, value)
     if value ~= nil then
       table.insert(lines, "\\" .. cmd .. "{" .. value .. "}")

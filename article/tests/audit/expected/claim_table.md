@@ -1,6 +1,6 @@
 # Claim table
 
-Written by `python3 code/audit/audit.py`, do not edit.
+Written by `python3 scripts/audit/audit.py`, do not edit.
 When a value changes, every place listed for its claim must change.
 
 8 claims, 4 with problems.

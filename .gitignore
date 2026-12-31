@@ -303,17 +303,30 @@ TSWLatexianTemp*
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
 
-## Quarto
-/.quarto/
+## Quarto (the project is in article/)
+.quarto/
 _output/
 *_files/
-*.docx
-!templates/word/*.docx
-
 **/*.quarto_ipynb
-/article*.tex
+# Word files are ignored, except the reference document with the Word styles
+*.docx
+!/article/templates/word/*.docx
+# PDF files are ignored (see the first lines), except figures of the article
+!/article/images/**/*.pdf
+# LaTeX files that Quarto writes or copies next to _quarto.yml
+/article/article*.tex
+/article/*.cls
+/article/*.clo
+/article/*.sty
+
+## Python
 __pycache__/
-/ecrc.sty
-/elsarticle.cls
-/*.cls
-/*.clo
+.venv/
+
+## Raw and generated data: often large, and code/ creates it again
+/data/*
+!/data/README.md
+
+## Reviews and responses are confidential: only the blank templates are tracked.
+## In a private repository you can delete the next line.
+/submissions/*/

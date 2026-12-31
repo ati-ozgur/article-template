@@ -1,0 +1,11 @@
+# Dependencies of the code in this folder. The examples need only Python itself.
+# Add a package with uv (https://docs.astral.sh/uv/): uv add --project code numpy
+[project]
+name = "article-code"
+version = "0.1.0"
+description = "Experiments of the article"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false

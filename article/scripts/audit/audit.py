@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Check the numbers in the article against the data files.
 
-    python3 code/audit/audit.py                 # render, check, write code/audit/out/
-    python3 code/audit/audit.py --no-write      # only print the result (used on GitHub)
-    python3 code/audit/audit.py --docx old.docx # check an older Word file, write nothing
+    python3 scripts/audit/audit.py                 # render, check, write scripts/audit/out/
+    python3 scripts/audit/audit.py --no-write      # only print the result (used on GitHub)
+    python3 scripts/audit/audit.py --docx old.docx # check an older Word file, write nothing
 
 Outputs:
-    code/audit/out/claim_table.md    every claim, its data file, all its places, its status
-    code/audit/out/number_scan.txt   numbers that no claim covers
+    scripts/audit/out/claim_table.md    every claim, its data file, all its places, its status
+    scripts/audit/out/number_scan.txt   numbers that no claim covers
 
 Exit code 1 if a claim fails. Numbers without a source are listed but do not fail the audit;
 use --strict to fail on them too.
@@ -164,7 +164,7 @@ def claim_table(results: list[dict], article: Text) -> str:
     failed = sum(bool(r["errors"]) for r in results)
     lines = [
         "# Claim table", "",
-        "Written by `python3 code/audit/audit.py`, do not edit.",
+        "Written by `python3 scripts/audit/audit.py`, do not edit.",
         "When a value changes, every place listed for its claim must change.", "",
         f"{len(results)} claims, {failed} with problems.", "",
         "| Id | Claim | Data file | Places in the text | Status |", "|---|---|---|---|---|",
@@ -183,7 +183,7 @@ def claim_table(results: list[dict], article: Text) -> str:
 
 def scan_report(rows: list[tuple], counts: Counter) -> str:
     lines = [
-        "NUMBER SCAN, written by code/audit/audit.py: numbers that no claim covers.", "",
+        "NUMBER SCAN, written by scripts/audit/audit.py: numbers that no claim covers.", "",
         "NO SOURCE        not in any data file: add a claim, add it to CONSTANTS, or fix the text.",
         "looks like data  equals a number in a data file after rounding, perhaps from the wrong row:",
         "                 add a claim if it matters.",
@@ -205,7 +205,7 @@ def summary(counts: Counter) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the numbers in the article against the data files.")
     parser.add_argument("--docx", type=Path, help="check this Word file instead of the current article")
-    parser.add_argument("--no-write", action="store_true", help="do not write code/audit/out/")
+    parser.add_argument("--no-write", action="store_true", help="do not write scripts/audit/out/")
     parser.add_argument("--strict", action="store_true", help="also fail on numbers without a source")
     options = parser.parse_args()
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test code/audit: run it on the small article in tests/audit/article and variations of it.
+"""Test scripts/audit: run it on the small article in tests/audit/article and variations of it.
 
     python3 tests/audit/run.py            # compare with tests/audit/expected
     python3 tests/audit/run.py --update   # write tests/audit/expected again, then review the diff
@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROOT / "code" / "audit"))
+sys.path.insert(0, str(ROOT / "scripts" / "audit"))
 
 from registry import en, tr  # noqa: E402
 
@@ -29,7 +29,7 @@ class Project:
         self.folder = folder
         shutil.copytree(HERE / "article", folder)
         for name in ("audit.py", "registry.py", "text.py"):
-            shutil.copy(ROOT / "code" / "audit" / name, folder / "code" / "audit")
+            shutil.copy(ROOT / "scripts" / "audit" / name, folder / "scripts" / "audit")
         shutil.copy(ROOT / "_quarto-audit.yml", folder)
 
     def replace(self, name: str, old: str, new: str) -> None:
@@ -41,13 +41,13 @@ class Project:
     def correct(self) -> "Project":
         """Remove the planted errors."""
         self.replace("sections/results.qmd", "98,0", "99,0")
-        claims = self.folder / "code/audit/claims.py"
+        claims = self.folder / "scripts/audit/claims.py"
         kept = claims.read_text(encoding="utf-8").split("# a copy is missing")[0]
         claims.write_text(kept, encoding="utf-8")
         return self
 
     def audit(self, *options: str) -> tuple[int, str]:
-        run = subprocess.run([sys.executable, "code/audit/audit.py", *options], cwd=self.folder,
+        run = subprocess.run([sys.executable, "scripts/audit/audit.py", *options], cwd=self.folder,
                              capture_output=True, text=True)
         return run.returncode, run.stdout + run.stderr
 
@@ -60,7 +60,7 @@ def planted_errors(p: Project) -> list[str]:
     code, output = p.audit()
     results = {"console.txt": output}
     for name in ("claim_table.md", "number_scan.txt"):
-        results[name] = (p.folder / "code/audit/out" / name).read_text(encoding="utf-8")
+        results[name] = (p.folder / "scripts/audit/out" / name).read_text(encoding="utf-8")
     problems = expect(code == 1, "exit code must be 1", output)
     for name, text in results.items():
         expected = HERE / "expected" / name
@@ -93,10 +93,10 @@ def reworded_sentence(p: Project) -> list[str]:
 
 
 def no_claims(p: Project) -> list[str]:
-    shutil.copy(ROOT / "code/audit/claims.py", p.folder / "code/audit/claims.py")
-    shutil.copy(ROOT / "code/audit/sources.py", p.folder / "code/audit/sources.py")
-    if "\nS(" in (ROOT / "code/audit/claims.py").read_text(encoding="utf-8"):
-        (p.folder / "code/audit/claims.py").write_text(
+    shutil.copy(ROOT / "scripts/audit/claims.py", p.folder / "scripts/audit/claims.py")
+    shutil.copy(ROOT / "scripts/audit/sources.py", p.folder / "scripts/audit/sources.py")
+    if "\nS(" in (ROOT / "scripts/audit/claims.py").read_text(encoding="utf-8"):
+        (p.folder / "scripts/audit/claims.py").write_text(
             "CONSTANTS, RESULT_FILES, HISTORY_SECTIONS, SECTION_LANGUAGES = [], [], [], {}\n", encoding="utf-8")
     code, output = p.audit()
     return expect(code == 0 and "claims: 0" in output and " 0 NO SOURCE" not in output,
@@ -105,9 +105,9 @@ def no_claims(p: Project) -> list[str]:
 
 def registry_mistakes(p: Project) -> list[str]:
     p.correct()
-    with open(p.folder / "code/audit/sources.py", "a", encoding="utf-8") as f:
+    with open(p.folder / "scripts/audit/sources.py", "a", encoding="utf-8") as f:
         f.write("\n\ndef runs():\n    return [12765]\n")
-    with open(p.folder / "code/audit/claims.py", "a", encoding="utf-8") as f:
+    with open(p.folder / "scripts/audit/claims.py", "a", encoding="utf-8") as f:
         f.write('\n\ndef helper():\n    return 1\n\n\nS("K02", "Same id", "", runs, [r"Toplam " + tr.B])\n')
     code, output = p.audit()
     wanted = ["defined twice in sources.py: runs", "function in claims.py, move it to sources.py: helper",

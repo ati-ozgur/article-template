@@ -1,0 +1,12 @@
+# Fills the "Cite this repository" button on GitHub.
+# This describes the template: change it to your own article or code.
+cff-version: 1.2.0
+message: "If you use this template, please cite it as below."
+title: "Journal article template (Quarto)"
+type: software
+authors:
+  - family-names: Özgür
+    given-names: Atilla
+    orcid: "https://orcid.org/0000-0002-8897-9350"
+repository-code: "https://github.com/ati-ozgur/article-template"
+license: Apache-2.0

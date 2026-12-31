@@ -1,0 +1,9 @@
+<!-- Written by code/run_experiment.py, do not edit. -->
+
+| Noise level | Median error | Maximum error |
+|---:|---:|---:|
+| 0.5 | 0.030 | 0.130 |
+| 1.0 | 0.058 | 0.329 |
+| 2.0 | 0.125 | 0.359 |
+
+: Error of the fitted slope {#tbl-slope-errors}

@@ -9,7 +9,7 @@ from registry import O, S, en, tr  # noqa: F401
 from sources import *  # noqa: F401,F403
 
 # Numbers that are part of the design, not results: S and O are not needed for them.
-CONSTANTS: list[float] = []
+CONSTANTS: list[float] = [100, 20]  # datasets per noise level, points per dataset
 
 # Files in data/ that the number scan compares with. List only files with results: a large file
 # with raw data contains nearly every number, and then everything "looks like data".
@@ -22,11 +22,15 @@ HISTORY_SECTIONS: list[str] = []
 SECTION_LANGUAGES: dict[str, str] = {}
 
 # ---------------------------------------------------------------- 4 Experimental results
-# S("K01", "Median error at 0.25, 0.5 and 1 degree", "errors.csv", medians,
-#   [(r"median error of " + en.D + ", " + en.D + " and " + en.D + " m", [0, 1, 2]),
-#    (r"at 1 degree the median is " + en.D + " m", [2])],
-#   at_least=3)
-#
-# O("P01", "The error grows with noise", "errors.csv",
-#   lambda: (medians() == sorted(medians()), f"medians {medians()}"),
-#   [r"error increases with noise"])
+# Claims of the example results. Replace them with your own.
+S("K01", "Median slope error at the three noise levels", "slope-errors.csv", slope_medians,
+  [r"median slope error is " + en.D + ", " + en.D + " and " + en.D
+   + " at noise levels of " + en.D + ", " + en.D + " and " + en.D])
+
+S("K02", "Table of slope errors", "slope-errors.csv", slope_errors,
+  [r"\| " + en.D + r" \| " + en.D + r" \| " + en.D + r" \|"],
+  at_least=3, by_row=True)
+
+O("P01", "The error grows with the noise", "slope-errors.csv",
+  lambda: (slope_medians()[:3] == sorted(slope_medians()[:3]), f"medians {slope_medians()[:3]}"),
+  [r"error increases with the noise"])

@@ -2,7 +2,7 @@ name: Render article
 
 # Run from the Actions tab: "Render article" -> "Run workflow" -> pick a profile.
 # Renders only that profile and uploads the PDF/DOCX and the submission zip.
-# To add a journal: create _quarto-<name>.yml and add <name> to the options below.
+# To add a journal: create article/_quarto-<name>.yml and add <name> to the options below.
 
 on:
   workflow_dispatch:
@@ -27,6 +27,9 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: article # the Quarto project; does not apply to `uses:` steps
     env:
       PROFILE: ${{ inputs.profile }}
     steps:
@@ -51,10 +54,10 @@ jobs:
           name: ${{ steps.meta.outputs.name }}
           if-no-files-found: error
           path: |
-            _output/${{ inputs.profile }}/article*.pdf
-            _output/${{ inputs.profile }}/article*.docx
-            _output/${{ inputs.profile }}/${{ inputs.profile }}-submission.zip
+            article/_output/${{ inputs.profile }}/article*.pdf
+            article/_output/${{ inputs.profile }}/article*.docx
+            article/_output/${{ inputs.profile }}/${{ inputs.profile }}-submission.zip
 
       # After the upload, so that the files are available even if a claim fails.
-      - name: Check the numbers in the text against data/
-        run: python3 code/audit/audit.py --no-write
+      - name: Check the numbers in the text against article/data/
+        run: python3 scripts/audit/audit.py --no-write

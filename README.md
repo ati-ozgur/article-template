@@ -1,295 +1,60 @@
-# Journal article template (Quarto)
+# Journal article template
 
-Write your article once in Markdown and render it in the format of the journal you
-submit to: Elsevier, Springer, IEEE, Sage, or Word.
-Changing journal is a single command; authors, affiliations and references are
-written only once.
+A GitHub template for a research article: the text, the code behind it, and the letters to the journal.
+The article is written once in Markdown with [Quarto](https://quarto.org/) and rendered in the format of the journal you submit to: Elsevier, Springer, IEEE, Sage, or Word.
 
-This is a [Quarto project](https://quarto.org/docs/projects/quarto-projects.html).
-Each target journal is a [project profile](https://quarto.org/docs/projects/profiles.html).
+## Folders
 
-## Requirements
+| Folder         | What goes in it                                                                     |
+|----------------|-------------------------------------------------------------------------------------|
+| `article/`     | The article: text, tables, figures, references and journal formats ([guide](article/README.md)) |
+| `article/data/` | Small result files that the article cites                                          |
+| `code/`        | Experiments, with a small working example ([guide](code/README.md))                 |
+| `data/`        | Raw and generated data, not tracked by git ([guide](data/README.md))                |
+| `submissions/` | Cover letter and response to reviewers ([guide](submissions/README.md))             |
 
-- [Quarto](https://quarto.org/docs/get-started/) (tested with 1.11.9)
-- A LaTeX distribution for PDF output. The simplest is TinyTeX:
-  `quarto install tinytex` (missing LaTeX packages are installed automatically).
-- Python 3 (used by the submission bundle script)
+The results flow in one direction:
 
-## Rendering
-
-```bash
-quarto render                              # quick preview: plain PDF + Word
-quarto render --profile elsevier           # one journal profile
-quarto preview --profile elsevier          # live preview, renders again when you save
-python3 scripts/preview.py --profile elsevier   # same, also watches tables, abstract, ...
+```text
+code/generate_synthetic_data.py → data/ → code/run_experiment.py → article/data/ and article/tables/ → article
 ```
 
-`quarto preview` only watches the chapter files listed in `_quarto.yml`.
-`scripts/preview.py` runs `quarto preview` and also renders again when the abstract, authors, tables, images, `.bib` files or `sections/_*.qmd` files change.
-It passes all its arguments on to `quarto preview`.
+`article/scripts/audit/audit.py` then checks that the numbers in the text equal the values in `article/data/`.
 
-| Profile            | Output                                        | Citation style (CSL)          |
-|--------------------|-----------------------------------------------|-------------------------------|
-| `elsevier`         | Elsevier journals (elsarticle)                | Elsevier numeric, with titles |
-| `elsevier-crc`     | Elsevier CRC, e.g. Procedia (elsarticle + ecrc) | Elsevier numeric, with titles |
-| `springer-nature`  | Springer Nature journals (sn-jnl)             | Springer basic, brackets      |
-| `springer-svjour3` | Older Springer journals (svjour3)             | Springer basic, brackets      |
-| `ieee`             | IEEE journals / conferences (IEEEtran)        | IEEE                          |
-| `sage`             | Sage journals (sagej)                         | Sage Vancouver                |
-| `docx`             | Word manuscript (`templates/word/reference.docx`) | IEEE                      |
+## Quick start
 
-Output goes to `_output/<profile>/` (git-ignored):
+1. Click *Use this template* on GitHub and clone your new repository.
+2. Install [Quarto](https://quarto.org/docs/get-started/), Python 3.10 or newer, and LaTeX for PDF output (`quarto install tinytex`).
+3. Run the example and render the article:
 
-- `article.pdf` or `article.docx`.
-  To use another name, change `output-file:` in `_quarto.yml`, e.g. `article-short-name`.
-  Write no extension, and keep the `article` prefix: the GitHub workflow and `.gitignore` look for `article*`.
-- `submission/` and `<profile>-submission.zip`: everything a journal's submission
-  system needs to compile the article: `article.tex`, the journal class and its
-  companion files, images and `.bib` files. Built by `scripts/bundle-submission.py`.
-
-## Writing the article
-
-| File / folder        | What goes in it                                                |
-|----------------------|----------------------------------------------------------------|
-| `_quarto.yml`        | Title, keywords and the ordered list of sections (`chapters:`) |
-| `index.qmd`          | Introduction (Quarto books require this file name)             |
-| `abstract.yml`       | Abstract (Markdown, indented under `abstract: \|`)             |
-| `authors.yml`        | Authors and affiliations ([Quarto author schema](https://quarto.org/docs/journals/authors.html)) |
-| `sections/*.qmd`     | One file per section (related works, methods, ...)             |
-| `tables/_*.qmd`      | Tables as Markdown pipe tables, one file per table             |
-| `images/`            | Figures                                                        |
-| `references/*.bib`   | BibTeX references                                              |
-
-The project is a [Quarto book](https://quarto.org/docs/books/) that is set up to render as a single article.
-To add, remove or reorder sections, edit the `chapters:` list in `_quarto.yml`.
-Each listed file must start with a `#` heading.
-Files starting with `_` are not listed there; another file includes them.
-
-- **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`
-  (the project root), also for images: `![Caption](/images/figure.png){#fig-name}`.
-- **Cite** with `[@key]`; **cross-reference** with `@fig-name`, `@tbl-name`, `@sec-name`,
-  `@eq-name`.
-- **Tables** written as Markdown work in both PDF and Word.
-  <https://www.tablesgenerator.com/markdown_tables> converts Excel/CSV data.
-- **Wide or tall tables and figures** are shrunk to fit the page in PDF, see [Tables and figures that do not fit](#tables-and-figures-that-do-not-fit).
-- **Acknowledgements and funding** are written as `::: {.acknowledgements}` and
-  `::: {.funding}` divs in `sections/_back-matter.qmd`, which `sections/conclusion.qmd` includes. Sage gets its own `acks` /
-  `funding` environments, other journals an unnumbered section
-  (see `filters/back-matter.lua`).
-- **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
-- **Raw LaTeX** for one journal only:
-  `::: {.content-visible when-profile="sage"}` ... `:::`.
-
-### Tables and figures that do not fit
-
-In PDF output, `filters/fit-tables.lua` shrinks tables and figures that are wider than the text or taller than 80% of the page.
-Those that already fit keep their size, and Word output is not affected.
-
-- The filter applies only to tables and figures with a `#tbl-` or `#fig-` label.
-- Tables are not split across pages.
-  LaTeX may move them away from where you wrote them, so refer to them with `@tbl-name`.
-- **Long tables**: a table longer than a page would become too small to read.
-  Add the `.longtable` class to let it continue on the next page: `: Caption {#tbl-name .longtable}`.
-- **Overlapping columns**: if any row of a Markdown table is longer than 72 characters in the source, its columns get fixed widths and the text wraps.
-  This suits tables with long text, but in tables with many number columns the numbers can overlap.
-  Shorten the rows, or write `columns: 500` in `_quarto.yml`: columns then get their natural width and the table is shrunk to fit.
-  This setting affects all tables, so text in long cells no longer wraps.
-- Tables with merged cells or a footer row are not changed.
-- To turn it off, write `fit-tables: false` or `fit-figures: false` in `_quarto.yml`, or in `_quarto-<profile>.yml` for one journal.
-
-### Adding an appendix
-
-1. Write the appendix in `sections/appendices.qmd`.
-   It already starts with the heading `# Appendix {#sec-appendix}`.
-2. In `_quarto.yml`, uncomment its line in the `chapters:` list:
-
-   ```yaml
-   book:
-     chapters:
-       # ... other sections ...
-       - sections/conclusion.qmd # also includes sections/_back-matter.qmd
-       - sections/appendices.qmd
-       - sections/references.qmd
+   ```bash
+   python3 code/generate_synthetic_data.py
+   python3 code/run_experiment.py
+   cd article
+   quarto render --profile elsevier
+   python3 scripts/audit/audit.py
    ```
 
-3. Refer to it in the text with `@sec-appendix`, which prints e.g. "Section 7".
+The output is in `article/_output/elsevier/`.
+You can also render on GitHub without installing anything: *Actions → Render article → Run workflow*.
 
-The appendix appears after the acknowledgements and funding, and before the references.
-It is numbered like any other section (e.g. "7. Appendix"), not with a letter.
-To leave out the number, write the heading as `# Appendix {.unnumbered}`.
-An unnumbered appendix cannot be referenced with `@sec-appendix`; write "see the Appendix" instead.
-For several appendices, add more `#` headings to the same file, or add more files to the list.
+## Make it yours
 
-### Articles in Turkish
+- [ ] Title and keywords in `article/_quarto.yml`, and `article/authors.yml` and `article/abstract.yml`.
+- [ ] `CITATION.cff`: it describes this template until you change it.
+- [ ] `LICENSE`: see [License](#license).
+- [ ] This `README.md`.
+- [ ] Replace the example:
+  - the scripts in `code/`
+  - `article/data/slope-errors.csv` and `article/tables/_table-slope-errors.qmd`
+  - the example text in `article/sections/_datasets.qmd` and `article/sections/experimental-results.qmd`
+  - the claims in `article/scripts/audit/claims.py` and their functions in `sources.py`
 
-Write `lang: tr` in `_quarto.yml`.
-Quarto then prints "Tablo", "Şekil" and "Bölüm", and `filters/turkish-suffix.lua` corrects the case suffixes after cross-references.
+## License
 
-The right suffix depends on how the number is read: "Tablo 4'teki", but "Tablo 6'daki" and "Tablo 7'deki".
-Write any spelling of the suffix, e.g. `@tbl-name'deki` or `Tablo [-@tbl-name]'deki`.
-The filter keeps the case and changes the spelling to match the printed number, also when tables or sections move.
-
-- Supported suffixes: `'de`, `'deki`, `'dedir`, `'den`, `'in`, `'e`, `'i`, `'le` and all their spellings (`'ta`, `'nın`, `'ya`, `'yla`, ...).
-- Other suffixes, e.g. `'ünde`, are kept as typed and the render prints a warning.
-- Roman numerals (IEEE) and letters ("Ek A'da") work too.
-  A lone I, V or X is read as a number.
-- Only suffixes directly after a cross-reference are changed, not those after citations or numbers you typed yourself.
-- The readings of numbers and letters are in `filters/turkish-suffix-words.json`.
-- After changing the filter, run `python3 tests/turkish-suffix/run.py`.
-
-## Checking numbers against the data
-
-A result often appears several times: in the abstract, the results, the discussion and the conclusion.
-`code/audit/` checks that every copy still equals the value in `data/`.
-It is optional: without claims it only lists the numbers in the article.
-
-```bash
-python3 code/audit/audit.py            # check, and write code/audit/out/
-python3 code/audit/audit.py --strict   # also fail on numbers without a source
-```
-
-The article is rendered to Word first, so section and table numbers are Quarto's own.
-Every problem is reported with the source file and line, e.g. `K01: MISMATCH: sections/results.qmd:5 (section 2) text '98,0', data 99.04`.
-
-**Files you edit**
-
-| File                    | What goes in it                                              |
-|-------------------------|--------------------------------------------------------------|
-| `data/`                 | Results of your experiments (JSON, CSV or text)              |
-| `code/audit/sources.py` | Functions that read values from `data/`                      |
-| `code/audit/claims.py`  | What the article says about these values, and constants      |
-
-**Adding a claim**
-
-```python
-# sources.py
-def medians():
-    return C("errors.csv", "median")             # also: J() for JSON, V() and VA() for text files
-
-# claims.py
-S("K01", "Median error at three noise levels", "errors.csv", medians,
-  [(r"median error of " + en.D + ", " + en.D + " and " + en.D + " m", [0, 1, 2]),
-   (r"at 1 degree the median is " + en.D + " m", [2])],
-  at_least=3)                                    # number of copies in the article
-
-O("P01", "The error grows with noise", "errors.csv",
-  lambda: (medians() == sorted(medians()), f"medians {medians()}"),
-  [r"error increases with noise"])
-```
-
-- `S` checks numbers, `O` checks a statement without a number.
-- Write the text around the number in the pattern, not the number itself.
-  An old value is then found and reported.
-- `[0, 1, 2]` says which value of `medians()` each number must equal.
-  Rounding is allowed: `11.36` matches 11.3609.
-- Use `tr.D` for `12,5` and `en.D` for `12.5`.
-  `SD` also accepts a sign and `B` accepts `12 765`.
-- `at_least` makes the claim fail when a copy is reworded or deleted, so that text and claims change together.
-- Set `RESULT_FILES` in `claims.py` to your result files, without raw data.
-
-**Results**
-
-| Message         | Meaning                                                                 |
-|-----------------|-------------------------------------------------------------------------|
-| `MISMATCH`      | A number in the text differs from the data                              |
-| `NOT FOUND`     | Fewer copies than `at_least`: the text was reworded or deleted          |
-| `FALSE`         | The data does not support a statement                                   |
-| `DATA ERROR`    | The value is not in the data file                                       |
-| `CLAIM ERROR`   | A mistake in the claim itself                                           |
-| `NO SOURCE`     | No claim covers this number and it is not in a result file              |
-| `looks like data` | No claim covers this number, but a result file contains an equal one  |
-
-Fix a failing claim in the text or in the pattern; do not raise `tol` or lower `at_least` without a reason.
-Commit `code/audit/out/`: the diff then shows which claims changed.
-After changing the audit itself, run `python3 tests/audit/run.py`.
-
-The audit does not check numbers inside images, and it reads the Word version: letters or Roman numerals that a journal class uses for sections and tables are not seen.
-
-## Journal settings
-
-Each profile lives in `_quarto-<profile>.yml`. Things you will typically change there:
-
-- `_quarto-elsevier.yml`: `journal:` name, `formatting` (preprint / review /
-  doubleblind), `model` (1p / 3p / 5p). See the
-  [extension options](https://github.com/quarto-journals/elsevier#options).
-- `_quarto-elsevier-crc.yml`: `crc:` journal id, name, volume, running author,
-  conference heading, copyright line.
-- `_quarto-ieee.yml`, `_quarto-springer-nature.yml`, `_quarto-springer-svjour3.yml`,
-  `_quarto-sage.yml`: `classoption` of the journal class (e.g. IEEE `journal`,
-  sn-jnl `sn-mathphys-num`, svjour3 `twocolumn`); Sage also has `sage:` running
-  head and volume year.
-- `csl:` the citation style. Find a journal's style at <https://www.zotero.org/styles>
-  and put the `.csl` file in `csl/`.
-
-Shared settings are in `_quarto.yml`. Line numbers and double spacing are on for
-all LaTeX profiles; turn them off with `linenumbers: false` / `doublespacing: false`.
-
-Always check your journal's latest author guidelines. If the publisher updates its
-LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
-
-### How it works
-
-- `_extensions/quarto-journals/elsevier/`: the official
-  [Elsevier extension](https://github.com/quarto-journals/elsevier).
-- `_extensions/elsevier-crc/`, `ieee/`, `springer-nature/`, `springer-svjour3/`,
-  `sage/`: local extensions with the journal class and template partials that map
-  `authors.yml` to each class's author and affiliation commands.
-- `filters/manuscript-options.lua`: line numbers, double spacing, and a fix that
-  makes CSL citations work with classes that load natbib.
-
-- `filters/back-matter.lua`: acknowledgements and funding for each journal.
-- `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
-- `filters/turkish-suffix.lua`: Turkish case suffixes after cross-references, only with `lang: tr`.
-  In PDF only LaTeX knows the numbers, so the filter writes a `\trsuffix` command that picks the suffix while compiling.
-- `filters/book-as-article.lua`: removes the LaTeX that Quarto adds for books, which would replace the journal's running heads and change spacing.
-- Book settings in `_quarto.yml` that keep the output an article: `top-level-division: section` (journal classes have no `\chapter`), `toc: false`, `crossref: chapters: false` ("Table 1" instead of "Table 2.1") and `papersize: ""` (the journal class decides).
-- `sections/_back-matter.qmd` is included by `sections/conclusion.qmd` instead of being listed in `chapters:`, because a listed file without its own `#` heading gets an empty numbered heading.
-
-### Adding a journal
-
-1. Create an extension in `_extensions/<name>/` with an `_extension.yml`, the class
-   file and `partials/title.tex` / `partials/before-body.tex` (copy one of the
-   existing ones, e.g. `_extensions/sage/`).
-2. Create `_quarto-<name>.yml` with `format: <name>-pdf:` and a `csl:`.
-3. Add `<name>` to the profile list in `.github/workflows/render.yml`.
-
-## GitHub Actions
-
-*Actions → Render article → Run workflow*, pick a profile. The workflow renders only
-that profile and uploads an artifact `<profile>-<commit>` with the PDF/DOCX and the
-submission zip. It then checks the numbers in the text; the run fails if a claim fails, but the files are still uploaded. When you fork the repository you can render your article on GitHub
-without installing anything.
-
-## Customizing Word output
-
-`quarto render --profile docx` uses `templates/word/reference.docx` for all Word styling.
-By default it has Times New Roman 12 pt, double-spaced body text and abstract
-(tables, tight lists, captions and references stay single spaced), A4 pages and
-continuous line numbers.
-
-**Remove line numbers**
-
-- In Word: open `templates/word/reference.docx`, *Layout → Line Numbers → None*, save.
-- Or: delete the `<w:lnNumType .../>` line from `SECTPR` in
-  `templates/word/make-reference-docx.py` and run
-  `python3 templates/word/make-reference-docx.py`.
-
-**Remove double spacing**
-
-- In Word: open `templates/word/reference.docx`, modify the *Body Text* and *Abstract*
-  styles (*Format → Paragraph → Line spacing: Single*), save.
-- Or: change `w:line="480"` to `w:line="240"` in `DOUBLE` in
-  `templates/word/make-reference-docx.py` and re-run it.
-
-**Use a journal's own Word template**
-
-Copy `_quarto-docx.yml` to `_quarto-docx-<journal>.yml`, set `reference-doc:` to the
-journal's `.docx` template and `csl:` to its citation style
-(<https://www.zotero.org/styles>), then `quarto render --profile docx-<journal>`.
-Quarto takes only the styles (and page setup) from the template, so the journal's
-template should use Word's built-in style names (Title, Heading 1, Body Text, ...).
-To render it on GitHub, also add `docx-<journal>` to the profile list in
-`.github/workflows/render.yml`.
+The template is licensed under the [Apache License 2.0](LICENSE).
+The journal classes and citation styles in `article/_extensions/` and `article/csl/` keep their own licenses.
+Choose a license for your own text, data and code; your journal may have rules about the text.
 
 ## Issues
 
