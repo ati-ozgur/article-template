@@ -74,8 +74,7 @@ Files starting with `_` are not listed there; another file includes them.
 
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`
   (the project root), also for images: `![Caption](/images/figure.png){#fig-name}`.
-- **Cite** with `[@key]`; **cross-reference** with `@fig-name`, `@tbl-name`, `@sec-name`,
-  `@eq-name`.
+- **Cite** with `[@key]`, see [References](#references) for the format of the keys; **cross-reference** with `@fig-name`, `@tbl-name`, `@sec-name`, `@eq-name`.
 - **Tables** written as Markdown work in both PDF and Word.
   <https://www.tablesgenerator.com/markdown_tables> converts Excel/CSV data.
 - **Wide or tall tables and figures** are shrunk to fit the page in PDF, see [Tables and figures that do not fit](#tables-and-figures-that-do-not-fit).
@@ -86,6 +85,20 @@ Files starting with `_` are not listed there; another file includes them.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:
   `::: {.content-visible when-profile="sage"}` ... `:::`.
+
+### References
+
+BibTeX keys follow the [JabRef](https://www.jabref.org/) citation key pattern `[auth][year][veryshorttitle]`: last name of the first author, year, and first significant word of the title.
+For example, `Swales2014Create` is "Create a research space (CARS) model of research introductions" by Swales, 2014.
+
+The pattern is saved in each `.bib` file in `references/`, so JabRef uses it when you generate keys there.
+If you add a new `.bib` file, copy this line to its end:
+
+```bibtex
+@Comment{jabref-meta: keypatterndefault:[auth][year][veryshorttitle];}
+```
+
+If you change a key that is already cited, also change it in the text.
 
 ### Figures
 

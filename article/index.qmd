@@ -20,7 +20,7 @@ We suggest to follow the CARS model of Swales [@Swales2014Create] in introductio
   - **Step 1B:** Announcing Present Research
 
 It is good practice to cite your target journal in present research.
-For example @Dalkilic2025 did XYZ.
+For example @Dalkilic2025Comparison did XYZ.
 Citing at least 3-5 recent articles (last 5 years) from your target journal prevents desk reject from most journals.
 
 
