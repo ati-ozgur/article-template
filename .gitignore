@@ -308,11 +308,9 @@ TSWLatexianTemp*
 _output/
 *_files/
 **/*.quarto_ipynb
-# Word files are ignored, except the reference document with the Word styles
+# Word and PDF files are generated and ignored, except the reference document with the Word styles
 *.docx
 !/article/templates/word/*.docx
-# PDF files are ignored (see the first lines), except figures of the article
-!/article/images/**/*.pdf
 # LaTeX files that Quarto writes or copies next to _quarto.yml
 /article/article*.tex
 /article/*.cls
@@ -326,7 +324,3 @@ __pycache__/
 ## Raw and generated data: often large, and code/ creates it again
 /data/*
 !/data/README.md
-
-## Reviews and responses are confidential: only the blank templates are tracked.
-## In a private repository you can delete the next line.
-/submissions/*/
