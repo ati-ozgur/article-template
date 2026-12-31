@@ -16,3 +16,20 @@ from Excel or CSV data.
 Figures are written as Markdown images with a label, see @fig-example.
 
 ![Example logo](/images/latex-logo.png){#fig-example width=40%}
+
+Diagrams can be written as text with [Mermaid](https://quarto.org/docs/authoring/diagrams.html), see @fig-ga-flow.
+
+```{mermaid}
+%%| label: fig-ga-flow
+%%| fig-cap: "Example GA flow"
+%%| fig-width: 2.6
+flowchart TD
+  A([Start]) --> B[Create initial population]
+  B --> C[Evaluate fitness]
+  C --> D{Stop?}
+  D -- No --> E[Selection]
+  E --> F[Crossover]
+  F --> G[Mutation]
+  G --> C
+  D -- Yes --> H([Return best solution])
+```

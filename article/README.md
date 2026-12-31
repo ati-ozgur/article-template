@@ -17,6 +17,8 @@ Each target journal is a [project profile](https://quarto.org/docs/projects/prof
 - A LaTeX distribution for PDF output. The simplest is TinyTeX:
   `quarto install tinytex` (missing LaTeX packages are installed automatically).
 - Python 3.10 or newer (used by the submission bundle script and the audit)
+- Chrome or Chromium, only for Mermaid diagrams: Quarto uses it to turn them into images.
+  Without one, run `quarto install chrome-headless-shell`.
 
 ## Rendering
 
@@ -84,6 +86,16 @@ Files starting with `_` are not listed there; another file includes them.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:
   `::: {.content-visible when-profile="sage"}` ... `:::`.
+
+### Figures
+
+- **Images** go in `images/`.
+  PNG works in both PDF and Word output; Word may not show PDF figures.
+- **PDF figures** are ignored by git, like all PDF files, because scripts normally create them.
+  The GitHub workflow does not run these scripts, so it needs the figures in the repository.
+  Add a PDF figure with `git add -f images/figure.pdf`.
+- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/methods.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
+  Set the size with `%%| fig-width:` (in inches).
 
 ### Tables and figures that do not fit
 
