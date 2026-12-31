@@ -1,7 +1,6 @@
 # Introduction {#sec-introduction}
 
 We suggest to follow the CARS model of Swales [@Swales2014Create] in introductions.
-See more information in the `references` folder of the GitHub repository.
 
 - **Move 1:** Establishing a Territory
   - **Step 1:** Claiming Centrality
