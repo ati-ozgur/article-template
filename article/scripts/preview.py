@@ -22,6 +22,7 @@ TRIGGER = ROOT / "index.qmd"
 PATTERNS = [
     "abstract.yml",
     "authors.yml",
+    "double-blind-authors.yml",
     "sections/**/_*.qmd",
     "tables/**/*.qmd",
     "images/**/*",

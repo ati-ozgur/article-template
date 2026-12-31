@@ -6,3 +6,12 @@ Acknowledgements here. We thank the anonymous reviewers for their helpful commen
 Funding statement here. This research received no specific grant from any funding agency
 in the public, commercial, or not-for-profit sectors.
 :::
+
+<!-- Declaration of AI use, in the wording of Elsevier's guides. Remove the comment marks to use it,
+and only after all authors have read, checked and edited the article.
+
+::: {.ai-declaration}
+During the preparation of this work the authors used [tool] in order to [reason].
+After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+:::
+-->

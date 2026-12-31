@@ -9,7 +9,7 @@ After `quarto render --profile <p>` this creates
 PDF profiles bundle: article.tex (kept by keep-tex), the journal class and its
 companion files (.clo/.sty/logos from the class's extension folder), local style
 packages used by the .tex (e.g. ecrc.sty), the images referenced by
-\\includegraphics, the .bib files, and the rendered PDF.
+\\includegraphics, the .bib files if the .tex reads them, and the rendered PDF.
 Word profiles bundle the rendered .docx.
 
 Run by Quarto (see `post-render` in _quarto.yml); it reads the QUARTO_PROJECT_* variables.
@@ -62,8 +62,11 @@ def latex_files_needed(root: Path, tex: str) -> list[tuple[Path, str]]:
         else:
             print(f"  warning: image not found: {rel}")
 
-    for bib in sorted((root / "references").glob("*.bib")):
-        needed.append((bib, f"references/{bib.name}"))
+    # With citeproc the finished reference list is in the .tex file. The .bib files would only
+    # show the reviewers entries that the article does not cite, e.g. the authors' own papers.
+    if re.search(r"^\s*\\(bibliography|addbibresource)\b", tex, re.M):
+        for bib in sorted((root / "references").glob("*.bib")):
+            needed.append((bib, f"references/{bib.name}"))
 
     return needed
 

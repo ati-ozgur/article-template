@@ -1,3 +1,10 @@
-# Appendix {#sec-appendix}
+# Title of the appendix {#sec-appendix}
+
+<!-- Elsevier: start the table numbers again, so that the first table is Table A.1. -->
+```{=latex}
+\makeatletter
+\@ifclassloaded{elsarticle}{\setcounter{table}{0}\def\theHtable{A.\arabic{table}}}{}
+\makeatother
+```
 
 Appendix content here.

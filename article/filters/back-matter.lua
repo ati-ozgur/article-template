@@ -8,13 +8,20 @@
 --   This work was supported by ...
 --   :::
 --
+--   ::: {.ai-declaration}
+--   During the preparation of this work the authors used ...
+--   :::
+--
 -- Sage (sagej.cls) gets its own environments (\begin{acks}, \begin{funding}),
--- which add the heading themselves. Every other profile (LaTeX or Word) gets an
+-- which add the heading themselves, except for the AI declaration. Every other profile (LaTeX or Word) gets an
 -- unnumbered section heading followed by the text.
 
 local sections = {
   acknowledgements = { title = "Acknowledgements", sage = "acks" },
   funding = { title = "Funding", sage = "funding" },
+  ["ai-declaration"] = {
+    title = "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process",
+  },
 }
 
 local documentclass = ""
@@ -28,7 +35,7 @@ end
 local function div(el)
   for class, spec in pairs(sections) do
     if el.classes:includes(class) then
-      if quarto.doc.is_format("latex") and documentclass == "sagej" then
+      if spec.sage and quarto.doc.is_format("latex") and documentclass == "sagej" then
         local blocks = pandoc.List({ pandoc.RawBlock("latex", "\\begin{" .. spec.sage .. "}") })
         blocks:extend(el.content)
         blocks:insert(pandoc.RawBlock("latex", "\\end{" .. spec.sage .. "}"))

@@ -1,0 +1,20 @@
+# Unknown authors for double-blind review, same structure as authors.yml.
+# To use it, change `authors.yml` to `double-blind-authors.yml` under metadata-files in
+# _quarto.yml. Change it back for the title page and the accepted version.
+# List only one of the two files.
+
+author:
+  - name: Unknown Author
+    email: unknown@example.com
+    corresponding: true
+    affiliations:
+      - ref: inst1
+
+affiliations:
+  - id: inst1
+    name: Unknown Institution
+    department: Unknown Department
+    address: Unknown Address
+    city: Unknown City
+    postal-code: "00000"
+    country: Unknown Country

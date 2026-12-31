@@ -51,7 +51,7 @@ Output goes to `_output/<profile>/` (git-ignored):
   Write no extension, and keep the `article` prefix: the GitHub workflow and `.gitignore` look for `article*`.
 - `submission/` and `<profile>-submission.zip`: everything a journal's submission
   system needs to compile the article: `article.tex`, the journal class and its
-  companion files, images and `.bib` files. Built by `scripts/bundle-submission.py`.
+  companion files, images, and the `.bib` files if the `.tex` file reads them. Built by `scripts/bundle-submission.py`.
 
 ## Writing the article
 
@@ -61,6 +61,7 @@ Output goes to `_output/<profile>/` (git-ignored):
 | `index.qmd`          | Introduction (Quarto books require this file name)             |
 | `abstract.yml`       | Abstract (Markdown, indented under `abstract: \|`)             |
 | `authors.yml`        | Authors and affiliations ([Quarto author schema](https://quarto.org/docs/journals/authors.html)) |
+| `double-blind-authors.yml` | Unknown authors for double-blind review; `_quarto.yml` lists this file or `authors.yml` |
 | `sections/*.qmd`     | One file per section (related works, methods, ...)             |
 | `tables/_*.qmd`      | Tables as Markdown pipe tables, one file per table             |
 | `images/`            | Figures                                                        |
@@ -82,6 +83,8 @@ Files starting with `_` are not listed there; another file includes them.
   `::: {.funding}` divs in `sections/_back-matter.qmd`, which `sections/conclusion.qmd` includes. Sage gets its own `acks` /
   `funding` environments, other journals an unnumbered section
   (see `filters/back-matter.lua`).
+- **Declaration of AI use** is a `::: {.ai-declaration}` div in the same file, commented out by default.
+  The filter adds the heading that Elsevier journals ask for; other journals may want another title.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:
   `::: {.content-visible when-profile="sage"}` ... `:::`.
@@ -127,28 +130,51 @@ Those that already fit keep their size, and Word output is not affected.
 - Tables with merged cells or a footer row are not changed.
 - To turn it off, write `fit-tables: false` or `fit-figures: false` in `_quarto.yml`, or in `_quarto-<profile>.yml` for one journal.
 
+### Double-blind review
+
+1. In `_quarto.yml`, change `authors.yml` to `double-blind-authors.yml` under `metadata-files:`.
+2. Check the text for sentences that show who you are: your own software, your institution, links to your repositories, "in our earlier work", acknowledgements and funding.
+   Cite your own papers in the third person.
+3. Leave `running-head` (Sage) and `running-author` (Elsevier CRC) empty.
+4. Render, then search the text and the properties of the PDF for your names:
+
+   ```bash
+   pdftotext _output/elsevier/article.pdf - | grep -i -E "surname|institution|software"
+   pdfinfo _output/elsevier/article.pdf | grep Author
+   grep -rliE "surname|institution|software" _output/elsevier/submission
+   ```
+
+5. Tell the editor in the cover letter what you left out and why.
+
+After acceptance, change the file back to `authors.yml` and put back everything you left out.
+Keep a list of these places while you remove them.
+
 ### Adding an appendix
 
-1. Write the appendix in `sections/appendices.qmd`.
-   It already starts with the heading `# Appendix {#sec-appendix}`.
-2. In `_quarto.yml`, uncomment its line in the `chapters:` list:
+1. Write the appendix in `sections/appendices.qmd`, with a title as its `#` heading.
+2. In `_quarto.yml`, uncomment `appendices:` and its file.
+   It comes after the `chapters:` list, not inside it:
 
    ```yaml
    book:
      chapters:
-       # ... other sections ...
-       - sections/conclusion.qmd # also includes sections/_back-matter.qmd
-       - sections/appendices.qmd
+       # ... all sections ...
        - sections/references.qmd
+     appendices:
+       - sections/appendices.qmd
    ```
 
-3. Refer to it in the text with `@sec-appendix`, which prints e.g. "Section 7".
+3. Refer to its tables in the text, e.g. "`@tbl-name` in the appendix".
+   Avoid `@sec-appendix`: with Elsevier it prints "Section Appendix A".
 
-The appendix appears after the acknowledgements and funding, and before the references.
-It is numbered like any other section (e.g. "7. Appendix"), not with a letter.
-To leave out the number, write the heading as `# Appendix {.unnumbered}`.
-An unnumbered appendix cannot be referenced with `@sec-appendix`; write "see the Appendix" instead.
-For several appendices, add more `#` headings to the same file, or add more files to the list.
+The appendix appears after the references and is numbered with a letter.
+With Elsevier its tables are numbered "Table A.1", which the LaTeX block at the top of `sections/appendices.qmd` takes care of.
+In the other formats the table numbers continue from the article.
+To keep a table below the heading of the appendix, add `tbl-pos="h!"` to its label: `{#tbl-name tbl-pos="h!"}`.
+
+For several appendices, write each one in its own file and list the files under `appendices:`.
+With two `#` headings in one file, Word calls both of them "Appendix A".
+Copy the LaTeX block to each new file and change the `A` in `\theHtable` to `B`, `C` and so on.
 
 ### Articles in Turkish
 
@@ -270,7 +296,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 - `filters/manuscript-options.lua`: line numbers, double spacing, and a fix that
   makes CSL citations work with classes that load natbib.
 
-- `filters/back-matter.lua`: acknowledgements and funding for each journal.
+- `filters/back-matter.lua`: acknowledgements, funding and the declaration of AI use for each journal.
 - `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
 - `filters/turkish-suffix.lua`: Turkish case suffixes after cross-references, only with `lang: tr`.
   In PDF only LaTeX knows the numbers, so the filter writes a `\trsuffix` command that picks the suffix while compiling.
