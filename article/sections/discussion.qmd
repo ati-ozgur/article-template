@@ -1,5 +1,26 @@
 # Discussion {#sec-discussion}
 
+::: {.advice-en}
+Explain what the results mean.
+The Results section says what you found; this section says why, and why it matters.
+
+1. **Main finding**: answer the question of the Introduction in one or two sentences.
+   Do not repeat all the numbers.
+2. **Explanation**: why does your algorithm work better, or not better, than the baseline?
+   Say which explanations you tested, and which are only possible reasons ("this may be because ...").
+3. **Comparison with the literature**: do your results agree with the articles in Related Works?
+   If not, what could be the reason?
+4. **Unexpected and bad results**: on which instances did the algorithm fail?
+   Reviewers see these anyway, and an honest explanation makes the article stronger.
+5. **Practical meaning**: who can use this, and what does it cost, e.g. in run time?
+6. **Limitations**: what could make your conclusions wrong, or limit them to your data?
+   For example: only synthetic data, few or small instances, little tuning of the baseline, simplified assumptions.
+   Explain the effect of each limitation on the results, not only its name.
+
+Do not show new results here.
+Do not claim more than you tested: results on 12 instances of one problem do not show that an algorithm is better in general.
+:::
+
 Discussion here.
 
 {{< lipsum 1 >}}
