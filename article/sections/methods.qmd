@@ -5,7 +5,7 @@
 ::: {.advice-en}
 This section explains how you solved the problem, with enough detail that others can repeat your work.
 Describe what you did and why, but give no results here.
-Each subsection has its own file in `sections/methods/`.
+Each subsection has its own file in `sections/methods/`, and the subsections of one method, e.g. a genetic algorithm, are in their own folder there.
 
 **Tables:** put each table in its own file in `tables/`, like the example below, and include it with the `include` shortcode.
 The table label and its filename should be the same, as in @tbl-templates.
@@ -13,7 +13,7 @@ Write tables as Markdown pipe tables so that they work in both PDF and Word outp
 You can use <https://www.tablesgenerator.com/markdown_tables> to generate Markdown tables from Excel or CSV data.
 
 **Figures** are written as Markdown images with a label, see @fig-example.
-Diagrams can be written as text with [Mermaid](https://quarto.org/docs/authoring/diagrams.html), see the example in `sections/background.qmd`.
+Diagrams can be written as text with [Mermaid](https://quarto.org/docs/authoring/diagrams.html), see the example in `sections/methods/genetic-algorithm/_background.qmd`.
 Refer to every table and figure in the text.
 :::
 
@@ -29,8 +29,5 @@ Refer to every table and figure in the text.
 
 {{< include /sections/methods/_baseline-algorithm.qmd >}}
 
-{{< include /sections/methods/_genome.qmd >}}
-
-{{< include /sections/methods/_fitness.qmd >}}
-
-{{< include /sections/methods/_operators.qmd >}}
+<!-- Your method: keep its line. -->
+{{< include /sections/methods/genetic-algorithm/_methods.qmd >}}

@@ -1,0 +1,13 @@
+::: {.advice-en}
+**Parameters of a genetic algorithm**, as an example table:
+
+| Parameter             | Value                |
+|-----------------------|----------------------|
+| Population size       | *your value*         |
+| Generations           | *your value*         |
+| Crossover probability | *your value*         |
+| Mutation probability  | *your value*         |
+| Elitism               | *your value*         |
+| Runs per instance     | *your value*         |
+
+:::

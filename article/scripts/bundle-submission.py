@@ -74,16 +74,28 @@ def latex_files_needed(root: Path, tex: str) -> list[tuple[Path, str]]:
     return needed
 
 
+def used_files(root: Path) -> list[Path]:
+    """abstract.yml, the sections in the chapters list of _quarto.yml, and the files that they include."""
+    config = (root / "_quarto.yml").read_text(encoding="utf-8")
+    queue = [root / "abstract.yml"]
+    queue += [root / name for name in re.findall(r"^\s*-\s*([\w./-]+\.qmd)\b", config, re.M)]
+    files = []
+    while queue:
+        path = queue.pop(0)
+        if path in files or not path.exists():
+            continue
+        files.append(path)
+        # an include in a comment is turned off
+        text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+        for name in re.findall(r"\{\{<\s*include\s+(\S+)\s*>\}\}", text):
+            queue.append(root / name.lstrip("/") if name.startswith("/") else path.parent / name)
+    return sorted(files)
+
+
 def report_advice(root: Path) -> None:
     """List the advice left in the text. Journal profiles remove it, so the section may be empty."""
-    files = [root / "abstract.yml", root / "index.qmd", *sorted((root / "sections").rglob("*.qmd"))]
-    config = (root / "_quarto.yml").read_text(encoding="utf-8")
     left = []
-    for path in files:
-        # files without "_" are listed in _quarto.yml: skip those that are turned off, e.g. background.qmd
-        name = path.relative_to(root).as_posix()
-        if not path.name.startswith("_") and not re.search(rf"^\s*-\s*{re.escape(name)}\b", config, re.M):
-            continue
+    for path in used_files(root):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if re.match(r"\s*:{3,}\s*(\{[^}]*\.)?advice", line):
                 left.append(f"{path.relative_to(root)}:{number}")

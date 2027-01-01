@@ -1,0 +1,7 @@
+<!-- The subsections of a genetic algorithm. To leave one out, delete its line here and its file. -->
+
+{{< include /sections/methods/genetic-algorithm/_genome.qmd >}}
+
+{{< include /sections/methods/genetic-algorithm/_fitness.qmd >}}
+
+{{< include /sections/methods/genetic-algorithm/_operators.qmd >}}

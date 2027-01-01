@@ -82,6 +82,20 @@ Large sections are split into one file per subsection: `sections/methods.qmd` in
 To leave out a subsection, delete its `include` line and its file.
 To add one, write a new file that starts with a `##` heading and include it.
 
+#### Choosing the method
+
+What belongs to one method only is in its own folder, e.g. `sections/methods/genetic-algorithm/`.
+Three lines include it:
+
+| File with the line                     | Includes from the folder of the method |
+|----------------------------------------|----------------------------------------|
+| `sections/background.qmd`              | `_background.qmd`                      |
+| `sections/methods.qmd`                 | `_methods.qmd`, which includes the subsections |
+| `sections/results/_experimental-setup.qmd` | `_parameters.qmd`                  |
+
+Delete the line of a method that you do not use, or turn it off with a comment on the same line: `<!-- {{< include /file.qmd >}} -->`.
+Do not put it in a comment of several lines: Quarto still includes the file there.
+
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`
   (the project root), also for images: `![Caption](/images/figure.png){#fig-name}`.
 - **Cite** with `[@key]`, see [References](#references) for the format of the keys; **cross-reference** with `@fig-name`, `@tbl-name`, `@sec-name`, `@eq-name`.
@@ -142,7 +156,7 @@ If you change a key that is already cited, also change it in the text.
 - **PDF figures** are ignored by git, like all PDF files, because scripts normally create them.
   The GitHub workflow does not run these scripts, so it needs the figures in the repository.
   Add a PDF figure with `git add -f images/figure.pdf`.
-- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/background.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
+- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/methods/genetic-algorithm/_background.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
   Set the size with `%%| fig-width:` (in inches).
 
 ### Tables and figures that do not fit
