@@ -35,6 +35,11 @@ The sections of the template fit into this structure:
 
 [Tools](docs/tools.en.md) explains JabRef for references, Tables Generator for tables and Mermaid for diagrams, also [in Turkish](docs/tools.tr.md).
 
+## AI tools
+
+[AGENTS.md](AGENTS.md) contains rules for AI tools that work in this repository, e.g. not to invent references or results.
+[Using AI tools](docs/ai-usage.en.md) explains which tools read it, how to declare AI use and what to check, also [in Turkish](docs/ai-usage.tr.md).
+
 ## Folders
 
 | Folder         | What goes in it                                                                     |
@@ -43,7 +48,7 @@ The sections of the template fit into this structure:
 | `article/data/` | Small result files that the article cites                                          |
 | `code/`        | Experiments, with a small working example ([guide](code/README.md))                 |
 | `data/`        | Raw and generated data, not tracked by git ([guide](data/README.md))                |
-| `docs/`        | Pages about scientific articles, journals, IMRaD, plagiarism and tools, for the website and this README; not needed for your article |
+| `docs/`        | Pages about scientific articles, journals, IMRaD, plagiarism, AI use and tools, for the website and this README; not needed for your article |
 | `submissions/` | Cover letter and response to reviewers ([guide](submissions/README.md))             |
 
 The results flow in one direction:

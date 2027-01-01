@@ -78,7 +78,7 @@ Asıl cümle ve kaynağı bu örnek için uydurulmuştur.
 
 - **Kendi eski metniniz**: aynı çalışmayı iki kez yayımlamayın.
   Makaleniz tezinizden veya bir bildirinizden çıkıyorsa ona atıf yapın ve derginin kurallarını kontrol edin.
-- **Yapay zeka araçları** başkalarının metnini size söylemeden tekrarlayabilir ve kaynak uydurabilir.
+- **[Yapay zeka araçları](ai-usage.tr.md)** başkalarının metnini size söylemeden tekrarlayabilir ve kaynak uydurabilir.
   Her cümleden siz sorumlusunuz.
   [Derginin yapay zeka politikasına](journal-profiling.tr.md) uyun ve her kaynağı kontrol edin, örneğin [JabRef](tools.tr.md) ile.
 - **Şekiller**: bir şekli yeniden kullanmak için atıf çoğu zaman yetmez.

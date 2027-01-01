@@ -45,6 +45,7 @@ PAGES = {
     "journal-profiling": ("Journal profiling", "Does the journal fit your article, and what are its rules?"),
     "imrad": ("IMRaD", "The structure of a research article, with figures."),
     "plagiarism": ("Plagiarism", "What it is, how to avoid it, and why stock sentences are allowed."),
+    "ai-usage": ("Using AI tools", "How to declare AI use, what to check, and the rules for AI tools."),
     "tools": ("Tools", "JabRef for references, Tables Generator for tables, Mermaid for diagrams."),
 }
 LANGUAGES = {"en": "English", "tr": "Türkçe"}
@@ -55,6 +56,7 @@ TURKISH = {
     "journal-profiling": ("Dergi profili çıkarma", "Dergi makalenize uygun mu ve kuralları neler?"),
     "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
     "plagiarism": ("İntihal", "Nedir, nasıl kaçınılır ve kalıp cümleler neden serbesttir."),
+    "ai-usage": ("Yapay zeka araçlarını kullanma", "Kullanımın beyanı, neler kontrol edilmeli ve araçlar için kurallar."),
     "tools": ("Araçlar", "Kaynaklar için JabRef, tablolar için Tables Generator, diyagramlar için Mermaid."),
     "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
     "machine-learning": ("Makine öğrenmesi", "Veri hazırlama, doğrulama, model ve eğitim."),

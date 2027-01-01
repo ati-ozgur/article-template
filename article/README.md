@@ -121,7 +121,7 @@ The methods that you do not use are hidden, so you can keep or delete their bloc
   `filters/back-matter.lua` adds the headings in the wording of Elsevier; other journals may want other titles.
   Sage has its own environments for competing interests, acknowledgements and funding.
 - **Declaration of AI use** is a `::: {.ai-declaration}` div in the same file, on by default.
-  Fill in the tools and the reasons, or delete it if no AI tool was used.
+  Fill in the tools and the reasons from the first week, whenever you use a tool for something new, or delete it if no AI tool was used.
   The filter adds the heading that Elsevier journals ask for; other journals may want another title.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:

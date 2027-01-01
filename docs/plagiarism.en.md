@@ -77,7 +77,7 @@ The original sentence and its source are invented for this example.
 
 - **Your own earlier text**: do not publish the same work twice.
   If your article comes from your thesis or a conference paper, cite it, and check the rules of the journal.
-- **AI tools** can repeat the text of others without telling you, and can invent references.
+- **[AI tools](ai-usage.en.md)** can repeat the text of others without telling you, and can invent references.
   You are responsible for every sentence.
   Follow the [AI policy of the journal](journal-profiling.en.md), and check every reference, e.g. with [JabRef](tools.en.md).
 - **Figures**: a citation is often not enough to reuse a figure.

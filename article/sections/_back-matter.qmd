@@ -33,6 +33,9 @@ in the public, commercial, or not-for-profit sectors.
 :::
 
 <!-- Declaration of AI use, in the wording of Elsevier's guides. Name every tool and what it was used for.
+Start in the first week: when you use an AI tool for something new, add it here at once. At the end you will not remember it.
+Example: the authors used Claude in order to improve the English and debug the code, and ChatGPT in order to find search words.
+Before you submit, check the AI policy of your journal: some want other words or another place.
 It is true only after all authors have read, checked and edited the article.
 Delete it only if no AI tool was used. -->
 ::: {.ai-declaration}
