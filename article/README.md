@@ -74,6 +74,7 @@ Output goes to `_output/<profile>/` (git-ignored):
 The project is a [Quarto book](https://quarto.org/docs/books/) that is set up to render as a single article.
 To add, remove or reorder sections, edit the `chapters:` list in `_quarto.yml`.
 Each listed file must start with a `#` heading.
+`sections/background.qmd` is optional and off by default: uncomment it in the list to use it.
 Files starting with `_` are not listed there; another file includes them.
 
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`

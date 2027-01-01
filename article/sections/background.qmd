@@ -1,0 +1,23 @@
+# Background {#sec-background}
+
+::: {.advice-en}
+This section is optional.
+Use it only if readers of your target journal need this knowledge to understand the rest of the article.
+
+- **Journal about your application**, e.g. logistics or health: explain the basics of genetic algorithms briefly, because many readers do not know them.
+- **Journal about evolutionary computation**: do not explain genetic algorithms.
+  Explain the application if it is not well known.
+
+Look at the recent articles that you found in your target journal: do they have such a section, and what do they explain there?
+
+- Explain only what you use later in the article.
+- Keep it short, and cite a book or a review article for the details.
+- Write it in your own words.
+  Textbook text that is copied, or only slightly changed, is plagiarism.
+- Work of others on the **same problem** belongs in the Related Works section, not here.
+- Your own choices, e.g. your crossover operator, belong in the Methods section.
+:::
+
+Background here.
+
+{{< lipsum 1 >}}

@@ -1,0 +1,45 @@
+# Problem Definition {#sec-problem-definition}
+
+::: {.advice-en}
+Define the problem here, not your solution.
+A reader should be able to solve the problem with a completely different algorithm after reading this section.
+Do not mention chromosomes, populations or other parts of your algorithm; they belong in the Methods section.
+
+Write these parts, in this order:
+
+1. **The problem in words.**
+   Who has this problem, what is decided, and what makes one solution better than another?
+2. **A small example** that the reader can solve by hand, with its best solution.
+   A figure often helps.
+3. **Notation**: sets, parameters (known values) and decision variables (what is decided).
+   Use a table if there are more than a few symbols, and give every symbol only one meaning in the whole article.
+4. **Objective function and constraints** as numbered equations.
+   Explain each equation in one sentence.
+5. **Assumptions**: what you simplified, and why this is acceptable.
+6. **Difficulty**: the size of the search space, and the complexity class if it is known, e.g. NP-hard, with a citation.
+   This is the reason for using a heuristic instead of an exact method.
+
+The **objective function** says what a good solution is and belongs here.
+The **fitness function** is what the algorithm uses to compare solutions and belongs in the Methods section.
+They can be different, e.g. when the fitness function adds a penalty for broken constraints.
+
+**Example: the knapsack problem.**
+There are $n$ items, and item $i$ has value $v_i$ and weight $w_i$.
+The decision variable $x_i$ is 1 if item $i$ is packed and 0 if not.
+The total value is maximized (@eq-example-objective), and the total weight cannot be more than the capacity $W$ (@eq-example-capacity).
+
+$$
+\max \sum_{i=1}^{n} v_i x_i
+$$ {#eq-example-objective}
+
+$$
+\sum_{i=1}^{n} w_i x_i \le W, \qquad x_i \in \{0, 1\}
+$$ {#eq-example-capacity}
+
+With $W = 5$, values $(6, 5, 4)$ and weights $(4, 3, 2)$, the best solution is to pack items 2 and 3, with a total value of 9.
+There are $2^n$ possible solutions, so trying all of them is impossible for large $n$.
+:::
+
+Problem definition here.
+
+{{< lipsum 1 >}}

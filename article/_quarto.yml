@@ -9,6 +9,8 @@ book:
   chapters:
     - index.qmd # introduction; Quarto books require this file name
     - sections/related-works.qmd
+    # - sections/background.qmd # optional: what readers of the journal need to know first
+    - sections/problem-definition.qmd
     - sections/methods.qmd
     - sections/experimental-results.qmd
     - sections/discussion.qmd
