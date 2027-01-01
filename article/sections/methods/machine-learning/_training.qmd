@@ -1,0 +1,21 @@
+## Training {#sec-training}
+
+::: {.advice-en}
+Explain how the model was trained, with enough detail that others can repeat it.
+
+- **Loss function**: give its equation or its name, and explain why it suits the problem.
+  It is often not the measure that you report, e.g. cross-entropy for training and F1 for the results.
+- **Hyperparameters**: how did you search for them (grid, random or Bayesian search), in which ranges, and with how many trials?
+  Use the validation data for this, never the test data.
+- **Same effort for all models**: a tuned model against a baseline with default settings is not a fair comparison.
+- **Against overfitting**: e.g. regularization, dropout or early stopping.
+  Show the loss of the training and validation data in a figure.
+- **For neural networks** also: optimizer, learning rate and its schedule, batch size, number of epochs, and the rule for stopping.
+- **Random seeds**: train several times with different seeds, and report the mean or median and the spread.
+  If training is very expensive, say how many runs you could do.
+- **Cost**: hardware and training time.
+
+Give the final values in the experimental setup.
+:::
+
+Training here.

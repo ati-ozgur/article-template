@@ -1,0 +1,25 @@
+## Data preparation and features {#sec-data-preparation}
+
+::: {.advice-en}
+Explain every step between the raw data and the input of the model.
+
+- **Target**: what is predicted, where do the labels come from, and how reliable are they?
+- **Features**: which ones, what do they mean, and how were they chosen or calculated?
+  Use a table if there are many.
+- **Missing values and outliers**: how many, and what did you do with them?
+- **Transformations**: e.g. scaling, encoding of categories, resizing of images, or splitting text into tokens.
+- **Class balance**: how many examples does each class have?
+  If you used oversampling or class weights, say so.
+- **Data augmentation**, if used: which changes, and how often?
+
+**Avoid data leakage**: information from the test data must not reach the model.
+Leakage has led to results that are far too good in articles of many fields [@Kapoor2023Leakage].
+
+- Split the data first.
+  Calculate means, scales, selected features and replacements for missing values only from the training data, then apply them to the other parts.
+- Use oversampling and augmentation only on the training data.
+- Remove duplicates before the split.
+- Do not use a feature that is not known yet at the time of the prediction.
+:::
+
+Data preparation here.

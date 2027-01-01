@@ -1,0 +1,13 @@
+<!-- The subsections of machine learning. To leave one out, delete its line here and its file. -->
+
+{{< include /sections/methods/machine-learning/_data-preparation.qmd >}}
+
+{{< include /sections/methods/machine-learning/_validation.qmd >}}
+
+{{< include /sections/methods/machine-learning/_model.qmd >}}
+
+<!-- Only for neural networks: remove the comment marks of the next line. -->
+
+<!-- {{< include /sections/methods/machine-learning/_deep-learning.qmd >}} -->
+
+{{< include /sections/methods/machine-learning/_training.qmd >}}

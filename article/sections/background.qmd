@@ -27,5 +27,7 @@ If the application is not well known, explain it in the Problem Definition secti
 
 Background here.
 
-<!-- Background of the method: keep the line of your method. -->
+<!-- Background of the method: keep the line of your method. Remove the comment marks around a line to turn it on. -->
 {{< include /sections/methods/genetic-algorithm/_background.qmd >}}
+
+<!-- {{< include /sections/methods/machine-learning/_background.qmd >}} -->

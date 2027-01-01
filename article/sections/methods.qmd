@@ -29,5 +29,7 @@ Refer to every table and figure in the text.
 
 {{< include /sections/methods/_baseline-algorithm.qmd >}}
 
-<!-- Your method: keep its line. -->
+<!-- Your method: keep its line. Remove the comment marks around a line to turn it on. -->
 {{< include /sections/methods/genetic-algorithm/_methods.qmd >}}
+
+<!-- {{< include /sections/methods/machine-learning/_methods.qmd >}} -->

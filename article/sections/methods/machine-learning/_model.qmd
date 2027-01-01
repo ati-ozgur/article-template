@@ -1,0 +1,15 @@
+## Model {#sec-model}
+
+::: {.advice-en}
+Explain which model you used and why it suits the problem and the data.
+
+- Name the model and cite its original article.
+- Explain the input and the output: their type and size.
+- Known models need only a short description and a citation.
+  Explain your own changes in detail, with equations or a figure.
+- Say which other models you compare it with, and why these.
+- If readers must trust the decisions, e.g. in health, explain how the model can be interpreted.
+- Name the library and its version, e.g. scikit-learn or PyTorch.
+:::
+
+Model here.

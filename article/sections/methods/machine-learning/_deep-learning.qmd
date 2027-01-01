@@ -1,0 +1,17 @@
+## Network architecture {#sec-network-architecture}
+
+::: {.advice-en}
+Describe the network so that others can build the same one.
+
+- Show the architecture in a figure, and give the details in a table: layers, sizes, activation functions.
+- Give the number of trainable parameters.
+- **Pretrained model**: name it with its exact version and source, the data it was trained on, and which layers you trained again.
+  Check that your test data was not part of its training data.
+- **Language models and other services**: give the exact version, the date, the complete prompt and the settings.
+  The service can change, so save the answers.
+- **Ablation**: if you add a new part to a network, show the results with and without it.
+  Otherwise nobody knows whether this part helps.
+- Compare with a simpler model: more layers are not always better.
+:::
+
+Network architecture here.

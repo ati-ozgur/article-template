@@ -1,0 +1,18 @@
+@fig-ml-flow shows how the model is trained and tested.
+
+```{mermaid}
+%%| label: fig-ml-flow
+%%| fig-cap: "Example machine learning flow"
+%%| fig-width: 3.5
+flowchart TD
+  A([Data]) --> B[Split the data]
+  B --> C[Training data]
+  B --> D[Validation data]
+  B --> E[Test data]
+  C --> F[Train the models]
+  F --> G[Choose the best model]
+  D --> G
+  G --> H[Test once]
+  E --> H
+  H --> I([Report the result])
+```

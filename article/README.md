@@ -84,8 +84,13 @@ To add one, write a new file that starts with a `##` heading and include it.
 
 #### Choosing the method
 
-What belongs to one method only is in its own folder, e.g. `sections/methods/genetic-algorithm/`.
-Three lines include it:
+What belongs to one method only is in its own folder:
+
+- `sections/methods/genetic-algorithm/`: on by default.
+- `sections/methods/machine-learning/`: off by default.
+  For neural networks, also turn on `_deep-learning.qmd` in its `_methods.qmd`.
+
+Three lines include a method:
 
 | File with the line                     | Includes from the folder of the method |
 |----------------------------------------|----------------------------------------|
@@ -93,7 +98,9 @@ Three lines include it:
 | `sections/methods.qmd`                 | `_methods.qmd`, which includes the subsections |
 | `sections/results/_experimental-setup.qmd` | `_parameters.qmd`                  |
 
-Delete the line of a method that you do not use, or turn it off with a comment on the same line: `<!-- {{< include /file.qmd >}} -->`.
+To turn a method on, remove the comment marks around its three lines.
+An article can use two methods, e.g. a genetic algorithm that tunes a neural network.
+Delete the lines of a method that you do not use, or turn them off with a comment on the same line: `<!-- {{< include /file.qmd >}} -->`.
 Do not put it in a comment of several lines: Quarto still includes the file there.
 
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`

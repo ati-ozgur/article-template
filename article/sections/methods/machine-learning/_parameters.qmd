@@ -1,0 +1,14 @@
+::: {.advice-en}
+**Parameters of machine learning**, as an example table.
+Give the range that you searched, not only the final value.
+
+| Parameter           | Searched range       | Final value          |
+|---------------------|----------------------|----------------------|
+| Learning rate       | *your range*         | *your value*         |
+| Batch size          | *your range*         | *your value*         |
+| Epochs              | *your range*         | *your value*         |
+| Regularization      | *your range*         | *your value*         |
+| Random seeds        |                      | *your values*        |
+
+For other models, use their own parameters, e.g. the number and depth of the trees in a random forest.
+:::

@@ -18,7 +18,9 @@ Plan this before you run them: a missing baseline or too few instances cannot be
 Save the results of every run in a file, not only the averages: the statistical comparison needs them.
 :::
 
-<!-- Parameters of your method: keep its line. -->
+<!-- Parameters of your method: keep its line. Remove the comment marks around a line to turn it on. -->
 {{< include /sections/methods/genetic-algorithm/_parameters.qmd >}}
+
+<!-- {{< include /sections/methods/machine-learning/_parameters.qmd >}} -->
 
 Experimental setup here.

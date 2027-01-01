@@ -1,0 +1,27 @@
+## Validation {#sec-validation}
+
+::: {.advice-en}
+Explain how you know that the model works on data that it has not seen.
+
+- **Three parts**: training data to fit the model, validation data to choose between models and settings, and test data for the final result.
+  Give the size of each part.
+- **Use the test data only once**, at the end.
+  If you choose a model because of its test result, this result is too good.
+- **Cross-validation** is useful for small datasets: give the number of folds and repetitions.
+  If you also tune the model with it, keep separate test data or use nested cross-validation.
+- **Split in the right way**:
+  - keep the class balance in each part (stratified split)
+  - keep all data of one person, machine or place in the same part
+  - for data over time, train on the past and test on the future
+- Use the same split for all models, and publish it or its random seed.
+
+**Measures**: choose them before you train, and explain why they suit the problem.
+
+- Classification: accuracy is misleading if one class is rare.
+  If 99% of the examples are healthy, a model that always says "healthy" has 99% accuracy.
+  Report e.g. precision, recall, F1 or the area under the precision-recall curve, and show a confusion matrix.
+- Regression: e.g. mean absolute error or root mean squared error, in the unit of the target.
+- If one kind of error is worse than the other, e.g. a missed disease, say so and measure it.
+:::
+
+Validation here.
