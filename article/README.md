@@ -263,6 +263,7 @@ The template has three example claims about the example results of `code/run_exp
 ```bash
 python3 scripts/audit/audit.py            # check, and write scripts/audit/out/
 python3 scripts/audit/audit.py --strict   # also fail on numbers without a source
+python3 scripts/audit/audit.py --method machine-learning,deep-learning   # if it is not the default method
 ```
 
 The article is rendered to Word first, so section and table numbers are Quarto's own.
@@ -378,7 +379,8 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 
 ## GitHub Actions
 
-*Actions → Render article → Run workflow*, pick a profile. The workflow renders only
+*Actions → Render article → Run workflow*, pick a profile.
+Leave the method empty to use the default method of `_quarto.yml`. The workflow renders only
 that profile and uploads an artifact `<profile>-<commit>` with the PDF/DOCX and the
 submission zip. It then checks the numbers in the text; the run fails if a claim fails, but the files are still uploaded. When you fork the repository you can render your article on GitHub
 without installing anything.

@@ -21,6 +21,11 @@ on:
           - ieee
           - sage
           - docx
+      method:
+        description: Method, e.g. machine-learning,deep-learning (empty = the default in _quarto.yml)
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -33,6 +38,7 @@ jobs:
         working-directory: article # the Quarto project; does not apply to `uses:` steps
     env:
       PROFILE: ${{ inputs.profile }}
+      METHOD: ${{ inputs.method }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +49,7 @@ jobs:
           tinytex: ${{ inputs.profile != 'docx' }}
 
       - name: Render profile
-        run: quarto render --profile "$PROFILE"
+        run: quarto render --profile "$PROFILE${METHOD:+,$METHOD}"
 
       - name: Artifact name
         id: meta
@@ -61,4 +67,4 @@ jobs:
 
       # After the upload, so that the files are available even if a claim fails.
       - name: Check the numbers in the text against article/data/
-        run: python3 scripts/audit/audit.py --no-write
+        run: python3 scripts/audit/audit.py --no-write --method "$METHOD"

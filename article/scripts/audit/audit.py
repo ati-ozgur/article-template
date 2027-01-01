@@ -205,6 +205,7 @@ def summary(counts: Counter) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the numbers in the article against the data files.")
     parser.add_argument("--docx", type=Path, help="check this Word file instead of the current article")
+    parser.add_argument("--method", default="", help="method profiles of the article, e.g. machine-learning,deep-learning")
     parser.add_argument("--no-write", action="store_true", help="do not write scripts/audit/out/")
     parser.add_argument("--strict", action="store_true", help="also fail on numbers without a source")
     options = parser.parse_args()
@@ -212,7 +213,7 @@ def main() -> int:
     import claims
 
     language = article_language()
-    article = Text(options.docx or render(), with_sources=options.docx is None)
+    article = Text(options.docx or render(options.method), with_sources=options.docx is None)
     problems = registry_errors()
     results = [check(claim, article, language) for claim in registry.CLAIMS]
     rows = scan(article, results, claims, language)

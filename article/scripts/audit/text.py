@@ -32,15 +32,19 @@ def _fingerprint() -> str:
     return digest.hexdigest()
 
 
-def render() -> Path:
-    """Render the article to Word; the last render is used again if no source file changed."""
-    fingerprint = _fingerprint()
+def render(method: str = "") -> Path:
+    """Render the article to Word; the last render is used again if no source file changed.
+
+    method: method profiles, e.g. "machine-learning,deep-learning"; empty = the default of _quarto.yml.
+    """
+    profile = f"audit,{method}" if method else "audit"
+    fingerprint = f"{_fingerprint()} {profile}"
     existing = sorted(RENDER_DIR.glob("*.docx"))
     if existing and STAMP.exists() and STAMP.read_text() == fingerprint:
         return existing[0]
     for old in existing:
         old.unlink()
-    run = subprocess.run(["quarto", "render", "--profile", "audit"], cwd=ROOT, capture_output=True, text=True)
+    run = subprocess.run(["quarto", "render", "--profile", profile], cwd=ROOT, capture_output=True, text=True)
     outputs = sorted(RENDER_DIR.glob("*.docx"))
     if run.returncode != 0 or not outputs:
         sys.exit(f"audit: quarto render failed\n{(run.stdout + run.stderr)[-3000:]}")
