@@ -10,16 +10,29 @@ Holte [@Holte1993Very] tested classification rules that use only one attribute o
 On most of the datasets, the best of these very simple rules was as accurate as the rules of the majority of machine learning systems.
 Without a simple baseline, you cannot know whether your complex algorithm is worth the effort.
 
+Choose the baselines that suit your problem.
+
+**Optimization and scheduling:**
+
 - **Greedy algorithm**: usually the best first choice.
   It builds a solution step by step and always takes the option that looks best now.
   For the knapsack problem: pack the items with the highest value per weight first.
-- **Random search** with the same number of fitness evaluations as the genetic algorithm.
-  A genetic algorithm that is not better than random search has a problem.
+  For scheduling: a dispatching rule, e.g. the job with the shortest processing time first.
+- **Random search** with the same number of evaluated solutions as your algorithm.
+  A search algorithm that is not better than random search has a problem.
 - **Exact method** for small instances, e.g. an integer programming solver: it shows the distance to the best solution.
-- **A method from the literature**, if its code or its results on the same instances are available.
+
+**Machine learning and deep learning:**
+
+- **Trivial prediction**: always the most frequent class, or the mean value in regression.
+  It shows how good a model is that learns nothing.
+- **Simple model**: e.g. linear or logistic regression, or a small decision tree.
+- **For deep learning** also a classical model, e.g. a random forest or gradient boosting for data in tables.
+
+**All methods:** a method from the literature, if its code or its results on the same data are available.
 
 Describe the baseline as carefully as your own algorithm, e.g. with pseudocode.
-Keep the comparison fair: the same instances, the same objective function and the same budget, and do not tune only your own algorithm.
+Keep the comparison fair: the same data, the same measure and the same budget, and do not tune only your own algorithm.
 :::
 
 Baseline algorithm here.

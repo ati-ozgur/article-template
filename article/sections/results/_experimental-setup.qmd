@@ -4,15 +4,16 @@
 Give everything that another researcher needs to repeat your experiments.
 Plan this before you run them: a missing baseline or too few instances cannot be repaired by better writing.
 
-- **Question**: what does each experiment show? For example: is the genetic algorithm better than the baseline, and how does it scale?
+- **Question**: what does each experiment show? For example: is your algorithm better than the baseline, and how does it scale?
 - **Instances**: which ones, and how many of each size?
-- **Runs**: a genetic algorithm gives a different result in each run, so one run proves nothing.
-  Run it many times on each instance, commonly 30, with different random seeds, and save the seeds.
-- **Budget**: give all algorithms the same number of fitness evaluations or the same time.
+  An instance is one problem to solve, e.g. one schedule; in machine learning it is usually one dataset.
+- **Runs**: an algorithm that uses random numbers, e.g. a genetic algorithm or a neural network, gives a different result in each run, so one run proves nothing.
+  Run it many times on each instance, commonly 30 for genetic algorithms, with different random seeds, and save the seeds.
+- **Budget**: give all algorithms the same budget, e.g. the same number of evaluated solutions, the same time or the same effort for tuning.
 - **Parameters**: all values in a table, as in the example of your method below.
-- **Tuning**: explain how you chose the values, and tune on other instances than those in your results.
-- **Measures**: e.g. best, median and spread of the objective function, distance to the best known solution, run time.
-- **Hardware and software**: processor, memory, and the versions of the language and libraries.
+- **Tuning**: explain how you chose the values, and tune on other instances or data than those in your results.
+- **Measures**: what you report and why, e.g. the median and spread of the objective function, the distance to the best known solution, the accuracy on test data, or the run time.
+- **Hardware and software**: processor, graphics card if used, memory, and the versions of the language and libraries.
 
 Save the results of every run in a file, not only the averages: the statistical comparison needs them.
 :::

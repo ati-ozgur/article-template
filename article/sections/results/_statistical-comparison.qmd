@@ -22,7 +22,7 @@ Choose the test when you plan the experiments, because it decides how many insta
 - Report the test, the number of instances and runs, the p-value and the effect size.
 - "Not significant" does not mean "equal": you only could not show a difference.
 
-These tests do not assume a normal distribution, which results of genetic algorithms often do not have.
+These tests do not assume a normal distribution, which the results of such experiments often do not have.
 In Python, `scipy.stats` has `mannwhitneyu`, `wilcoxon` and `friedmanchisquare`.
 :::
 

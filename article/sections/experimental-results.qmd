@@ -11,7 +11,7 @@ Say what you found; explain why in the Discussion.
 - Report bad results too, e.g. instances where the baseline wins.
 - Be careful with words: "better on 8 of the 12 instances" is a result, "much better" is an opinion.
   Write "significant" only for the result of a statistical test.
-- Figures that often help: box plots of the runs, and the best fitness in each generation (convergence).
+- Figures that often help: box plots of the runs, and the progress of the algorithm, e.g. the best solution over time or the loss in each epoch.
 - Take every number from a file in `data/`, and check them with `scripts/audit/audit.py`.
 :::
 

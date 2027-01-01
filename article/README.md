@@ -75,7 +75,7 @@ The project is a [Quarto book](https://quarto.org/docs/books/) that is set up to
 To add, remove or reorder sections, edit the `chapters:` list in `_quarto.yml`.
 Each listed file must start with a `#` heading.
 `sections/background.qmd` is on by default.
-Turn it off for journals about evolutionary computation, whose readers know genetic algorithms: put `#` before its line in the list.
+Turn it off for specialist journals, whose readers know your method, e.g. a journal about evolutionary computation for a genetic algorithm: put `#` before its line in the list.
 Files starting with `_` are not listed there; another file includes them.
 
 Large sections are split into one file per subsection: `sections/methods.qmd` includes the files in `sections/methods/`, and `sections/experimental-results.qmd` those in `sections/results/`.

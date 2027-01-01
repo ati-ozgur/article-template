@@ -2,27 +2,27 @@
 
 ::: {.advice-en}
 **Warning: turn this section off if your target journal is specific journal.**
-For example if target journal is about evolutionary computation, its readers already know genetic algorithms.
+For example if target journal is about evolutionary computation, its readers already know genetic algorithms; if it is about machine learning, they already know neural networks.
 To turn it off, put `#` before `- sections/background.qmd` in `_quarto.yml`.
 
 In other journals, explain here what the readers need to know to understand the rest of the article.
 
 Look at your target journal articles to see how they handled this issue: do they have such a section, and what do they explain there?
 
-- **Generalist Journals** You may have to write more about genetic algorithms and others background topics. 
-- **Journal about your application**, e.g. defence, logistics or health: explain the basics of genetic algorithms briefly, because many readers do not know them.
+- **Generalist Journals** You may have to write more about your method, e.g. genetic algorithms or neural networks, and other background topics.
+- **Journal about your application**, e.g. defence, logistics or health: explain the basics of your method briefly, because many readers do not know them.
 - **Specialist Journals**: no Background section.
 If the application is not well known, explain it in the Problem Definition section.
 
 
 
-- It should explain how your algorithm (i.e. Genetic Algorithms) works.
+- It should explain how your algorithm (e.g. a genetic algorithm or a neural network) works.
 - Explain only what you use later in the article.
 - Keep it short, and cite a book or a review article for the details.
 - Write it in your own words.
   Textbook text that is copied, or only slightly changed, is plagiarism.
 - Work of others on the **same problem** belongs in the Related Works section, not here.
-- Your own choices, e.g. your crossover operator, belong in the Methods section.
+- Your own choices, e.g. your crossover operator or the layers of your network, belong in the Methods section.
 :::
 
 Background here.

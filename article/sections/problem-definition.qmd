@@ -31,8 +31,8 @@ Explain each equation and constraint in one sentence.
 This is the reason for using a heuristic instead of an exact method.
 
 The **objective function** says what a good solution is and belongs here.
-The **fitness function** is what the algorithm uses to compare solutions and belongs in the Methods section.
-They can be different, e.g. when the fitness function adds a penalty for broken constraints.
+What your algorithm itself uses to compare solutions belongs in the Methods section, e.g. the **fitness function** of a genetic algorithm or the **loss function** of a neural network.
+This can differ from the objective function, e.g. when the fitness function adds a penalty for broken constraints.
 
 **Example: the knapsack problem**, written in the same seven steps.
 
