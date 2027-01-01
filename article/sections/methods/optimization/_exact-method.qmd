@@ -1,0 +1,16 @@
+## Exact method {#sec-exact-method}
+
+::: {.advice-en}
+An exact method finds the best solution and proves that it is the best, e.g. integer programming, constraint programming or branch and bound.
+Use this subsection if an exact method is your contribution, or to measure how good your heuristic is on small instances.
+
+- Refer to the equations of the Problem Definition, and give here only what you changed for the solver.
+  For example: how a maximum or a product of variables was made linear.
+- Name the solver, its version and all settings that you changed.
+- Give the **time limit**, and say how many instances were solved to the end.
+- If the solver stops early, report the **gap** between its best solution and its bound.
+  Such a solution is not proven to be the best, so do not call it optimal.
+- Say up to which size the method works, because this is the reason for a heuristic.
+:::
+
+Exact method here.

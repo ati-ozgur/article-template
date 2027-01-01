@@ -1,0 +1,17 @@
+@fig-heuristic-flow shows the flow of the heuristic.
+
+```{mermaid}
+%%| label: fig-heuristic-flow
+%%| fig-cap: "Example heuristic flow"
+%%| fig-width: 2.6
+flowchart TD
+  A([Start]) --> B[Build a first solution]
+  B --> C[Change the solution a little]
+  C --> D{Better?}
+  D -- Yes --> E[Keep the change]
+  D -- No --> F[Undo the change]
+  E --> G{Stop?}
+  F --> G
+  G -- No --> C
+  G -- Yes --> H([Return best solution])
+```

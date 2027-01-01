@@ -31,3 +31,5 @@ Background here.
 {{< include /sections/methods/genetic-algorithm/_background.qmd >}}
 
 <!-- {{< include /sections/methods/machine-learning/_background.qmd >}} -->
+
+<!-- {{< include /sections/methods/optimization/_background.qmd >}} -->

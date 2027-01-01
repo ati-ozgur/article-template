@@ -1,0 +1,7 @@
+<!-- The subsections of heuristics and exact methods. To leave one out, delete its line here and its file. -->
+
+{{< include /sections/methods/optimization/_algorithm.qmd >}}
+
+{{< include /sections/methods/optimization/_exact-method.qmd >}}
+
+{{< include /sections/methods/optimization/_complexity.qmd >}}

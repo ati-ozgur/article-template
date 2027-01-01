@@ -1,0 +1,16 @@
+## Complexity {#sec-complexity}
+
+::: {.advice-en}
+Explain how the run time of your algorithm grows with the size of the problem.
+
+- Give the time complexity in big O notation, and say what $n$ and the other symbols mean.
+  For the example above: $O(n \log n)$ for sorting $n$ jobs, plus $O(n \log m)$ for finding the machine with the smallest load with a heap.
+- For an algorithm that repeats until a limit, give the complexity of one iteration.
+- Give the memory too, if it can be a problem.
+- If a guarantee is known, give it with a citation.
+  For example: the longest processing time rule never needs more than $\frac{4}{3} - \frac{1}{3m}$ times the best possible time on $m$ machines [@Graham1969Bounds].
+- Do not confuse this with the complexity of the problem (e.g. NP-hard), which belongs in the Problem Definition.
+- Show the measured run times in the Results, and check that they agree with the theory.
+:::
+
+Complexity here.

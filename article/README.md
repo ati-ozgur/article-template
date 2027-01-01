@@ -89,6 +89,7 @@ What belongs to one method only is in its own folder:
 - `sections/methods/genetic-algorithm/`: on by default.
 - `sections/methods/machine-learning/`: off by default.
   For neural networks, also turn on `_deep-learning.qmd` in its `_methods.qmd`.
+- `sections/methods/optimization/`: heuristics and exact methods, e.g. for scheduling, off by default.
 
 Three lines include a method:
 

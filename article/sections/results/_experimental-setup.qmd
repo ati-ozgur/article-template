@@ -23,4 +23,6 @@ Save the results of every run in a file, not only the averages: the statistical 
 
 <!-- {{< include /sections/methods/machine-learning/_parameters.qmd >}} -->
 
+<!-- {{< include /sections/methods/optimization/_parameters.qmd >}} -->
+
 Experimental setup here.

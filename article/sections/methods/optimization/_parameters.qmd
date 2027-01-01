@@ -1,0 +1,17 @@
+::: {.advice-en}
+**Parameters of a heuristic or solver**, as an example table:
+
+| Parameter                         | Value                |
+|-----------------------------------|----------------------|
+| Time limit                        | *your value*         |
+| Maximum iterations                | *your value*         |
+| Iterations without improvement    | *your value*         |
+| Neighbourhood size                | *your value*         |
+| Start temperature and cooling rate | *your values*       |
+| Solver, version and accepted gap  | *your values*        |
+| Runs per instance                 | *your value*         |
+
+Delete the rows that your algorithm does not have, e.g. the temperature is only for simulated annealing.
+An algorithm without random numbers gives the same solution in each run, so one run per instance is enough.
+Use many instances instead, and repeat the runs only to measure the time.
+:::

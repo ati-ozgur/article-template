@@ -33,3 +33,5 @@ Refer to every table and figure in the text.
 {{< include /sections/methods/genetic-algorithm/_methods.qmd >}}
 
 <!-- {{< include /sections/methods/machine-learning/_methods.qmd >}} -->
+
+<!-- {{< include /sections/methods/optimization/_methods.qmd >}} -->

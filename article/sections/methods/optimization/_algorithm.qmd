@@ -1,0 +1,35 @@
+## Algorithm {#sec-algorithm}
+
+::: {.advice-en}
+Explain your heuristic, e.g. a dispatching rule, a local search, simulated annealing or tabu search.
+
+- Start with the idea in two or three sentences: why should this work for your problem?
+- Show the algorithm as **pseudocode** with short, numbered lines (long lines do not fit on the page), and explain the important lines in the text.
+  Use the symbols of the Problem Definition.
+- Explain how a solution is stored, e.g. as a list of jobs for each machine.
+- Explain how the first solution is built, how it is changed (the neighbourhood), and when the algorithm stops.
+- Say how you make sure that the solution is valid.
+- Say how ties are broken, e.g. two jobs with the same processing time: this can change the result.
+- Show the steps on the small example of the Problem Definition.
+- If you changed a known algorithm, cite it and say exactly what is new.
+
+**Example: longest processing time first**, a simple rule for identical machines [@Graham1969Bounds]:
+
+```text
+Input:  processing times p[1..n], number of machines m
+Output: a machine for each job
+
+1  sort the jobs by processing time, longest first
+2  load[k] = 0 for each machine k
+3  for each job j in this order:
+4      k = the first machine with the smallest load
+5      put job j on machine k
+6      load[k] = load[k] + p[j]
+7  return the machine of each job
+```
+
+With two machines and processing times of 3, 3, 2, 2 and 2 hours, this rule needs 7 hours, but the best schedule needs only 6.
+A heuristic is fast, but it does not guarantee the best solution.
+:::
+
+Algorithm here.
