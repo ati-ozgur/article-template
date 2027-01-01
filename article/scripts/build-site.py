@@ -43,6 +43,7 @@ PAGES = {
     "journal-finder": ("Journal finders", "Find journals for your article: Elsevier, Springer, IEEE and Wiley."),
     "journal-profiling": ("Journal profiling", "Does the journal fit your article, and what are its rules?"),
     "imrad": ("IMRaD", "The structure of a research article, with figures."),
+    "tools": ("Tools", "JabRef for references, Tables Generator for tables, Mermaid for diagrams."),
 }
 LANGUAGES = {"en": "English", "tr": "Türkçe"}
 # the start page in Turkish: folder: (name, description)
@@ -51,6 +52,7 @@ TURKISH = {
     "journal-finder": ("Dergi bulma araçları", "Makaleniz için dergi bulun: Elsevier, Springer, IEEE ve Wiley."),
     "journal-profiling": ("Dergi profili çıkarma", "Dergi makalenize uygun mu ve kuralları neler?"),
     "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
+    "tools": ("Araçlar", "Kaynaklar için JabRef, tablolar için Tables Generator, diyagramlar için Mermaid."),
     "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
     "machine-learning": ("Makine öğrenmesi", "Veri hazırlama, doğrulama, model ve eğitim."),
     "deep-learning": ("Derin öğrenme", "Makine öğrenmesi ve sinir ağının mimarisi."),
@@ -70,6 +72,7 @@ li {{ margin: .6rem 0; }}
 img {{ max-width: 100%; height: auto; }}
 table {{ border-collapse: collapse; }}
 th, td {{ border: 1px solid #9ca3af; padding: .4rem .6rem; text-align: left; vertical-align: top; }}
+pre {{ overflow-x: auto; }}
 blockquote {{ margin: 1rem 0; padding-left: 1rem; border-left: 4px solid #1d4ed8; }}
 pre.mermaid {{ background: #fff; color: #fff; border-radius: 10px; padding: 1rem; text-align: center; }}
 </style>

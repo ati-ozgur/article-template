@@ -27,6 +27,10 @@ The sections of the template fit into this structure:
 
 [More about IMRaD](docs/imrad.en.md), also [in Turkish](docs/imrad.tr.md), with the subsections for genetic algorithms, machine learning, deep learning, and heuristics and exact methods.
 
+## Tools
+
+[Tools](docs/tools.en.md) explains JabRef for references, Tables Generator for tables and Mermaid for diagrams, also [in Turkish](docs/tools.tr.md).
+
 ## Folders
 
 | Folder         | What goes in it                                                                     |
@@ -35,7 +39,7 @@ The sections of the template fit into this structure:
 | `article/data/` | Small result files that the article cites                                          |
 | `code/`        | Experiments, with a small working example ([guide](code/README.md))                 |
 | `data/`        | Raw and generated data, not tracked by git ([guide](data/README.md))                |
-| `docs/`        | Pages about scientific articles, journals and IMRaD, for the website and this README; not needed for your article |
+| `docs/`        | Pages about scientific articles, journals, IMRaD and tools, for the website and this README; not needed for your article |
 | `submissions/` | Cover letter and response to reviewers ([guide](submissions/README.md))             |
 
 The results flow in one direction:
