@@ -1,5 +1,21 @@
 # Conclusion {#sec-conclusion}
 
+::: {.advice-en}
+Many readers read only the abstract and the conclusion, so this section must be clear without the rest of the article.
+Keep it short, one to three paragraphs.
+
+1. **What you did**: the problem and the method, in one or two sentences.
+2. **What you found**: the main result, with its most important number.
+3. **What it means**: why the result is useful, and its most important limitation.
+4. **Future work**: one to three concrete next steps that follow from your limitations.
+   "We will improve the algorithm" says nothing; "we will test it on instances with more than 1000 items" does.
+
+- Do not write anything new here: no new results, and usually no citations.
+- Do not copy sentences from the abstract.
+- Check that it answers the question of the Introduction.
+- Check that every number is the same as in the Results.
+:::
+
 Conclusion here.
 
 {{< lipsum 1 >}}
