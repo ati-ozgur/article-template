@@ -27,3 +27,33 @@ $$ {#eq-example-precision}
 Here $TP$ is the number of failures that are found, $FN$ the number of missed failures and $FP$ the number of false alarms, all counted on data that was not used for training.
 Which model is used for $f$ belongs in the Methods section.
 :::
+
+::: {.advice-tr}
+**Makine öğrenmesi problemleri** başka terimlerle anlatılır.
+Aynı adımları izleyin, ama şunları tanımlayın:
+
+| Optimizasyon                 | Makine öğrenmesi                                      |
+|------------------------------|-------------------------------------------------------|
+| Parametreler                 | Girdiler: her örnek için bilinenler                   |
+| Karar değişkenleri           | Hedef: tahmin edilen değer                            |
+| Amaç fonksiyonu              | Yeni veride kalite ölçüsü                             |
+| Kısıtlar                     | Sınırlar, örneğin tahmin süresi veya hangi girdilerin kullanılabileceği |
+| Arama uzayının büyüklüğü     | Basit kuralların neden yetmediği                      |
+
+**Örnek: makine arızalarını tahmin etme.**
+Bir fabrika, makinelerini arızalanmadan önce onarmak istiyor.
+Her makine ve gün $i$ için $x_i$ girdisi son 24 saatin sensör değerlerini içerir; $y_i$ hedefi, makine önümüzdeki 7 gün içinde arızalanırsa 1, arızalanmazsa 0'dır.
+Hedefi girdiden tahmin eden bir $f$ fonksiyonu arıyoruz: $\hat{y}_i = f(x_i)$.
+Arızalar seyrek ve gözden kaçan bir arıza pahalı olduğu için duyarlılığı (recall), yani arızaların bulunan oranını ölçer (@eq-example-recall-tr) ve alarmların en az yarısının doğru olmasını isteriz (@eq-example-precision-tr).
+
+$$
+\max_f \; \frac{TP}{TP + FN}
+$$ {#eq-example-recall-tr}
+
+$$
+\frac{TP}{TP + FP} \ge 0.5
+$$ {#eq-example-precision-tr}
+
+Burada $TP$ bulunan arızaların, $FN$ gözden kaçan arızaların, $FP$ ise yanlış alarmların sayısıdır; hepsi eğitimde kullanılmayan veride sayılır.
+$f$ için hangi modelin kullanıldığı Methods bölümüne aittir.
+:::

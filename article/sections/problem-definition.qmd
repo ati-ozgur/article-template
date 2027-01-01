@@ -97,6 +97,97 @@ This can differ from the objective function, e.g. when the fitness function adds
    The problem is NP-hard [@Karp1972Reducibility], so exact methods can become too slow for large instances.
 :::
 
+::: {.advice-tr}
+Burada çözümünüzü değil, problemi tanımlayın.
+Okuyucu bu bölümü okuduktan sonra problemi tamamen farklı bir algoritmayla çözebilmelidir.
+Çözümünüz genetik algoritma kullanıyorsa kromozomlardan, popülasyonlardan veya algoritmanızın diğer parçalarından söz etmeyin.
+Çözümünüz makine öğrenmesi kullanıyorsa karar ağaçlarından ve benzerlerinden söz etmeyin.
+Bunlar Methods bölümüne aittir.
+
+Şu parçaları bu sırayla yazın:
+
+1. **Problemin sözle anlatımı.**
+   Bu problem kimin problemi, neye karar veriliyor ve bir çözümü diğerinden daha iyi yapan nedir?
+2. Okuyucunun elle çözebileceği **küçük bir örnek** ve en iyi çözümü.
+   Şekil çoğu zaman yardımcı olur.
+3. **Gösterim**: kümeler, parametreler (bilinen değerler) ve karar değişkenleri (karar verilen şeyler).
+   Birkaç sembolden fazlası varsa tablo kullanın ve her sembole bütün makalede tek bir anlam verin.
+4. Önce **amaç fonksiyonunu ve kısıtları basit sözlerle** açıklayın.
+   Gerekirse alanın terimlerini kullanın.
+   Okuyucu problemi sizin açıklamanızdan anlayabilmelidir.
+5. Sonra amaç fonksiyonunu ve kısıtları **numaralı denklemler** olarak yazın.
+   Her denklemi ve kısıtı bir cümleyle açıklayın.
+6. **Varsayımlar**: neyi basitleştirdiğiniz ve bunun neden kabul edilebilir olduğu.
+7. **Zorluk**: arama uzayının büyüklüğü ve biliniyorsa karmaşıklık sınıfı, örneğin NP-zor (NP-hard), bir atıfla.
+   Kesin bir yöntem yerine sezgisel bir yöntem kullanmanızın nedeni budur.
+
+**Amaç fonksiyonu** iyi bir çözümün ne olduğunu söyler ve buraya aittir.
+Algoritmanızın çözümleri karşılaştırmak için kendi içinde kullandığı şey ise Methods bölümüne aittir, örneğin genetik algoritmanın **uygunluk fonksiyonu** (fitness function) veya yapay sinir ağının **kayıp fonksiyonu** (loss function).
+Bu, amaç fonksiyonundan farklı olabilir, örneğin uygunluk fonksiyonu sağlanmayan kısıtlar için ceza eklediğinde.
+
+**Örnek: sırt çantası problemi** (knapsack problem), aynı yedi adımla yazılmıştır.
+
+1. **Problemin sözle anlatımı.**
+   Bir kargo şirketinin, sınırlı ağırlık taşıyabilen bir minibüsü vardır.
+   Minibüsün taşıyabileceğinden fazla ürün olduğu için şirket hangi ürünleri yükleyeceğine karar vermelidir.
+   Yüklenen ürünlerin toplam değeri ne kadar yüksekse çözüm o kadar iyidir.
+
+2. **Küçük bir örnek.**
+   Minibüs 5 kg taşıyabilir ve üç ürün vardır:
+
+   | Ürün | Değer | Ağırlık (kg) |
+   |-----:|------:|-------------:|
+   |    1 |     6 |            4 |
+   |    2 |     5 |            3 |
+   |    3 |     4 |            2 |
+
+   En değerli olan Ürün 1'dir, ama yanına başka ürün sığmaz ve toplam değer 6 olur.
+   Ürün 2 ve Ürün 3 birlikte tam 5 kg gelir ve toplam değerleri 9'dur.
+   En iyi çözüm budur.
+
+3. **Gösterim.**
+
+   | Sembol | Tür               | Anlam                                     |
+   |--------|-------------------|-------------------------------------------|
+   | $n$    | Parametre         | Ürün sayısı                               |
+   | $v_i$  | Parametre         | $i$ ürününün değeri                       |
+   | $w_i$  | Parametre         | $i$ ürününün ağırlığı                     |
+   | $W$    | Parametre         | Minibüsün taşıyabileceği ağırlık          |
+   | $x_i$  | Karar değişkeni   | $i$ ürünü yüklenirse 1, yüklenmezse 0     |
+
+4. **Amaç ve kısıtlar, basit sözlerle.**
+   Yüklenen ürünlerin toplam değerinin olabildiğince yüksek olmasını istiyoruz.
+   Ürünlerin toplam ağırlığı, minibüsün taşıyabileceğini aşmamalıdır.
+   Bir ürün ya bütün olarak yüklenir ya da bırakılır; yarım ürün yüklenemez.
+
+5. **Aynısı, denklemlerle.**
+   İlk denklem yüklenen ürünlerin toplam değerini en büyük yapar (@eq-example-objective-tr).
+
+   $$
+   \max \sum_{i=1}^{n} v_i x_i
+   $$ {#eq-example-objective-tr}
+
+   İkincisi toplam ağırlığı minibüsün sınırı içinde tutar (@eq-example-capacity-tr).
+
+   $$
+   \sum_{i=1}^{n} w_i x_i \le W
+   $$ {#eq-example-capacity-tr}
+
+   Üçüncüsü her ürünün ya yüklendiğini ya da yüklenmediğini söyler (@eq-example-binary-tr).
+
+   $$
+   x_i \in \{0, 1\}, \qquad i = 1, \dots, n
+   $$ {#eq-example-binary-tr}
+
+6. **Varsayımlar.**
+   Ürünler küçük ve ağır olduğu için hacim değil, yalnızca ağırlık sınırlıdır.
+   Bir ürünün değeri diğer ürünlere bağlı değildir.
+
+7. **Zorluk.**
+   Her ürün ya yüklenir ya yüklenmez, bu yüzden $2^n$ olası seçim vardır: yukarıdaki üç ürün için 8, ama 30 ürün için bir milyardan fazla.
+   Problem NP-zordur [@Karp1972Reducibility], bu yüzden kesin yöntemler büyük problem örneklerinde çok yavaş kalabilir.
+:::
+
 <!-- More examples, for machine learning and with `,scheduling` added to the profile, see README.md. -->
 
 ::: {.content-visible when-profile="scheduling"}

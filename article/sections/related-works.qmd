@@ -53,6 +53,59 @@ The gap that you find here is the reason for your article, and it must agree wit
     They should show the same article in their web pages.
 :::
 
+::: {.advice-tr}
+Başkalarının aynı problem hakkında veya benzer yöntemlerle ne yaptığını ve neyin hâlâ eksik olduğunu gösterin.
+Burada bulduğunuz boşluk makalenizin gerekçesidir ve Introduction bölümündeki boşlukla uyumlu olmalıdır.
+
+1. Önce yapay zeka ile literatür taramasına başlayın.
+   Problemi tanıtan istem (prompt) hakkında danışmanınızla konuşun.
+   Şunları kullanın:
+
+   - Gemini
+   - Claude
+   - ChatGPT
+
+2. Varsa önce derleme makalelerine (review, survey) bakın.
+
+3. Önce bu derlemelerin ortak kaynaklarına bakın.
+   Konunuza en çok benzeyen çalışmalar bunlardır.
+
+4. Birden fazla veri tabanında **arama yapın**.
+   Google Scholar ile başlayın, Türkçe makaleler (TR Dizin) için DergiPark'ta arayın.
+   Amacınıza göre diğerleri:
+
+   - Scopus
+   - Web of Science
+   - IEEE Xplore
+
+   Arama kelimelerini, veri tabanlarını ve tarihleri kaydedin.
+
+5. **Makaleleri konuya göre gruplayın**, örneğin probleme, yönteme veya veriye göre, ve her grup için bir paragraf yazın.
+
+   Her makale için ayrı bir paragraf yazmayın ("A bunu yaptı. B şunu yaptı.").
+
+   BibTeX kayıtlarını gruplarınıza göre (probleme, yönteme veya veriye göre) farklı dosyalara ekleyin.
+
+6. **Yalnızca özetlemeyin, karşılaştırın**: bir gruptaki makalelerin ortak noktaları neler, nerede ayrılıyorlar ve neyi yapmamışlar?
+
+7. **Tablo kullanın**: @tbl-related-works gibi, her makale için bir satır ve çalışmanızda önemli olan özellikler için sütunlar olsun.
+   Son satır kendi makaleniz olabilir: tablo o zaman neyin yeni olduğunu gösterir.
+
+8. **Boşlukla bitirin**: neyin eksik olduğunu ve makalenizin bunu nasıl doldurduğunu söyleyen bir veya iki cümle.
+   Bu boşluktan ilk olarak Introduction bölümünün katkı kısmında söz edilmelidir.
+
+9. Hedef derginizdekiler de dahil güncel makalelere ve her yöntemin özgün kaynağına atıf yapın.
+
+10. Başkalarının çalışmalarına karşı adil olun; "bunu kimse yapmadı" yerine "yazarların bildiği kadarıyla" yazın.
+
+11. **Atıf yaptığınız her makalenin en azından özetini, yöntemini ve bulgularını okuyun.**
+
+12. Yapay zeka araçları kaynak uydurabilir veya gerçek makaleleri yanlış anlatabilir.
+    Her makaleyi kendiniz bulun, örneğin DOI'siyle, ve hakkında yazdığınızı gerçekten söylediğini kontrol edin.
+    Makaleleri JabRef'te DOI ile kontrol edin.
+    DOI, web sayfasında aynı makaleyi göstermelidir.
+:::
+
 Özgür et al. [@Ozgur2021review] reviewed 90 articles.
 @tbl-related-works summarizes the related works.
 

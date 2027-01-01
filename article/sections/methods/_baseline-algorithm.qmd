@@ -35,4 +35,39 @@ Describe the baseline as carefully as your own algorithm, e.g. with pseudocode.
 Keep the comparison fair: the same data, the same measure and the same budget, and do not tune only your own algorithm.
 :::
 
+::: {.advice-tr}
+Bir sonuç tek başına pek bir şey ifade etmez.
+Temel algoritma (baseline), aynı problemi çözen daha basit bir yöntemdir.
+Algoritmanızı onunla karşılaştırın ve temel algoritma kazansa bile sonucu yazın.
+
+Basit yöntemleri küçümsemeyin.
+Holte [@Holte1993Very], verinin yalnızca bir özelliğini kullanan sınıflandırma kurallarını denedi.
+Veri kümelerinin çoğunda bu çok basit kuralların en iyisi, makine öğrenmesi sistemlerinin çoğunun kuralları kadar doğruydu.
+Basit bir temel algoritma olmadan, karmaşık algoritmanızın harcanan emeğe değip değmediğini bilemezsiniz.
+
+Probleminize uygun temel algoritmaları seçin.
+
+**Optimizasyon ve çizelgeleme:**
+
+- **Açgözlü algoritma** (greedy algorithm): genellikle en iyi ilk seçimdir.
+  Çözümü adım adım kurar ve her adımda o an en iyi görünen seçeneği alır.
+  Sırt çantası problemi için: önce birim ağırlık başına değeri en yüksek ürünleri yükleyin.
+  Çizelgeleme için: bir öncelik kuralı (dispatching rule), örneğin önce işlem süresi en kısa olan iş.
+- **Rastgele arama** (random search): algoritmanızla aynı sayıda çözüm değerlendirsin.
+  Rastgele aramadan daha iyi olmayan bir arama algoritmasında bir sorun vardır.
+- Küçük problem örnekleri için **kesin yöntem**, örneğin bir tam sayılı programlama çözücüsü: en iyi çözüme olan uzaklığı gösterir.
+
+**Makine öğrenmesi ve derin öğrenme:**
+
+- **En basit tahmin**: her zaman en sık görülen sınıf veya regresyonda ortalama değer.
+  Hiçbir şey öğrenmeyen bir modelin ne kadar iyi olduğunu gösterir.
+- **Basit model**: örneğin doğrusal veya lojistik regresyon ya da küçük bir karar ağacı.
+- **Derin öğrenme için** ayrıca klasik bir model, örneğin tablo verisi için rastgele orman (random forest) veya gradyan artırma (gradient boosting).
+
+**Bütün yöntemler:** kodu veya aynı verideki sonuçları erişilebilir durumdaysa literatürden bir yöntem.
+
+Temel algoritmayı kendi algoritmanız kadar özenle anlatın, örneğin sözde kodla (pseudocode).
+Karşılaştırma adil olsun: aynı veri, aynı ölçü ve aynı bütçe kullanın ve yalnızca kendi algoritmanızın parametrelerini ayarlamayın.
+:::
+
 Baseline algorithm here.

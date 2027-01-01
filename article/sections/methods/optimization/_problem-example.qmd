@@ -25,3 +25,31 @@ It is NP-hard already with two machines [@Lenstra1977Complexity].
 For your own scheduling problem, say also whether jobs have release dates, due dates, a fixed order or setup times, and whether a job can be interrupted.
 A Gantt chart is a good figure for the small example.
 :::
+
+::: {.advice-tr}
+**Örnek: bir çizelgeleme problemi.**
+Bir fabrikada $m$ özdeş makine ve $n$ iş vardır; $j$ işi herhangi bir makinede $p_j$ saat sürer.
+Her iş tek bir makinede ara verilmeden yapılır ve bir makine aynı anda tek iş yapar.
+Bütün işler olabildiğince erken bitmelidir: son işin bittiği zamana $C_{\max}$ (makespan) denir.
+Karar değişkeni $x_{jk}$, $j$ işi $k$ makinesinde yapılırsa 1, yapılmazsa 0'dır.
+Son işin bitiş zamanını en küçük yaparız (@eq-example-makespan-tr), hiçbir makine bu zamandan uzun çalışmaz (@eq-example-load-tr) ve her iş tam olarak bir makinede yapılır (@eq-example-assignment-tr).
+
+$$
+\min C_{\max}
+$$ {#eq-example-makespan-tr}
+
+$$
+\sum_{j=1}^{n} p_j x_{jk} \le C_{\max}, \qquad k = 1, \dots, m
+$$ {#eq-example-load-tr}
+
+$$
+\sum_{k=1}^{m} x_{jk} = 1, \quad x_{jk} \in \{0, 1\}, \qquad j = 1, \dots, n
+$$ {#eq-example-assignment-tr}
+
+İki makine ve 3, 3, 2, 2 ve 2 saatlik işler için en iyi bitiş zamanı 6 saattir: iki uzun iş bir makinede, üç kısa iş diğerinde yapılır.
+Çizelgeleme makaleleri çoğu zaman Graham ve arkadaşlarının kısa gösterimini [@Graham1979Optimization] kullanır; bu gösterimde problem $P||C_{\max}$ olarak yazılır.
+Problem iki makineyle bile NP-zordur [@Lenstra1977Complexity].
+
+Kendi çizelgeleme probleminiz için işlerin en erken başlama zamanı, teslim tarihi, sabit bir sırası veya hazırlık süresi olup olmadığını ve bir işin yarıda kesilip kesilemeyeceğini de belirtin.
+Gantt şeması, küçük örnek için iyi bir şekildir.
+:::

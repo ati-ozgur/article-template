@@ -16,5 +16,18 @@ You control its size and difficulty, and you may even know the best solution.
 
 :::
 
+::: {.advice-tr}
+Sentetik veri bir program tarafından üretilir.
+Büyüklüğünü ve zorluğunu siz belirlersiniz, hatta en iyi çözümü de bilebilirsiniz.
+
+- Verinin nasıl üretildiğini açıklayın: dağılımlar, parametreleri ve rastgele sayı tohumu (random seed).
+- Birkaç farklı büyüklükte, örneğin küçük, orta ve büyük, problem örnekleri üretin; her büyüklükten birkaç tane olsun.
+  İstatistiksel karşılaştırma için çok sayıda problem örneği gerekir, ideal olarak 10'dan fazla.
+- Bazı problem örnekleri kesin olarak çözülebilecek kadar küçük olsun; böylece en iyi çözüme olan uzaklığı ölçebilirsiniz.
+- Verinin neden gerçekçi olduğunu açıklayın: gerçek problemin hangi özelliklerini taşıyor, hangileri eksik?
+- Veriyi üreten programı makaleyle birlikte yayımlayın.
+- [Python kütüphanesi Faker](https://faker.readthedocs.io/en/master/) uydurma isimler ve benzeri verileri üretmenize yardımcı olabilir.
+:::
+
 As an example, `code/generate_synthetic_data.py` generates points on a line with three levels of noise.
 There are 100 datasets of 20 points for each noise level.

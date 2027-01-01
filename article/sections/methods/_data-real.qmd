@@ -14,4 +14,18 @@ Public benchmark instances also belong here: they let readers compare your resul
 If you have no real data, delete this subsection and write it as a limitation in the Discussion.
 :::
 
+::: {.advice-tr}
+Gerçek veri, yönteminizin kendi ürettiğiniz verinin dışında da çalıştığını gösterir.
+Herkese açık karşılaştırma (benchmark) problemleri de buraya aittir: okuyucular bunlarla sonuçlarınızı diğer makalelerle karşılaştırabilir.
+
+- Verinin nereden geldiğini atıf veya bağlantı, sürüm ve erişim tarihiyle belirtin.
+- Veriyi bir tabloda tanıtın: problem örneği sayısı, büyüklük ve bir problem örneğini zorlaştıran özellikler.
+- Her temizleme adımını, kaç kaydın neden çıkarıldığını yazın.
+- Lisansı kontrol edin: veriyi kullanabilir misiniz ve yayımlayabilir misiniz?
+- Kişisel veri için izin, çoğu zaman da etik kurul onayı gerekir.
+  Veriyi toplamadan önce sorun.
+
+Gerçek veriniz yoksa bu alt bölümü silin ve bunu Discussion bölümünde bir kısıtlılık olarak yazın.
+:::
+
 Real data here.

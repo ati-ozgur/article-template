@@ -22,6 +22,25 @@ abstract: |
   **Keywords** (in `_quarto.yml`): words that your readers search for, and that are not already in the title.
   :::
 
+  ::: {.advice-tr}
+  Özeti en son, sonuçlar artık değişmediğinde yazın.
+  Bir paragraf yeterlidir, genellikle 150-250 kelime; derginizin sınırını kontrol edin.
+  Her parça için bir veya iki cümle yazın:
+
+  1. **Arka plan**: problem ve neden önemli olduğu.
+  2. **Boşluk**: önceki çalışmalarda eksik olan şey.
+  3. **Yöntem**: ne yaptığınız, hangi veriyi ve hangi temel algoritmayı (baseline) kullandığınız.
+  4. **Bulgular**: ana sonuç, sayılarla.
+  5. **Sonuç**: bulgunun ne anlama geldiği.
+
+  - Özet, makale okunmadan anlaşılmalıdır: atıf yapmayın, tablolara veya şekillere gönderme yapmayın ve kısaltmaları açıklayın.
+  - Her sayı Results bölümündekiyle aynı olmalıdır.
+  - Makalenin göstermediği bir şeyi vaat etmeyin.
+
+  **Başlık** (`_quarto.yml` içinde): problemi ve yöntemi yaklaşık 10-15 kelimeyle, alışılmadık kısaltmalar kullanmadan belirtin.
+  **Anahtar kelimeler** (`_quarto.yml` içinde): okuyucularınızın aradığı ve başlıkta bulunmayan kelimeler.
+  :::
+
   ABSTRACT HERE
 
   This article template is created to change more easily between different journal templates.
