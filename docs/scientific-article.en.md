@@ -14,16 +14,16 @@ A bachelor's degree adds a specialty, and a master's degree makes it deeper.
 Reading articles brings you to the edge of the circle, where nobody knows the answer yet.
 There you choose one point and push, until the edge moves a little.
 
-This page uses the same picture for a master's thesis, an article and a PhD thesis:
+This page uses the same picture for an article, a master's thesis and a PhD thesis:
 
-![Three circles of human knowledge: a master's thesis comes close to the edge, an article adds a tiny dent outside it, a PhD thesis adds a larger dent made of several additions](scientific-article/circle.en.svg)
+![Three circles of human knowledge: an article adds a tiny dent outside the edge, a master's thesis comes close to the edge, a PhD thesis adds a larger dent made of several additions](scientific-article/circle.en.svg)
 
-|                     | Master's thesis                            | Article                                 | PhD thesis                                   |
-|---------------------|--------------------------------------------|-----------------------------------------|----------------------------------------------|
-| **Where**           | Close to the edge                          | One tiny step over the edge             | A dent in the edge                           |
-| **What it shows**   | You know a topic well and can use its methods | One new result                       | You can do research on your own              |
-| **New knowledge**   | Welcome, but often not required            | Required                                | Required, often enough for several articles |
-| **Who checks it**   | Your advisor and a jury                    | Reviewers and editors of a journal      | Your advisor and a jury                      |
+|                     | Article                                 | Master's thesis                            | PhD thesis                                   |
+|---------------------|-----------------------------------------|--------------------------------------------|----------------------------------------------|
+| **Where**           | One tiny step over the edge             | Close to the edge                          | A dent in the edge                           |
+| **What it shows**   | One new result                       | You know a topic well and can use its methods | You can do research on your own              |
+| **New knowledge**   | Required                                | Welcome, but often not required            | Required, often enough for several articles |
+| **Who checks it**   | Reviewers and editors of a journal      | Your advisor and a jury                    | Your advisor and a jury                      |
 
 The exact rules depend on your university and your journal.
 A good master's thesis can contain a tiny addition too, and then it can become an article.
@@ -45,6 +45,9 @@ Find one small question that nobody has answered, and answer it well.
 
 - **New**: it adds something that was not known before, even if it is small.
 - **Connected**: it shows where the edge was before, with citations.
+  Every article [stands on the shoulders of giants](https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants): you can see a little further only because others did their work before you.
+  Isaac Newton wrote in 1675: "If I have seen further, it is by standing on the shoulders of giants."
+  Citations say on whose shoulders you stand.
 - **Supported**: data, experiments or proofs show that the claim is true.
 - **Repeatable**: others can do the same and check it.
 - **Honest**: it says where the result does not hold.
@@ -60,8 +63,12 @@ Before you write, complete this sentence:
 > Before this article, nobody knew ...
 > Now we know ..., because ...
 
+The first line is also known as the **research gap**: what is still missing in the knowledge of your field.
+The second line is your tiny addition, which fills this gap.
+You find the gap in the related works, and you state it in the introduction.
+
 For example: "Before this article, nobody knew whether a genetic algorithm finds better schedules than the usual rule in our type of factory.
-Now we know that it does for large problems but not for small ones, because we compared both on 40 problems."
+Now we know that it does, because we compared both on 40 problems."
 
 If you can complete it, continue with [IMRaD, the structure of the article](imrad.en.md).
 

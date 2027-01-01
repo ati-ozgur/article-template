@@ -14,16 +14,16 @@ Lisans bir uzmanlık ekler, yüksek lisans bu uzmanlığı derinleştirir.
 Makale okumak sizi çemberin sınırına, yanıtı henüz kimsenin bilmediği yere getirir.
 Orada bir nokta seçer ve sınır biraz hareket edene kadar itersiniz.
 
-Bu sayfa aynı resmi yüksek lisans tezi, makale ve doktora tezi için kullanır:
+Bu sayfa aynı resmi makale, yüksek lisans tezi ve doktora tezi için kullanır:
 
-![İnsanlığın bilgisini gösteren üç çember: yüksek lisans tezi sınıra yaklaşır, makale sınırın dışına küçücük bir çıkıntı ekler, doktora tezi birkaç eklemeden oluşan daha büyük bir çıkıntı ekler](scientific-article/circle.tr.svg)
+![İnsanlığın bilgisini gösteren üç çember: makale sınırın dışına küçücük bir çıkıntı ekler, yüksek lisans tezi sınıra yaklaşır, doktora tezi birkaç eklemeden oluşan daha büyük bir çıkıntı ekler](scientific-article/circle.tr.svg)
 
-|                     | Yüksek lisans tezi                         | Makale                                  | Doktora tezi                                 |
-|---------------------|--------------------------------------------|-----------------------------------------|----------------------------------------------|
-| **Nerede**          | Sınıra yakın                               | Sınırın küçücük bir adım ötesinde       | Sınırda bir çıkıntı                          |
-| **Neyi gösterir**   | Bir konuyu iyi bildiğinizi ve yöntemlerini kullanabildiğinizi | Yeni bir sonucu      | Bağımsız araştırma yapabildiğinizi           |
-| **Yeni bilgi**      | İyi olur, ama çoğu zaman şart değildir     | Şarttır                                 | Şarttır, çoğu zaman birkaç makaleye yeter    |
-| **Kim denetler**    | Danışmanınız ve jüri                       | Derginin hakemleri ve editörleri        | Danışmanınız ve jüri                         |
+|                     | Makale                                  | Yüksek lisans tezi                         | Doktora tezi                                 |
+|---------------------|-----------------------------------------|--------------------------------------------|----------------------------------------------|
+| **Nerede**          | Sınırın küçücük bir adım ötesinde       | Sınıra yakın                               | Sınırda bir çıkıntı                          |
+| **Neyi gösterir**   | Yeni bir sonucu      | Bir konuyu iyi bildiğinizi ve yöntemlerini kullanabildiğinizi | Bağımsız araştırma yapabildiğinizi           |
+| **Yeni bilgi**      | Şarttır                                 | İyi olur, ama çoğu zaman şart değildir     | Şarttır, çoğu zaman birkaç makaleye yeter    |
+| **Kim denetler**    | Derginin hakemleri ve editörleri        | Danışmanınız ve jüri                       | Danışmanınız ve jüri                         |
 
 Kesin kurallar üniversitenize ve derginize bağlıdır.
 İyi bir yüksek lisans tezi de küçücük bir ekleme içerebilir ve o zaman makaleye dönüşebilir.
@@ -45,6 +45,9 @@ Kimsenin yanıtlamadığı küçük bir soru bulun ve onu iyi yanıtlayın.
 
 - **Yeni**: küçük de olsa, daha önce bilinmeyen bir şey ekler.
 - **Bağlantılı**: sınırın daha önce nerede olduğunu atıflarla gösterir.
+  Her makale [devlerin omuzlarında durur](https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants): biraz daha uzağı görebilmenizin nedeni, başkalarının sizden önce yaptığı çalışmalardır.
+  Isaac Newton 1675'te şöyle yazmıştır: "Daha uzağı görebildiysem, bu devlerin omuzlarında durduğum içindir."
+  Atıflar, kimlerin omuzlarında durduğunuzu söyler.
 - **Destekli**: iddianın doğru olduğunu veriler, deneyler veya ispatlar gösterir.
 - **Tekrarlanabilir**: başkaları aynısını yapıp kontrol edebilir.
 - **Dürüst**: sonucun nerede geçerli olmadığını söyler.
@@ -60,8 +63,12 @@ Yazmaya başlamadan önce şu cümleyi tamamlayın:
 > Bu makaleden önce kimse ... bilmiyordu.
 > Artık ... biliyoruz, çünkü ...
 
+İlk satır **araştırma boşluğu** (research gap) olarak da bilinir: alanınızın bilgisinde hâlâ eksik olan şey.
+İkinci satır, bu boşluğu dolduran küçücük eklemenizdir.
+Boşluğu ilgili çalışmalarda (related works) bulur, giriş bölümünde (introduction) belirtirsiniz.
+
 Örneğin: "Bu makaleden önce, bizim türümüzdeki bir fabrikada genetik algoritmanın alışılmış kuraldan daha iyi çizelgeler bulup bulmadığını kimse bilmiyordu.
-Artık büyük problemlerde bulduğunu, küçüklerde ise bulmadığını biliyoruz, çünkü ikisini 40 problem üzerinde karşılaştırdık."
+Artık bulduğunu biliyoruz, çünkü ikisini 40 problem üzerinde karşılaştırdık."
 
 Cümleyi tamamlayabiliyorsanız [makalenin yapısı olan IMRaD](imrad.tr.md) ile devam edin.
 
