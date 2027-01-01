@@ -1,5 +1,10 @@
 # Related Works {#sec-related-works}
 
+<!-- Your literature search. This comment is not shown in the article. Add a line for each search:
+date | database | search words | number of results
+2027-03-09 | Google Scholar | "genetic algorithm" "hospital scheduling" | 120 (example, delete this line)
+-->
+
 ::: {.advice-en}
 Show what others did about the same problem or with similar methods, and what is still missing.
 The gap that you find here is the reason for your article, and it must agree with the gap in the Introduction.
@@ -25,7 +30,7 @@ The gap that you find here is the reason for your article, and it must agree wit
    - Web of Science
    - IEEE Xplore
 
-   Save the search words, the databases and the dates.
+   Save the search words, the databases and the dates in the comment at the top of this file.
 
 5. **Group the articles by topic**, e.g. by problem, by method or by data, and write one paragraph for each group.
 
@@ -78,7 +83,7 @@ Burada bulduğunuz boşluk makalenizin gerekçesidir ve Introduction bölümünd
    - Web of Science
    - IEEE Xplore
 
-   Arama kelimelerini, veri tabanlarını ve tarihleri kaydedin.
+   Arama kelimelerini, veri tabanlarını ve tarihleri bu dosyanın başındaki yoruma kaydedin.
 
 5. **Makaleleri konuya göre gruplayın**, örneğin probleme, yönteme veya veriye göre, ve her grup için bir paragraf yazın.
 

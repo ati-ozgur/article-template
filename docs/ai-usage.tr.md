@@ -31,6 +31,12 @@ Yapay zeka yönteminizin bir parçasıysa, örneğin verinizi etiketleyen bir di
 | Fazla güçlü iddialar         | Yalnızca sonuçlarınızın gösterdiğini söyleyin                         |
 | Gizli veya kişisel veri      | Yüklemeyin                                                            |
 
+### Bir makalenin PDF'ini yükleyebilir miyim?
+
+- **Açık erişimli makale**: lisansı izin veriyorsa evet, örneğin CC BY.
+- **Diğer makaleler**: hayır, çünkü yayıncının lisansı bunu yasaklayabilir.
+  Araca yalnızca özeti verin.
+
 ## Bu şablonda yapay zeka araçları için kurallar
 
 Bütün kurallar ana klasördeki tek bir dosyadadır: [AGENTS.md](https://github.com/ati-ozgur/article-template/blob/main/AGENTS.md) (İngilizce).

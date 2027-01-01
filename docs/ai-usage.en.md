@@ -30,6 +30,12 @@ If AI is part of your method, e.g. a language model that labels your data, descr
 | Claims that are too strong   | Say only what your results show                                       |
 | Confidential or personal data | Do not upload it                                                     |
 
+### May I upload the PDF of an article?
+
+- **Open access article**: yes, if its license allows it, e.g. CC BY.
+- **Other articles**: no, because the license of the publisher can forbid it.
+  Give the tool only the abstract.
+
 ## The rules for AI tools in this template
 
 All rules are in one file in the main folder: [AGENTS.md](https://github.com/ati-ozgur/article-template/blob/main/AGENTS.md).
