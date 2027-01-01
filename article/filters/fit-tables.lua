@@ -4,6 +4,8 @@
 -- Tables that should break across pages: {#tbl-x .longtable}
 -- Figures: images with a fixed size (e.g. Mermaid's fig-width in inches) are shrunk in the same
 -- way. Quarto itself only limits images without an explicit size.
+-- Tables without a label inside a callout, e.g. the writing advice, are replaced too: after a
+-- longtable in a callout, the rest of the page stays empty.
 -- Opt out for the whole document or one profile with "fit-tables: false" / "fit-figures: false".
 if not quarto.doc.is_format("latex") then return {} end
 
@@ -57,6 +59,15 @@ local function fit(tbl)
   return pandoc.Plain(out)
 end
 
+local function fit_in_callout(tbl)
+  local fitted = fit(tbl)
+  if not fitted then return nil end
+  -- \nointerlineskip: with double spacing LaTeX would let the table overlap the lines around it
+  fitted.content:insert(1, raw("\\par\\nointerlineskip\\medskip{\\centering "))
+  fitted.content:insert(raw("\\par}\\nointerlineskip\\medskip"))
+  return fitted
+end
+
 local function fit_image(img)
   return { raw("\\adjustbox{" .. LIMITS .. "}{"), img, raw("}") }
 end
@@ -71,6 +82,11 @@ return {
         -- sn-jnl wraps tables in threeparttable, which patches \tabular and must see it at the
         -- outer level. The scaled table uses the unpatched copy \fittabular inside it.
         .. "\\AtBeginDocument{\\let\\fittabular\\tabular\\let\\endfittabular\\endtabular}")
+    end },
+  { Callout = function(callout)
+      if not fit_tables then return nil end
+      callout.content = pandoc.Blocks(callout.content):walk({ Table = fit_in_callout })
+      return callout
     end },
   { FloatRefTarget = function(float)
       if float.type == "Figure" and fit_figures then
