@@ -1,0 +1,34 @@
+## Genetic operators {#sec-operators}
+
+::: {.advice-en}
+Explain how the algorithm creates new solutions from old ones.
+
+- **Initial population**: random, or partly from a heuristic such as the baseline?
+- **Selection**: e.g. tournament (with its size), roulette wheel or rank.
+- **Crossover** and **mutation**: the name of the operator, a citation, and how it works on your genome.
+  They must suit the genome: one-point crossover on a permutation produces invalid solutions.
+- **Replacement and elitism**: who survives to the next generation?
+- **Stopping criterion**: e.g. number of generations or fitness evaluations, or no improvement for a number of generations.
+
+Known operators need only a name and a citation.
+Explain your own operators in detail, with an example or pseudocode.
+Give the values, e.g. population size and mutation rate, in the experimental setup.
+Name the library and its version, e.g. Pyevolve3.
+:::
+
+@fig-ga-flow shows the flow of the genetic algorithm.
+
+```{mermaid}
+%%| label: fig-ga-flow
+%%| fig-cap: "Example GA flow"
+%%| fig-width: 2.6
+flowchart TD
+  A([Start]) --> B[Create initial population]
+  B --> C[Evaluate fitness]
+  C --> D{Stop?}
+  D -- No --> E[Selection]
+  E --> F[Crossover]
+  F --> G[Mutation]
+  G --> C
+  D -- Yes --> H([Return best solution])
+```

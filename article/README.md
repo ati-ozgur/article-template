@@ -78,6 +78,10 @@ Each listed file must start with a `#` heading.
 Turn it off for journals about evolutionary computation, whose readers know genetic algorithms: put `#` before its line in the list.
 Files starting with `_` are not listed there; another file includes them.
 
+Large sections are split into one file per subsection: `sections/methods.qmd` includes the files in `sections/methods/`.
+To leave out a subsection, delete its `include` line and its file.
+To add one, write a new file that starts with a `##` heading and include it.
+
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`
   (the project root), also for images: `![Caption](/images/figure.png){#fig-name}`.
 - **Cite** with `[@key]`, see [References](#references) for the format of the keys; **cross-reference** with `@fig-name`, `@tbl-name`, `@sec-name`, `@eq-name`.
@@ -138,7 +142,7 @@ If you change a key that is already cited, also change it in the text.
 - **PDF figures** are ignored by git, like all PDF files, because scripts normally create them.
   The GitHub workflow does not run these scripts, so it needs the figures in the repository.
   Add a PDF figure with `git add -f images/figure.pdf`.
-- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/methods.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
+- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/methods/_operators.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
   Set the size with `%%| fig-width:` (in inches).
 
 ### Tables and figures that do not fit

@@ -1,0 +1,21 @@
+## Fitness function {#sec-fitness}
+
+::: {.advice-en}
+The fitness function gives each genome a number, and the algorithm uses it to compare solutions.
+
+- Write it as a numbered equation, with the symbols of the Problem Definition.
+- Say whether it is maximized or minimized.
+- Explain how it differs from the objective function, e.g. penalties, weights or scaling.
+- Explain how you chose the weights and penalties.
+  If a penalty is too small, the best genome can be an invalid solution.
+- If there are several objectives, explain how they are combined, or use a multi-objective algorithm.
+- Report results with the objective function, because readers cannot interpret penalties.
+
+For the knapsack problem with values $v_i$, weights $w_i$ and capacity $W$, the penalty $p$ is paid for each unit over the capacity:
+
+$$
+f(x) = \sum_{i=1}^{n} v_i x_i - p \cdot \max\left(0, \sum_{i=1}^{n} w_i x_i - W\right)
+$$ {#eq-example-fitness}
+:::
+
+Fitness function here.

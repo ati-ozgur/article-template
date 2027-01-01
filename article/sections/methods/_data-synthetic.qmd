@@ -1,0 +1,16 @@
+## Synthetic data {#sec-data-synthetic}
+
+::: {.advice-en}
+Synthetic data is made by a program.
+You control its size and difficulty, and you may even know the best solution.
+
+- Explain how the data is generated: the distributions, their parameters and the random seed.
+- Generate problem instances of several sizes, e.g. small, medium and large, and several instances of each size.
+  The statistical comparison needs many instances, ideally more than 10.
+- Make some instances small enough to solve exactly, so that you can measure the distance to the best solution.
+- Explain why the data is realistic: which properties of the real problem does it have, and which are missing?
+- Publish the generator with the article.
+:::
+
+As an example, `code/generate_synthetic_data.py` generates points on a line with three levels of noise.
+There are 100 datasets of 20 points for each noise level.

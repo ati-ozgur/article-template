@@ -47,7 +47,7 @@ You can also render on GitHub without installing anything: *Actions → Render a
 - [ ] Replace the example:
   - the scripts in `code/`
   - `article/data/slope-errors.csv` and `article/tables/_table-slope-errors.qmd`
-  - the example text in `article/sections/_datasets.qmd` and `article/sections/experimental-results.qmd`
+  - the example text in `article/sections/methods/_data-synthetic.qmd` and `article/sections/experimental-results.qmd`
   - the claims in `article/scripts/audit/claims.py` and their functions in `sources.py`
 
 ## License

@@ -1,6 +1,0 @@
-## Datasets used in the study {#sec-datasets}
-
-Datasets information.
-
-As an example, `code/generate_synthetic_data.py` generates points on a line with three levels of noise.
-There are 100 datasets of 20 points for each noise level.

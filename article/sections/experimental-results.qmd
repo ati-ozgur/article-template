@@ -1,7 +1,5 @@
 # Experimental Results {#sec-experimental-results}
 
-{{< include /sections/_datasets.qmd >}}
-
 ## Example results {#sec-example-results}
 
 `code/run_experiment.py` fits a line to each dataset and writes @tbl-slope-errors.

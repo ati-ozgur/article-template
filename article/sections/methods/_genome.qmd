@@ -1,0 +1,17 @@
+## Genome {#sec-genome}
+
+::: {.advice-en}
+The genome (chromosome) is how a solution is written for the genetic algorithm.
+
+- Name the type, e.g. binary string, list of integers, list of real numbers, permutation or tree, and explain why it suits the problem.
+- Explain what one gene means, which values it can have, and how long the genome is.
+- Show a small example: a genome and the solution it represents.
+  Use the same example as in the Problem Definition.
+- Explain how a genome is decoded into a solution, if this is not obvious.
+- Can a genome represent an invalid solution?
+  If so, say how you handle it: penalty, repair, or operators that only produce valid solutions.
+
+For the knapsack problem, the genome is a binary string with one gene per item: `011` packs items 2 and 3.
+:::
+
+Genome here.

@@ -1,0 +1,17 @@
+## Real data {#sec-data-real}
+
+::: {.advice-en}
+Real data shows that your method works outside your own generator.
+Public benchmark instances also belong here: they let readers compare your results with other articles.
+
+- Say where the data comes from, with a citation or link, the version and the date of access.
+- Describe it in a table: number of instances, size, and the properties that make an instance difficult.
+- List every cleaning step, and how many records were removed and why.
+- Check the licence: may you use the data, and may you publish it?
+- Personal data needs permission, and often the approval of an ethics committee.
+  Ask before you collect it.
+
+If you have no real data, delete this subsection and write it as a limitation in the Discussion.
+:::
+
+Real data here.
