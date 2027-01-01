@@ -1,8 +1,13 @@
-# Default profile: generic PDF + Word preview, used when no --profile is given.
+# Default profile: HTML, PDF and Word for writing, used when no --profile is given.
+# `quarto preview` shows the first format below; add `--to pdf` to see the PDF.
 project:
   output-dir: _output/default
 
 format:
+  html:
+    number-sections: true
+    crossref:
+      chapters: true # one page per section: "Table 3.1", because every page starts at 1
   pdf:
     documentclass: article
     papersize: a4

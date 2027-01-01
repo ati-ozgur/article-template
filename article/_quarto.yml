@@ -33,7 +33,7 @@ crossref:
 
 # Journal profiles live in _quarto-<profile>.yml. Render one with:
 #   quarto render --profile <profile>
-# Without --profile, the "default" profile (plain PDF + Word preview) is used.
+# Without --profile, the "default" profile (HTML, plain PDF and Word) is used.
 profile:
   default: default
 
@@ -56,6 +56,7 @@ doublespacing: true
 
 filters:
   - filters/manuscript-options.lua
+  - filters/html-first-page.lua
   - filters/back-matter.lua
   - filters/fit-tables.lua
   - path: filters/turkish-suffix.lua # only active with `lang: tr`

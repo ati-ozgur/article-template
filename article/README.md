@@ -24,7 +24,9 @@ Each target journal is a [project profile](https://quarto.org/docs/projects/prof
 
 ```bash
 cd article
-quarto render                              # quick preview: plain PDF + Word
+quarto render                              # default profile: HTML, plain PDF and Word
+quarto preview                             # live preview in HTML, needs no LaTeX
+quarto preview --to pdf                    # live preview of the plain PDF
 quarto render --profile elsevier           # one journal profile
 quarto preview --profile elsevier          # live preview, renders again when you save
 python3 scripts/preview.py --profile elsevier   # same, also watches tables, abstract, ...
@@ -46,7 +48,8 @@ It passes all its arguments on to `quarto preview`.
 
 Output goes to `_output/<profile>/` (git-ignored):
 
-- `article.pdf` or `article.docx`.
+- `article.pdf` or `article.docx`, and for the default profile also `index.html` with one page per section.
+  HTML numbers tables and figures per section ("Table 3.1"), PDF and Word through the whole article ("Table 2").
   To use another name, change `output-file:` in `_quarto.yml`, e.g. `article-short-name`.
   Write no extension, and keep the `article` prefix: the GitHub workflow and `.gitignore` look for `article*`.
 - `submission/` and `<profile>-submission.zip`: everything a journal's submission
@@ -297,6 +300,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
   makes CSL citations work with classes that load natbib.
 
 - `filters/back-matter.lua`: headings of the statements at the end (author contributions, competing interests, data availability, acknowledgements, funding, AI use) for each journal.
+- `filters/html-first-page.lua`: HTML has one page per section; authors, abstract and keywords stay on the first page only.
 - `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
 - `filters/turkish-suffix.lua`: Turkish case suffixes after cross-references, only with `lang: tr`.
   In PDF only LaTeX knows the numbers, so the filter writes a `\trsuffix` command that picks the suffix while compiling.
