@@ -1,3 +1,25 @@
+<!-- Keep the statements that your journal asks for, in its order, and delete the others.
+The filter adds the headings, see filters/back-matter.lua. -->
+
+<!-- CRediT: what each author did. Use only the 14 roles from https://credit.niso.org/ and leave out those that nobody had:
+Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration,
+Resources, Software, Supervision, Validation, Visualization, Writing – original draft, Writing – review & editing.
+It names the authors: remove it for double-blind review. -->
+::: {.credit}
+**[Author 1]:** Conceptualization, Methodology, Software, Writing – original draft.
+**[Author 2]:** Data curation, Validation, Visualization, Writing – review & editing.
+:::
+
+<!-- Only if it is true for all authors. Otherwise describe the interests, e.g. employment, funding, patents. -->
+::: {.competing-interests}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+:::
+
+<!-- A link to the repository can show who the authors are: remove it for double-blind review. -->
+::: {.data-availability}
+The data and code of this study are available at [repository link or DOI].
+:::
+
 ::: {.acknowledgements}
 Acknowledgements here. We thank the anonymous reviewers for their helpful comments.
 :::

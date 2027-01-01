@@ -1,5 +1,17 @@
 -- Back-matter sections written once as fenced divs:
 --
+--   ::: {.credit}
+--   **Author 1:** Conceptualization, Software. ...
+--   :::
+--
+--   ::: {.competing-interests}
+--   The authors declare ...
+--   :::
+--
+--   ::: {.data-availability}
+--   The data and code are available at ...
+--   :::
+--
 --   ::: {.acknowledgements}
 --   We thank ...
 --   :::
@@ -12,11 +24,13 @@
 --   During the preparation of this work the authors used ...
 --   :::
 --
--- Sage (sagej.cls) gets its own environments (\begin{acks}, \begin{funding}),
--- which add the heading themselves, except for the AI declaration. Every other profile (LaTeX or Word) gets an
--- unnumbered section heading followed by the text.
+-- Sage (sagej.cls) has its own environments for some of them (`sage` below), which add
+-- the heading themselves. All others get an unnumbered section heading followed by the text.
 
 local sections = {
+  credit = { title = "CRediT authorship contribution statement" },
+  ["competing-interests"] = { title = "Declaration of competing interest", sage = "dci" },
+  ["data-availability"] = { title = "Data availability" },
   acknowledgements = { title = "Acknowledgements", sage = "acks" },
   funding = { title = "Funding", sage = "funding" },
   ["ai-declaration"] = {

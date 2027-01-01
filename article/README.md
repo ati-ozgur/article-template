@@ -79,10 +79,10 @@ Files starting with `_` are not listed there; another file includes them.
 - **Tables** written as Markdown work in both PDF and Word.
   <https://www.tablesgenerator.com/markdown_tables> converts Excel/CSV data.
 - **Wide or tall tables and figures** are shrunk to fit the page in PDF, see [Tables and figures that do not fit](#tables-and-figures-that-do-not-fit).
-- **Acknowledgements and funding** are written as `::: {.acknowledgements}` and
-  `::: {.funding}` divs in `sections/_back-matter.qmd`, which `sections/conclusion.qmd` includes. Sage gets its own `acks` /
-  `funding` environments, other journals an unnumbered section
-  (see `filters/back-matter.lua`).
+- **Statements at the end** are divs in `sections/_back-matter.qmd`, which `sections/conclusion.qmd` includes: `.credit` (author contributions), `.competing-interests`, `.data-availability`, `.acknowledgements` and `.funding`.
+  Keep those that your journal asks for, in its order, and delete the others.
+  `filters/back-matter.lua` adds the headings in the wording of Elsevier; other journals may want other titles.
+  Sage has its own environments for competing interests, acknowledgements and funding.
 - **Declaration of AI use** is a `::: {.ai-declaration}` div in the same file, commented out by default.
   The filter adds the heading that Elsevier journals ask for; other journals may want another title.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
@@ -133,7 +133,7 @@ Those that already fit keep their size, and Word output is not affected.
 ### Double-blind review
 
 1. In `_quarto.yml`, change `authors.yml` to `double-blind-authors.yml` under `metadata-files:`.
-2. Check the text for sentences that show who you are: your own software, your institution, links to your repositories, "in our earlier work", acknowledgements and funding.
+2. Check the text for sentences that show who you are: your own software, your institution, links to your repositories, "in our earlier work", acknowledgements, funding, author contributions and the data availability link.
    Cite your own papers in the third person.
 3. Leave `running-head` (Sage) and `running-author` (Elsevier CRC) empty.
 4. Render, then search the text and the properties of the PDF for your names:
@@ -296,7 +296,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 - `filters/manuscript-options.lua`: line numbers, double spacing, and a fix that
   makes CSL citations work with classes that load natbib.
 
-- `filters/back-matter.lua`: acknowledgements, funding and the declaration of AI use for each journal.
+- `filters/back-matter.lua`: headings of the statements at the end (author contributions, competing interests, data availability, acknowledgements, funding, AI use) for each journal.
 - `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
 - `filters/turkish-suffix.lua`: Turkish case suffixes after cross-references, only with `lang: tr`.
   In PDF only LaTeX knows the numbers, so the filter writes a `\trsuffix` command that picks the suffix while compiling.
