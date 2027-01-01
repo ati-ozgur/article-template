@@ -142,14 +142,6 @@ def main() -> int:
         print("bundle-submission: no output files, nothing to bundle")
         return 0
 
-    # The default profile shows the writing advice. It is active together with a journal profile
-    # if the journal is missing in the list of _quarto.yml.
-    journals = sorted(name for name in active_profiles() - {"default"} if (root / f"_quarto-{name}.yml").exists())
-    if "default" in active_profiles() and journals:
-        print(f"bundle-submission: add {', '.join(journals)} to the first list under `profile: group:` in _quarto.yml, "
-              "otherwise the default profile is active too and the output contains the writing advice")
-        return 1
-
     bundle = out_dir / "submission"
     if bundle.exists():
         shutil.rmtree(bundle)

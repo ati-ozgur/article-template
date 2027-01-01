@@ -374,7 +374,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
    existing ones, e.g. `_extensions/sage/`).
 2. Create `_quarto-<name>.yml` with `format: <name>-pdf:` and a `csl:`.
 3. Add `<name>` to the first list under `profile: group:` in `_quarto.yml`.
-   Without this, the default profile is used too and the render stops with an error.
+   Without this, the default profile is used too, and the article shows the writing advice.
 4. Add `<name>` to the profile list in `.github/workflows/render.yml`.
 
 ## GitHub Actions
