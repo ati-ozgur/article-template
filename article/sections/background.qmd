@@ -1,17 +1,20 @@
 # Background {#sec-background}
 
 ::: {.advice-en}
-**Warning: turn this section off if your target journal is about evolutionary computation.**
-Its readers already know genetic algorithms.
+**Warning: turn this section off if your target journal is specific journal.**
+For example if target journal is about evolutionary computation, its readers already know genetic algorithms.
 To turn it off, put `#` before `- sections/background.qmd` in `_quarto.yml`.
 
 In other journals, explain here what the readers need to know to understand the rest of the article.
 
-- **Journal about your application**, e.g. logistics or health: explain the basics of genetic algorithms briefly, because many readers do not know them.
-- **Journal about evolutionary computation**: no Background section.
-  If the application is not well known, explain it in the Problem Definition section.
+Look at your target journal articles to see how they handled this issue: do they have such a section, and what do they explain there?
 
-Look at the recent articles that you found in your target journal: do they have such a section, and what do they explain there?
+- **Generalist Journals** You may have to write more about genetic algorithms and others background topics. 
+- **Journal about your application**, e.g. defence, logistics or health: explain the basics of genetic algorithms briefly, because many readers do not know them.
+- **Specialist Journals**: no Background section.
+If the application is not well known, explain it in the Problem Definition section.
+
+
 
 - Explain only what you use later in the article.
 - Keep it short, and cite a book or a review article for the details.
@@ -23,4 +26,4 @@ Look at the recent articles that you found in your target journal: do they have 
 
 Background here.
 
-{{< lipsum 1 >}}
+- It should explain how your algorithm (i.e. Genetic Algorithms) works
