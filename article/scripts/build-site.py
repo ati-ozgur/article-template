@@ -5,7 +5,7 @@
     python3 scripts/build-site.py --lang en       # only in English
     python3 -m http.server -d _output/site        # then open http://localhost:8000
 
-Writes _output/site/ with a start page and <language>/<method>/. Each version is rendered in a
+Writes _output/site/ with a start page, <language>/imrad.html (from docs/) and <language>/<method>/. Each version is rendered in a
 temporary copy of the article, so nothing else in the project changes. Needs Quarto, but no LaTeX.
 """
 
@@ -19,8 +19,11 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import imrad_figures
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_output" / "site"
+DOCS = ROOT.parent / "docs"
 REPOSITORY = "https://github.com/ati-ozgur/article-template"
 JOBS = 4  # versions rendered at the same time
 
@@ -34,26 +37,30 @@ METHODS = {
                      "Algorithm, exact method and complexity, with a scheduling example."),
 }
 LANGUAGES = {"en": "English", "tr": "Türkçe"}
+# the start page in Turkish: folder: (name, description)
+TURKISH = {
+    "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
+    "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
+    "machine-learning": ("Makine öğrenmesi", "Veri hazırlama, doğrulama, model ve eğitim."),
+    "deep-learning": ("Derin öğrenme", "Makine öğrenmesi ve sinir ağının mimarisi."),
+    "optimization": ("Sezgisel ve kesin yöntemler", "Algoritma, kesin yöntem ve karmaşıklık; çizelgeleme örneğiyle."),
+}
 
-START_PAGE = """<!DOCTYPE html>
-<html lang="en">
+PAGE = """<!DOCTYPE html>
+<html lang="{language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Journal article template</title>
+<title>{title}</title>
 <style>
 :root {{ color-scheme: light dark; }}
-body {{ font: 1.05rem/1.6 system-ui, sans-serif; max-width: 44rem; margin: 3rem auto; padding: 0 1rem; }}
+body {{ font: 1.05rem/1.6 system-ui, sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; }}
 li {{ margin: .6rem 0; }}
+img {{ max-width: 100%; height: auto; }}
 </style>
 </head>
 <body>
-<h1>Journal article template</h1>
-<p>An example article with advice on what to write in each section.
-Choose the method of your article.</p>
-{lists}
-<p>To write your own article, create a repository from the
-<a href="{repository}">template on GitHub</a>.</p>
+{content}
 </body>
 </html>
 """
@@ -73,7 +80,9 @@ def site_profile(language: str, method: str) -> dict:
             "repo-actions": ["source"],
             "navbar": {
                 "title": "Journal article template",
-                "left": [{"text": "All versions", "href": "/../../index.html"}, {"text": "Method", "menu": others}],
+                "left": [{"text": "All versions", "href": "/../../index.html"},
+                         {"text": "IMRaD", "href": "/../imrad.html"},
+                         {"text": "Method", "menu": others}],
             },
         },
     }
@@ -96,14 +105,32 @@ def build(language: str, method: str) -> str | None:
 
 
 def start_page(languages: list[str]) -> str:
-    lists = []
+    content = ["<h1>Journal article template</h1>",
+               "<p>An example article with advice on what to write in each section.",
+               "Choose the method of your article.</p>"]
     for language in languages:
         if len(languages) > 1:
-            lists.append(f"<h2>{LANGUAGES[language]}</h2>")
-        items = [f'<li><a href="{language}/{folder}/index.html">{html.escape(name)}</a><br>{html.escape(text)}</li>'
-                 for folder, (_, name, text) in METHODS.items()]
-        lists.append("<ul>\n" + "\n".join(items) + "\n</ul>")
-    return START_PAGE.format(lists="\n".join(lists), repository=REPOSITORY)
+            content.append(f"<h2>{LANGUAGES[language]}</h2>")
+        entries = {"imrad": ("IMRaD", "The structure of a research article, with figures.")}
+        entries |= {folder: (name, text) for folder, (_, name, text) in METHODS.items()}
+        if language == "tr":
+            entries |= TURKISH
+        items = []
+        for folder, (name, text) in entries.items():
+            page = "imrad.html" if folder == "imrad" else f"{folder}/index.html"
+            items.append(f'<li><a href="{language}/{page}">{html.escape(name)}</a><br>{html.escape(text)}</li>')
+        content += ["<ul>", *items, "</ul>"]
+    content.append(f'<p>To write your own article, create a repository from the <a href="{REPOSITORY}">template on GitHub</a>.</p>')
+    return PAGE.format(language="en", title="Journal article template", content="\n".join(content))
+
+
+def imrad_page(language: str) -> str:
+    source = DOCS / f"imrad.{language}.md"
+    run = subprocess.run(["quarto", "pandoc", "-f", "gfm-implicit_figures", "-t", "html", str(source)],
+                         capture_output=True, text=True, check=True)
+    title = source.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+    back = '<p><a href="../index.html">Journal article template</a></p>\n'
+    return PAGE.format(language=language, title=html.escape(title), content=back + run.stdout)
 
 
 def main() -> int:
@@ -123,6 +150,9 @@ def main() -> int:
                 failed = True
                 print(error, file=sys.stderr)
     (SITE / "index.html").write_text(start_page(languages), encoding="utf-8")
+    for language in languages:
+        imrad_figures.write(SITE / language / "imrad")
+        (SITE / language / "imrad.html").write_text(imrad_page(language), encoding="utf-8")
     print(f"written: {SITE.relative_to(ROOT)}")
     return 1 if failed else 0
 

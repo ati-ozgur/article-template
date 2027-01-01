@@ -380,7 +380,11 @@ python3 -m http.server -d _output/site        # then open http://localhost:8000
 It is for the template, not for your article, and needs no LaTeX.
 `.github/workflows/website.yml` publishes it at <https://ati-ozgur.github.io/article-template/> after each push to `main`.
 It runs only in the template repository, so your own article is never published; you can delete this workflow.
-To add a method, add it to `METHODS` in the script.
+To add a method, add it to `METHODS` in the script and in `scripts/imrad_figures.py`.
+
+The website also has an IMRaD page, written in `docs/imrad.en.md` and `docs/imrad.tr.md`.
+Its figures take the section names from the `.qmd` files.
+After you add or rename a section, run `python3 scripts/imrad_figures.py` to update the copies in `docs/imrad/` that the main README shows.
 
 ### Adding a journal
 
