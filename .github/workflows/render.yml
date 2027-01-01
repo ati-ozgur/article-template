@@ -2,7 +2,8 @@ name: Render article
 
 # Run from the Actions tab: "Render article" -> "Run workflow" -> pick a profile.
 # Renders only that profile and uploads the PDF/DOCX and the submission zip.
-# To add a journal: create article/_quarto-<name>.yml and add <name> to the options below.
+# To add a journal: create article/_quarto-<name>.yml and add <name> to the options below
+# and to the first list under `profile: group:` in article/_quarto.yml.
 
 on:
   workflow_dispatch:

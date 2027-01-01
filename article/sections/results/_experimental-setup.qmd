@@ -18,11 +18,18 @@ Plan this before you run them: a missing baseline or too few instances cannot be
 Save the results of every run in a file, not only the averages: the statistical comparison needs them.
 :::
 
-<!-- Parameters of your method: keep its line. Remove the comment marks around a line to turn it on. -->
+<!-- Parameters of your method. The method is chosen in _quarto.yml (profile: group:). -->
+
+::: {.content-visible when-profile="genetic-algorithm"}
 {{< include /sections/methods/genetic-algorithm/_parameters.qmd >}}
+:::
 
-<!-- {{< include /sections/methods/machine-learning/_parameters.qmd >}} -->
+::: {.content-visible when-profile="machine-learning"}
+{{< include /sections/methods/machine-learning/_parameters.qmd >}}
+:::
 
-<!-- {{< include /sections/methods/optimization/_parameters.qmd >}} -->
+::: {.content-visible when-profile="optimization"}
+{{< include /sections/methods/optimization/_parameters.qmd >}}
+:::
 
 Experimental setup here.

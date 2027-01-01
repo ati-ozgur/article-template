@@ -74,8 +74,13 @@ def latex_files_needed(root: Path, tex: str) -> list[tuple[Path, str]]:
     return needed
 
 
+def active_profiles() -> set[str]:
+    return {name for name in re.split(r"[,\s]+", os.environ.get("QUARTO_PROFILE", "")) if name}
+
+
 def used_files(root: Path) -> list[Path]:
     """abstract.yml, the sections in the chapters list of _quarto.yml, and the files that they include."""
+    active = active_profiles()
     config = (root / "_quarto.yml").read_text(encoding="utf-8")
     queue = [root / "abstract.yml"]
     queue += [root / name for name in re.findall(r"^\s*-\s*([\w./-]+\.qmd)\b", config, re.M)]
@@ -87,6 +92,9 @@ def used_files(root: Path) -> list[Path]:
         files.append(path)
         # an include in a comment is turned off
         text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+        # a block for another profile, e.g. another method, is hidden
+        text = re.sub(r'^::: \{\.content-visible when-profile="([^"]+)"\}\n(.*?)\n:::$',
+                      lambda m: m[2] if m[1] in active else "", text, flags=re.S | re.M)
         for name in re.findall(r"\{\{<\s*include\s+(\S+)\s*>\}\}", text):
             queue.append(root / name.lstrip("/") if name.startswith("/") else path.parent / name)
     return sorted(files)
@@ -133,6 +141,14 @@ def main() -> int:
     if not outputs:
         print("bundle-submission: no output files, nothing to bundle")
         return 0
+
+    # The default profile shows the writing advice. It is active together with a journal profile
+    # if the journal is missing in the list of _quarto.yml.
+    journals = sorted(name for name in active_profiles() - {"default"} if (root / f"_quarto-{name}.yml").exists())
+    if "default" in active_profiles() and journals:
+        print(f"bundle-submission: add {', '.join(journals)} to the first list under `profile: group:` in _quarto.yml, "
+              "otherwise the default profile is active too and the output contains the writing advice")
+        return 1
 
     bundle = out_dir / "submission"
     if bundle.exists():

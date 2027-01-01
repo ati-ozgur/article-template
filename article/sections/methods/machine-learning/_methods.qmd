@@ -6,8 +6,10 @@
 
 {{< include /sections/methods/machine-learning/_model.qmd >}}
 
-<!-- Only for neural networks: remove the comment marks of the next line. -->
+<!-- Only for neural networks: `--profile machine-learning,deep-learning`. -->
 
-<!-- {{< include /sections/methods/machine-learning/_deep-learning.qmd >}} -->
+::: {.content-visible when-profile="deep-learning"}
+{{< include /sections/methods/machine-learning/_deep-learning.qmd >}}
+:::
 
 {{< include /sections/methods/machine-learning/_training.qmd >}}

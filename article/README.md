@@ -84,27 +84,31 @@ To add one, write a new file that starts with a `##` heading and include it.
 
 #### Choosing the method
 
-What belongs to one method only is in its own folder:
+What belongs to one method only is in its own folder in `sections/methods/`, and a [profile](https://quarto.org/docs/projects/profiles.html) turns it on:
 
-- `sections/methods/genetic-algorithm/`: on by default.
-- `sections/methods/machine-learning/`: off by default.
-  For neural networks, also turn on `_deep-learning.qmd` in its `_methods.qmd`.
-- `sections/methods/optimization/`: heuristics and exact methods, e.g. for scheduling, off by default.
+| Profile             | Method                                                        |
+|---------------------|---------------------------------------------------------------|
+| `genetic-algorithm` | Genetic algorithm (default)                                   |
+| `machine-learning`  | Machine learning                                              |
+| `optimization`      | Heuristics and exact methods                                  |
+| `deep-learning`     | Adds the network architecture to `machine-learning`           |
+| `scheduling`        | Adds a scheduling example to the advice, for any method       |
 
-These lines include a method:
+**Choose your method once:** put it first in the second list under `profile: group:` in `_quarto.yml`.
+It is then used in every command.
 
-| File with the line                     | Includes from the folder of the method |
-|----------------------------------------|----------------------------------------|
-| `sections/background.qmd`              | `_background.qmd`                      |
-| `sections/problem-definition.qmd`      | `_problem-example.qmd`: a scheduling or machine learning example, not needed for genetic algorithms |
-| `sections/methods.qmd`                 | `_methods.qmd`, which includes the subsections |
-| `sections/results/_experimental-setup.qmd` | `_parameters.qmd`                  |
+To use another method, or an addition, name it in the command:
 
-To turn a method on, remove the comment marks around its lines.
-The scheduling example can also be turned on alone, e.g. for a genetic algorithm that solves a scheduling problem.
-An article can use two methods, e.g. a genetic algorithm that tunes a neural network.
-Delete the lines of a method that you do not use, or turn them off with a comment on the same line: `<!-- {{< include /file.qmd >}} -->`.
-Do not put it in a comment of several lines: Quarto still includes the file there.
+```bash
+quarto preview --profile machine-learning
+quarto preview --profile machine-learning,deep-learning
+quarto render --profile elsevier,genetic-algorithm,scheduling
+```
+
+Two methods can be used together, e.g. `genetic-algorithm,machine-learning` for a genetic algorithm that tunes a neural network.
+
+The files of a method are included in blocks such as `::: {.content-visible when-profile="machine-learning"}` in `sections/background.qmd`, `sections/problem-definition.qmd`, `sections/methods.qmd` and `sections/results/_experimental-setup.qmd`.
+The methods that you do not use are hidden, so you can keep or delete their blocks and folders.
 
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`
   (the project root), also for images: `![Caption](/images/figure.png){#fig-name}`.
@@ -368,7 +372,9 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
    file and `partials/title.tex` / `partials/before-body.tex` (copy one of the
    existing ones, e.g. `_extensions/sage/`).
 2. Create `_quarto-<name>.yml` with `format: <name>-pdf:` and a `csl:`.
-3. Add `<name>` to the profile list in `.github/workflows/render.yml`.
+3. Add `<name>` to the first list under `profile: group:` in `_quarto.yml`.
+   Without this, the default profile is used too and the render stops with an error.
+4. Add `<name>` to the profile list in `.github/workflows/render.yml`.
 
 ## GitHub Actions
 

@@ -36,8 +36,15 @@ crossref:
 # Journal profiles live in _quarto-<profile>.yml. Render one with:
 #   quarto render --profile <profile>
 # Without --profile, the "default" profile (HTML, plain PDF and Word) is used.
+# The method of the article is a profile too. In each list the first one is used if you name none:
+# put your method first in the second list.
+#   quarto render --profile <journal>,<method>
+# Add the name of a new journal profile to the first list.
 profile:
-  default: default
+  group:
+    - [default, elsevier, elsevier-crc, springer-nature, springer-svjour3, ieee, sage, docx, audit]
+    - [genetic-algorithm, machine-learning, optimization]
+# Additions, not in a list: deep-learning (with machine-learning), scheduling (with any method)
 
 # Authors, affiliations and abstract are written once and shared by every journal profile.
 metadata-files:

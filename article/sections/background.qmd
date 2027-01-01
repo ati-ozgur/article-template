@@ -27,9 +27,16 @@ If the application is not well known, explain it in the Problem Definition secti
 
 Background here.
 
-<!-- Background of the method: keep the line of your method. Remove the comment marks around a line to turn it on. -->
+<!-- Background of the method. The method is chosen in _quarto.yml (profile: group:). -->
+
+::: {.content-visible when-profile="genetic-algorithm"}
 {{< include /sections/methods/genetic-algorithm/_background.qmd >}}
+:::
 
-<!-- {{< include /sections/methods/machine-learning/_background.qmd >}} -->
+::: {.content-visible when-profile="machine-learning"}
+{{< include /sections/methods/machine-learning/_background.qmd >}}
+:::
 
-<!-- {{< include /sections/methods/optimization/_background.qmd >}} -->
+::: {.content-visible when-profile="optimization"}
+{{< include /sections/methods/optimization/_background.qmd >}}
+:::

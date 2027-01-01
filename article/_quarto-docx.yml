@@ -2,7 +2,8 @@
 #   quarto render --profile docx
 # Double spacing and line numbers come from templates/word/reference.docx.
 # For a specific journal, copy this file to _quarto-docx-<journal>.yml and point
-# reference-doc / csl at the journal's own template and citation style.
+# reference-doc / csl at the journal's own template and citation style,
+# and add docx-<journal> to the first list under `profile: group:` in _quarto.yml.
 project:
   output-dir: _output/docx
 

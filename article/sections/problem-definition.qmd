@@ -97,12 +97,15 @@ This can differ from the objective function, e.g. when the fitness function adds
    The problem is NP-hard [@Karp1972Reducibility], so exact methods can become too slow for large instances.
 :::
 
-<!-- More examples. Remove the comment marks around a line to turn it on.
-The scheduling example is also useful if you solve a scheduling problem with a genetic algorithm. -->
+<!-- More examples, for machine learning and with `,scheduling` added to the profile, see README.md. -->
 
-<!-- {{< include /sections/methods/optimization/_problem-example.qmd >}} -->
+::: {.content-visible when-profile="scheduling"}
+{{< include /sections/methods/optimization/_problem-example.qmd >}}
+:::
 
-<!-- {{< include /sections/methods/machine-learning/_problem-example.qmd >}} -->
+::: {.content-visible when-profile="machine-learning"}
+{{< include /sections/methods/machine-learning/_problem-example.qmd >}}
+:::
 
 Problem definition here.
 
