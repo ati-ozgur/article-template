@@ -96,6 +96,32 @@ This can differ from the objective function, e.g. when the fitness function adds
    Each item is packed or not, so there are $2^n$ possible selections: 8 for the three items above, but more than one billion for 30 items.
    The problem is NP-hard [@Karp1972Reducibility], so exact methods can become too slow for large instances.
 
+**Example: a scheduling problem.**
+A factory has $m$ identical machines and $n$ jobs, and job $j$ needs $p_j$ hours on any machine.
+Each job runs on one machine without a break, and a machine does one job at a time.
+All jobs should be finished as early as possible: the time when the last job ends is the makespan $C_{\max}$.
+The decision variable $x_{jk}$ is 1 if job $j$ runs on machine $k$ and 0 if not.
+We minimize the makespan (@eq-example-makespan), no machine works longer than the makespan (@eq-example-load), and each job runs on exactly one machine (@eq-example-assignment).
+
+$$
+\min C_{\max}
+$$ {#eq-example-makespan}
+
+$$
+\sum_{j=1}^{n} p_j x_{jk} \le C_{\max}, \qquad k = 1, \dots, m
+$$ {#eq-example-load}
+
+$$
+\sum_{k=1}^{m} x_{jk} = 1, \quad x_{jk} \in \{0, 1\}, \qquad j = 1, \dots, n
+$$ {#eq-example-assignment}
+
+With two machines and jobs of 3, 3, 2, 2 and 2 hours, the best makespan is 6 hours: the two long jobs on one machine and the three short jobs on the other.
+Scheduling articles often use the short notation of Graham et al. [@Graham1979Optimization], in which this problem is $P||C_{\max}$.
+It is NP-hard already with two machines [@Lenstra1977Complexity].
+
+For your own scheduling problem, say also whether jobs have release dates, due dates, a fixed order or setup times, and whether a job can be interrupted.
+A Gantt chart is a good figure for the small example.
+
 **Machine learning problems** are described with other words.
 Follow the same steps, but define these instead:
 
