@@ -10,9 +10,10 @@ It names the authors: remove it for double-blind review. -->
 **[Author 2]:** Data curation, Validation, Visualization, Writing – review & editing.
 :::
 
-<!-- Only if it is true for all authors. Otherwise describe the interests, e.g. employment, funding, patents. -->
+<!-- Only if it is true for all authors. Otherwise describe the interests, e.g. employment, funding, patents.
+Delete the text in brackets after all authors have confirmed it. -->
 ::: {.competing-interests}
-The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+[Confirm with all authors] The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 :::
 
 <!-- A link to the repository can show who the authors are: remove it for double-blind review. -->
@@ -24,8 +25,10 @@ The data and code of this study are available at [repository link or DOI].
 Acknowledgements here. We thank the anonymous reviewers for their helpful comments.
 :::
 
+<!-- Only if it is true. Otherwise name the funder and the grant number.
+Delete the text in brackets after all authors have confirmed it. -->
 ::: {.funding}
-Funding statement here. This research received no specific grant from any funding agency
+[Confirm with all authors] This research received no specific grant from any funding agency
 in the public, commercial, or not-for-profit sectors.
 :::
 
