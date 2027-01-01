@@ -22,7 +22,15 @@ Choose the test when you plan the experiments, because it decides how many insta
 - Report the test, the number of instances and runs, the p-value and the effect size.
 - "Not significant" does not mean "equal": you only could not show a difference.
 
-These tests do not assume a normal distribution, which the results of such experiments often do not have.
+**Machine learning:** an instance is usually one dataset.
+
+- **Many datasets**: use the table above, with one value per dataset and model, e.g. the mean over the folds.
+- **Folds are not independent**, because their training data overlaps.
+  Do not count them as datasets or as independent runs: a t-test on the folds finds differences that do not exist more often than it should [@Dietterich1998Approximate].
+- **One dataset**: use McNemar's test if each model is trained once, or the 5x2 cross-validation test if you can train each model 10 times [@Dietterich1998Approximate].
+- **Different random seeds** show how stable the training is, not how the model works on other data.
+
+The tests in the table do not assume a normal distribution, which the results of such experiments often do not have.
 In Python, `scipy.stats` has `mannwhitneyu`, `wilcoxon` and `friedmanchisquare`.
 :::
 
