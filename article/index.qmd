@@ -1,5 +1,6 @@
 # Introduction {#sec-introduction}
 
+::: {.advice-en}
 We suggest to follow the CARS model of Swales [@Swales2014Create] in introductions.
 
 - **Move 1:** Establishing a Territory
@@ -18,11 +19,41 @@ We suggest to follow the CARS model of Swales [@Swales2014Create] in introductio
   Steps (1A or 1B) are almost always present, but other steps could be skipped.
   - **Step 1A:** Outlining Purposes
   - **Step 1B:** Announcing Present Research
+  - **Step 2:** Announcing Principal Findings
+  - **Step 3:** Indicating the Structure of the Research Article
 
 It is good practice to cite your target journal in present research.
 For example @Dalkilic2025Comparison did XYZ.
 Citing at least 3-5 recent articles (last 5 years) from your target journal prevents desk reject from most journals.
+:::
 
+::: {.advice-tr}
+Giriş bölümünde Swales'in CARS modelini [@Swales2014Create] izlemenizi öneririz.
 
-  - **Step 2:** Announcing Principal Findings
-  - **Step 3:** Indicating the Structure of the Research Article
+- **Hamle 1:** Alanı tanıtma (Establishing a Territory)
+  - **Adım 1:** Konunun önemini belirtme
+  - **Adım 2:** Konu hakkında genel bilgi verme
+  - **Adım 3:** Önceki çalışmaları gözden geçirme.
+    Bu kısmın kısa olmasını tercih ederim.
+    Burada yalnızca önemli çalışmalara atıf yapar, daha kapsamlı bir ilgili çalışmalar bölümünü ayrıca yazarım.
+    Mümkünse bu kısımda hedef dergiden makalelere atıf yapın.
+- **Hamle 2:** Boşluğu gösterme (Establishing a Niche)
+  - **Yol 1:** Önceki görüşlere karşı çıkma
+  - **Yol 2:** Bir eksikliği gösterme
+  - **Yol 3:** Soru sorma
+  - **Yol 4:** Bir geleneği sürdürme
+- **Hamle 3:** Boşluğu doldurma (Occupying a Niche).
+  Adım 1A veya 1B hemen hemen her zaman bulunur, diğer adımlar atlanabilir.
+  - **Adım 1A:** Amaçları belirtme
+  - **Adım 1B:** Bu çalışmayı tanıtma
+  - **Adım 2:** Başlıca bulguları duyurma
+  - **Adım 3:** Makalenin yapısını belirtme
+
+Çalışmanızı tanıtırken hedef derginize atıf yapmak iyi bir uygulamadır.
+Örneğin @Dalkilic2025Comparison XYZ yaptı.
+Hedef derginizden son 5 yılda yayımlanmış en az 3-5 makaleye atıf yapmak, çoğu dergide makalenin hakeme gönderilmeden reddedilmesini (desk reject) önler.
+:::
+
+Introduction here.
+
+{{< lipsum 1 >}}
