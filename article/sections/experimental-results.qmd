@@ -1,5 +1,22 @@
 # Experimental Results {#sec-experimental-results}
 
+<!-- The setup and the statistical comparison are files in sections/results/. To leave one out, delete its line here and its file. -->
+
+::: {.advice-en}
+Say what you found; explain why in the Discussion.
+
+- Start each part with the question it answers, then show the table or figure, then say in words what it shows.
+- Compare with the baseline in every table.
+- Report the median and the spread over all runs, not only the best run.
+- Report bad results too, e.g. instances where the baseline wins.
+- Be careful with words: "better on 8 of the 12 instances" is a result, "much better" is an opinion.
+  Write "significant" only for the result of a statistical test.
+- Figures that often help: box plots of the runs, and the best fitness in each generation (convergence).
+- Take every number from a file in `data/`, and check them with `scripts/audit/audit.py`.
+:::
+
+{{< include /sections/results/_experimental-setup.qmd >}}
+
 ## Example results {#sec-example-results}
 
 `code/run_experiment.py` fits a line to each dataset and writes @tbl-slope-errors.
@@ -7,3 +24,5 @@ The median slope error is 0.030, 0.058 and 0.125 at noise levels of 0.5, 1.0 and
 The error increases with the noise.
 
 {{< include /tables/_table-slope-errors.qmd >}}
+
+{{< include /sections/results/_statistical-comparison.qmd >}}

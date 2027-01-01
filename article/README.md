@@ -78,7 +78,7 @@ Each listed file must start with a `#` heading.
 Turn it off for journals about evolutionary computation, whose readers know genetic algorithms: put `#` before its line in the list.
 Files starting with `_` are not listed there; another file includes them.
 
-Large sections are split into one file per subsection: `sections/methods.qmd` includes the files in `sections/methods/`.
+Large sections are split into one file per subsection: `sections/methods.qmd` includes the files in `sections/methods/`, and `sections/experimental-results.qmd` those in `sections/results/`.
 To leave out a subsection, delete its `include` line and its file.
 To add one, write a new file that starts with a `##` heading and include it.
 
