@@ -22,7 +22,7 @@ Bir cümle bulunduğu parçanın sorusunu yanıtlamıyorsa onu başka bir parça
 Bilgisayar bilimi makalelerinde uzun parçalar genellikle bölündüğü için şablonda dörtten fazla bölüm vardır.
 
 - **Introduction** parçası Introduction, Related Works, Background ve Problem Definition bölümlerine ayrılır.
-  Derginizin okuyucuları yönteminizi biliyorsa Background bölümünü kapatın.
+Derginizin okuyucuları yönteminizi biliyorsa Background bölümünü kapatın.
 - **Discussion** parçası Discussion ve Conclusion bölümlerine ayrılır.
 - **Abstract** kendi içinde küçük bir IMRaD'dir: her parça için bir veya iki cümle.
 
