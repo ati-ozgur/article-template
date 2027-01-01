@@ -12,6 +12,7 @@ temporary copy of the article, so nothing else in the project changes. Needs Qua
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -119,7 +120,9 @@ def build(language: str, method: str) -> str | None:
         # JSON is valid YAML
         (copy / "_quarto-site.yml").write_text(json.dumps(site_profile(language, method)), encoding="utf-8")
         run = subprocess.run(["quarto", "render", "--to", "html", "--profile", f"site,default,{METHODS[method][0]}"],
-                             cwd=copy, capture_output=True, text=True)
+                             cwd=copy, capture_output=True, text=True,
+                             # versions rendered at the same time must not share Quarto's cache: "database is locked"
+                             env=os.environ | {"XDG_CACHE_HOME": str(Path(folder) / "cache")})
         if run.returncode != 0:
             return (run.stdout + run.stderr)[-3000:]
         shutil.copytree(copy / "_output" / "default", SITE / language / method,
