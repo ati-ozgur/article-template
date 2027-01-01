@@ -1,0 +1,29 @@
+::: {.advice-en}
+**Machine learning problems** are described with other words.
+Follow the same steps, but define these instead:
+
+| Optimization                 | Machine learning                                      |
+|------------------------------|-------------------------------------------------------|
+| Parameters                   | Inputs: what is known for each example                |
+| Decision variables           | Target: what is predicted                             |
+| Objective function           | Measure of quality on new data                        |
+| Constraints                  | Limits, e.g. prediction time or which inputs are allowed |
+| Size of the search space     | Why simple rules are not enough                       |
+
+**Example: predicting machine failures.**
+A factory wants to repair its machines before they fail.
+For each machine and day $i$, the input $x_i$ contains the sensor values of the last 24 hours, and the target $y_i$ is 1 if the machine fails in the next 7 days and 0 if not.
+We look for a function $f$ that predicts the target from the input, $\hat{y}_i = f(x_i)$.
+Failures are rare and a missed failure is expensive, so we measure the recall, the share of the failures that are found (@eq-example-recall), and require that at least half of the alarms are correct (@eq-example-precision).
+
+$$
+\max_f \; \frac{TP}{TP + FN}
+$$ {#eq-example-recall}
+
+$$
+\frac{TP}{TP + FP} \ge 0.5
+$$ {#eq-example-precision}
+
+Here $TP$ is the number of failures that are found, $FN$ the number of missed failures and $FP$ the number of false alarms, all counted on data that was not used for training.
+Which model is used for $f$ belongs in the Methods section.
+:::

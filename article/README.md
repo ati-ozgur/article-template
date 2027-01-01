@@ -91,15 +91,17 @@ What belongs to one method only is in its own folder:
   For neural networks, also turn on `_deep-learning.qmd` in its `_methods.qmd`.
 - `sections/methods/optimization/`: heuristics and exact methods, e.g. for scheduling, off by default.
 
-Three lines include a method:
+These lines include a method:
 
 | File with the line                     | Includes from the folder of the method |
 |----------------------------------------|----------------------------------------|
 | `sections/background.qmd`              | `_background.qmd`                      |
+| `sections/problem-definition.qmd`      | `_problem-example.qmd`: a scheduling or machine learning example, not needed for genetic algorithms |
 | `sections/methods.qmd`                 | `_methods.qmd`, which includes the subsections |
 | `sections/results/_experimental-setup.qmd` | `_parameters.qmd`                  |
 
-To turn a method on, remove the comment marks around its three lines.
+To turn a method on, remove the comment marks around its lines.
+The scheduling example can also be turned on alone, e.g. for a genetic algorithm that solves a scheduling problem.
 An article can use two methods, e.g. a genetic algorithm that tunes a neural network.
 Delete the lines of a method that you do not use, or turn them off with a comment on the same line: `<!-- {{< include /file.qmd >}} -->`.
 Do not put it in a comment of several lines: Quarto still includes the file there.
