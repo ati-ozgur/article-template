@@ -29,11 +29,10 @@ Funding statement here. This research received no specific grant from any fundin
 in the public, commercial, or not-for-profit sectors.
 :::
 
-<!-- Declaration of AI use, in the wording of Elsevier's guides. Remove the comment marks to use it,
-and only after all authors have read, checked and edited the article.
-
+<!-- Declaration of AI use, in the wording of Elsevier's guides. Name every tool and what it was used for.
+It is true only after all authors have read, checked and edited the article.
+Delete it only if no AI tool was used. -->
 ::: {.ai-declaration}
 During the preparation of this work the authors used [tool] in order to [reason].
 After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 :::
--->

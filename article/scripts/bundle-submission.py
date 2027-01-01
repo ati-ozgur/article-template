@@ -12,7 +12,8 @@ packages used by the .tex (e.g. ecrc.sty), the images referenced by
 \\includegraphics, the .bib files if the .tex reads them, and the rendered PDF.
 Word profiles bundle the rendered .docx.
 
-It also lists the writing advice (`::: {.advice-en}`) that is still in the text files.
+It also lists the writing advice (`::: {.advice-en}`) that is still in the text files,
+and the placeholders, e.g. [tool], that are not filled in yet in sections/_back-matter.qmd.
 
 Run by Quarto (see `post-render` in _quarto.yml); it reads the QUARTO_PROJECT_* variables.
 """
@@ -87,6 +88,25 @@ def report_advice(root: Path) -> None:
             print(f"  {place}")
 
 
+def report_placeholders(root: Path) -> None:
+    """List [placeholders] left in the back matter. Unlike the advice, they are printed."""
+    path = root / "sections" / "_back-matter.qmd"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    # drop comments, but keep their line breaks for the line numbers
+    text = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group().count("\n"), text, flags=re.S)
+    left = []
+    for number, line in enumerate(text.splitlines(), 1):
+        # not citations [@key], links [text](url) or spans [text]{.class}
+        for found in re.findall(r"\[(?!-?@)[^\]]+\](?![({])", line):
+            left.append(f"{path.relative_to(root)}:{number} {found}")
+    if left:
+        print(f"back matter: {len(left)} placeholders are not filled in and are printed in this output:")
+        for place in left:
+            print(f"  {place}")
+
+
 def main() -> int:
     root = Path(os.environ.get("QUARTO_PROJECT_DIR", ".")).resolve()
     out_dir = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", root / "_output")).resolve()
@@ -132,6 +152,7 @@ def main() -> int:
     print(f"bundle-submission: {len(seen)} files -> {zip_path.relative_to(root)}")
     if profile not in {"default", "audit"}:
         report_advice(root)
+        report_placeholders(root)
     return 0
 
 

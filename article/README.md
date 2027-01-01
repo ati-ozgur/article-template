@@ -86,7 +86,8 @@ Files starting with `_` are not listed there; another file includes them.
   Keep those that your journal asks for, in its order, and delete the others.
   `filters/back-matter.lua` adds the headings in the wording of Elsevier; other journals may want other titles.
   Sage has its own environments for competing interests, acknowledgements and funding.
-- **Declaration of AI use** is a `::: {.ai-declaration}` div in the same file, commented out by default.
+- **Declaration of AI use** is a `::: {.ai-declaration}` div in the same file, on by default.
+  Fill in the tools and the reasons, or delete it if no AI tool was used.
   The filter adds the heading that Elsevier journals ask for; other journals may want another title.
 - **Appendices**: off by default, see [Adding an appendix](#adding-an-appendix).
 - **Raw LaTeX** for one journal only:
@@ -112,6 +113,7 @@ Türkçe öneri.
   It does not depend on the language of the article (`lang:`).
 - When you have written a part, delete its advice in both languages.
 - Rendering a journal profile lists the files and lines that still have advice.
+  It also lists placeholders such as `[tool]` that are not filled in yet in `sections/_back-matter.qmd`.
 
 ### References
 
