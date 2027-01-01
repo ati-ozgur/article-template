@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 434" width="810" height="434" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>IMRaD</title>
+<rect width="810" height="434" rx="10" fill="#ffffff"/>
+<polygon points="90,24 420,24 330,116 180,116" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="255" y="76" font-size="18" font-weight="bold" text-anchor="middle" fill="#1d4ed8">Introduction</text>
+<text x="460" y="66" font-size="17" font-weight="bold" text-anchor="start" fill="#111827">Why did you do it?</text>
+<text x="460" y="89" font-size="14" font-weight="normal" text-anchor="start" fill="#4b5563">From the field to the gap and your question</text>
+<polygon points="180,122 330,122 330,214 180,214" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="255" y="174" font-size="18" font-weight="bold" text-anchor="middle" fill="#c2410c">Methods</text>
+<text x="460" y="164" font-size="17" font-weight="bold" text-anchor="start" fill="#111827">What did you do, and how?</text>
+<text x="460" y="187" font-size="14" font-weight="normal" text-anchor="start" fill="#4b5563">Enough detail that others can repeat it</text>
+<polygon points="180,220 330,220 330,312 180,312" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="255" y="272" font-size="18" font-weight="bold" text-anchor="middle" fill="#15803d">Results</text>
+<text x="460" y="262" font-size="17" font-weight="bold" text-anchor="start" fill="#111827">What did you find?</text>
+<text x="460" y="285" font-size="14" font-weight="normal" text-anchor="start" fill="#4b5563">Facts, without explanation</text>
+<polygon points="180,318 330,318 420,410 90,410" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="255" y="370" font-size="18" font-weight="bold" text-anchor="middle" fill="#7e22ce">Discussion</text>
+<text x="460" y="360" font-size="17" font-weight="bold" text-anchor="start" fill="#111827">What does it mean?</text>
+<text x="460" y="383" font-size="14" font-weight="normal" text-anchor="start" fill="#4b5563">From your result back to the field</text>
+<text x="24" y="38" font-size="13" font-weight="normal" text-anchor="start" fill="#6b7280">broad</text>
+<text x="24" y="222" font-size="13" font-weight="normal" text-anchor="start" fill="#6b7280">narrow</text>
+<text x="24" y="404" font-size="13" font-weight="normal" text-anchor="start" fill="#6b7280">broad</text>
+</svg>
