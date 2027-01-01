@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 345" width="810" height="345" role="img" font-family="Helvetica, Arial, sans-serif">
+<!-- Adapted from Matt Might, The illustrated guide to a Ph.D., https://matt.might.net/articles/phd-school-in-pictures/, CC BY-NC 4.0 -->
+<title>Master’s thesis / Article / PhD thesis</title>
+<rect width="810" height="345" rx="10" fill="#ffffff"/>
+<text x="135" y="40" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">Master’s thesis</text>
+<circle cx="135.0" cy="178" r="88" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M135.0 178 L146.6 146.1 Q167.1 139.7 187.8 123.3 L189.7 125.2 Q173.3 145.9 166.9 166.4Z" fill="#93c5fd"/>
+<circle cx="135.0" cy="178" r="34" fill="#bfdbfe"/>
+<text x="256" y="78" font-size="13" font-weight="bold" text-anchor="end" fill="#1e40af">your specialty</text>
+<path d="M230.0 84L187.2 125.8" stroke="#1e40af" stroke-width="1.2"/>
+<text x="135" y="240" font-size="11" font-weight="normal" text-anchor="middle" fill="#1d4ed8">all human knowledge</text>
+<text x="135" y="300" font-size="14" font-weight="normal" text-anchor="middle" fill="#374151">You go deep into one topic</text>
+<text x="135" y="320" font-size="14" font-weight="normal" text-anchor="middle" fill="#374151">and come close to the edge.</text>
+<text x="405" y="40" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">Article</text>
+<circle cx="405.0" cy="178" r="88" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M405.0 178 L416.6 146.1 Q437.1 139.7 466.1 114.7 L468.3 116.9 Q443.3 145.9 436.9 166.4Z" fill="#93c5fd"/>
+<circle cx="405.0" cy="178" r="34" fill="#bfdbfe"/>
+<path d="M470.0 118.7 Q472.9 110.1 464.3 113.0 A88 88 0 0 1 470.0 118.7Z" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="526" y="78" font-size="13" font-weight="bold" text-anchor="end" fill="#b91c1c">your article</text>
+<path d="M500.0 84L473.2 109.8" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="405" y="240" font-size="11" font-weight="normal" text-anchor="middle" fill="#1d4ed8">all human knowledge</text>
+<text x="405" y="300" font-size="14" font-weight="normal" text-anchor="middle" fill="#374151">You push the edge a little:</text>
+<text x="405" y="320" font-size="14" font-weight="normal" text-anchor="middle" fill="#374151">a tiny addition.</text>
+<text x="675" y="40" font-size="19" font-weight="bold" text-anchor="middle" fill="#111827">PhD thesis</text>
+<circle cx="675.0" cy="178" r="88" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M675.0 178 L686.6 146.1 Q707.1 139.7 736.1 114.7 L738.3 116.9 Q713.3 145.9 706.9 166.4Z" fill="#93c5fd"/>
+<circle cx="675.0" cy="178" r="34" fill="#bfdbfe"/>
+<path d="M745.3 125.0 Q750.1 115.0 739.4 118.0 A88 88 0 0 1 745.3 125.0Z" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<path d="M742.4 121.4 Q752.8 100.2 731.6 110.6 A88 88 0 0 1 742.4 121.4Z" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<path d="M734.5 113.1 Q737.3 102.4 727.3 107.3 A88 88 0 0 1 734.5 113.1Z" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<text x="796" y="78" font-size="13" font-weight="bold" text-anchor="end" fill="#b91c1c">your PhD</text>
+<path d="M770.0 84L748.2 104.8" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="675" y="240" font-size="11" font-weight="normal" text-anchor="middle" fill="#1d4ed8">all human knowledge</text>
+<text x="675" y="300" font-size="14" font-weight="normal" text-anchor="middle" fill="#374151">Several additions in one</text>
+<text x="675" y="320" font-size="14" font-weight="normal" text-anchor="middle" fill="#374151">direction: a visible dent.</text>
+</svg>

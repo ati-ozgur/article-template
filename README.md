@@ -5,6 +5,11 @@ The article is written once in Markdown with [Quarto](https://quarto.org/) and r
 
 See the template with advice for every section on the website: <https://ati-ozgur.github.io/article-template/>.
 
+## What is a scientific article?
+
+A scientific article is a tiny addition to what humanity knows.
+[What is a scientific article?](docs/scientific-article.en.md) explains this with pictures and compares an article with a master's thesis and a PhD, also [in Turkish](docs/scientific-article.tr.md).
+
 ## Structure of the article
 
 The article follows IMRaD (also written [IMRAD](https://en.wikipedia.org/wiki/IMRAD)): Introduction, Methods, Results and Discussion.
@@ -25,7 +30,7 @@ The sections of the template fit into this structure:
 | `article/data/` | Small result files that the article cites                                          |
 | `code/`        | Experiments, with a small working example ([guide](code/README.md))                 |
 | `data/`        | Raw and generated data, not tracked by git ([guide](data/README.md))                |
-| `docs/`        | The IMRaD page and its figures, for the website and this README; not needed for your article |
+| `docs/`        | Pages about scientific articles and IMRaD, for the website and this README; not needed for your article |
 | `submissions/` | Cover letter and response to reviewers ([guide](submissions/README.md))             |
 
 The results flow in one direction:
@@ -69,6 +74,7 @@ You can also render on GitHub without installing anything: *Actions → Render a
 
 The template is licensed under the [Apache License 2.0](LICENSE).
 The journal classes and citation styles in `article/_extensions/` and `article/csl/` keep their own licenses.
+The figure with the circles in `docs/scientific-article/` is adapted from Matt Might and licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 Choose a license for your own text, data and code; your journal may have rules about the text.
 
 ## Issues

@@ -5,7 +5,7 @@
     python3 scripts/build-site.py --lang en       # only in English
     python3 -m http.server -d _output/site        # then open http://localhost:8000
 
-Writes _output/site/ with a start page, <language>/imrad.html (from docs/) and <language>/<method>/. Each version is rendered in a
+Writes _output/site/ with a start page, the pages of docs/ and <language>/<method>/. Each version is rendered in a
 temporary copy of the article, so nothing else in the project changes. Needs Quarto, but no LaTeX.
 """
 
@@ -36,9 +36,15 @@ METHODS = {
     "optimization": ("optimization,scheduling", "Heuristics and exact methods",
                      "Algorithm, exact method and complexity, with a scheduling example."),
 }
+# pages in docs/<name>.<language>.md
+PAGES = {
+    "scientific-article": ("What is a scientific article?", "A tiny addition to knowledge: article, master's thesis and PhD."),
+    "imrad": ("IMRaD", "The structure of a research article, with figures."),
+}
 LANGUAGES = {"en": "English", "tr": "Türkçe"}
 # the start page in Turkish: folder: (name, description)
 TURKISH = {
+    "scientific-article": ("Bilimsel makale nedir?", "Bilgiye küçücük bir ekleme: makale, yüksek lisans tezi ve doktora."),
     "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
     "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
     "machine-learning": ("Makine öğrenmesi", "Veri hazırlama, doğrulama, model ve eğitim."),
@@ -57,6 +63,9 @@ PAGE = """<!DOCTYPE html>
 body {{ font: 1.05rem/1.6 system-ui, sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; }}
 li {{ margin: .6rem 0; }}
 img {{ max-width: 100%; height: auto; }}
+table {{ border-collapse: collapse; }}
+th, td {{ border: 1px solid #9ca3af; padding: .4rem .6rem; text-align: left; vertical-align: top; }}
+blockquote {{ margin: 1rem 0; padding-left: 1rem; border-left: 4px solid #1d4ed8; }}
 </style>
 </head>
 <body>
@@ -81,7 +90,7 @@ def site_profile(language: str, method: str) -> dict:
             "navbar": {
                 "title": "Journal article template",
                 "left": [{"text": "All versions", "href": "/../../index.html"},
-                         {"text": "IMRaD", "href": "/../imrad.html"},
+                         *({"text": name, "href": f"/../{page}.html"} for page, (name, _) in PAGES.items()),
                          {"text": "Method", "menu": others}],
             },
         },
@@ -111,26 +120,27 @@ def start_page(languages: list[str]) -> str:
     for language in languages:
         if len(languages) > 1:
             content.append(f"<h2>{LANGUAGES[language]}</h2>")
-        entries = {"imrad": ("IMRaD", "The structure of a research article, with figures.")}
-        entries |= {folder: (name, text) for folder, (_, name, text) in METHODS.items()}
+        entries = PAGES | {folder: (name, text) for folder, (_, name, text) in METHODS.items()}
         if language == "tr":
             entries |= TURKISH
         items = []
         for folder, (name, text) in entries.items():
-            page = "imrad.html" if folder == "imrad" else f"{folder}/index.html"
+            page = f"{folder}.html" if folder in PAGES else f"{folder}/index.html"
             items.append(f'<li><a href="{language}/{page}">{html.escape(name)}</a><br>{html.escape(text)}</li>')
         content += ["<ul>", *items, "</ul>"]
     content.append(f'<p>To write your own article, create a repository from the <a href="{REPOSITORY}">template on GitHub</a>.</p>')
     return PAGE.format(language="en", title="Journal article template", content="\n".join(content))
 
 
-def imrad_page(language: str) -> str:
-    source = DOCS / f"imrad.{language}.md"
+def docs_page(name: str, language: str) -> str:
+    source = DOCS / f"{name}.{language}.md"
     run = subprocess.run(["quarto", "pandoc", "-f", "gfm-implicit_figures", "-t", "html", str(source)],
                          capture_output=True, text=True, check=True)
     title = source.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
     back = '<p><a href="../index.html">Journal article template</a></p>\n'
-    return PAGE.format(language=language, title=html.escape(title), content=back + run.stdout)
+    # links between the pages: imrad.en.md on GitHub is imrad.html here
+    content = run.stdout.replace(f'.{language}.md"', '.html"')
+    return PAGE.format(language=language, title=html.escape(title), content=back + content)
 
 
 def main() -> int:
@@ -151,8 +161,10 @@ def main() -> int:
                 print(error, file=sys.stderr)
     (SITE / "index.html").write_text(start_page(languages), encoding="utf-8")
     for language in languages:
+        for name in PAGES:
+            (SITE / language / f"{name}.html").write_text(docs_page(name, language), encoding="utf-8")
+        shutil.copytree(DOCS / "scientific-article", SITE / language / "scientific-article")
         imrad_figures.write(SITE / language / "imrad")
-        (SITE / language / "imrad.html").write_text(imrad_page(language), encoding="utf-8")
     print(f"written: {SITE.relative_to(ROOT)}")
     return 1 if failed else 0
 

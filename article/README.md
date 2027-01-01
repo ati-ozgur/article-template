@@ -382,8 +382,8 @@ It is for the template, not for your article, and needs no LaTeX.
 It runs only in the template repository, so your own article is never published; you can delete this workflow.
 To add a method, add it to `METHODS` in the script and in `scripts/imrad_figures.py`.
 
-The website also has an IMRaD page, written in `docs/imrad.en.md` and `docs/imrad.tr.md`.
-Its figures take the section names from the `.qmd` files.
+The website also has the pages of `docs/`, e.g. `docs/imrad.en.md` and `docs/imrad.tr.md`.
+The IMRaD figures take the section names from the `.qmd` files.
 After you add or rename a section, run `python3 scripts/imrad_figures.py` to update the copies in `docs/imrad/` that the main README shows.
 
 ### Adding a journal
