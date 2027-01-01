@@ -378,6 +378,8 @@ python3 -m http.server -d _output/site        # then open http://localhost:8000
 ```
 
 It is for the template, not for your article, and needs no LaTeX.
+`.github/workflows/website.yml` publishes it at <https://ati-ozgur.github.io/article-template/> after each push to `main`.
+It runs only in the template repository, so your own article is never published; you can delete this workflow.
 To add a method, add it to `METHODS` in the script.
 
 ### Adding a journal

@@ -1,0 +1,53 @@
+name: Website
+
+# Builds the website with all methods (article/scripts/build-site.py) and publishes it on GitHub Pages:
+# https://ati-ozgur.github.io/article-template/
+#
+# It runs only in the template. Repositories created from the template contain private articles,
+# which must not be published; there this workflow is skipped and can be deleted.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - article/**
+      - .github/workflows/website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a running one is finished.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'ati-ozgur/article-template'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9 # same version as in render.yml
+
+      - name: Build the website
+        run: python3 article/scripts/build-site.py
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: article/_output/site
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
