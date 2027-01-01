@@ -40,6 +40,7 @@ METHODS = {
 # pages in docs/<name>.<language>.md
 PAGES = {
     "scientific-article": ("What is a scientific article?", "A tiny addition to knowledge: article, master's thesis and PhD."),
+    "journal-finder": ("Journal finders", "Find journals for your article: Elsevier, Springer, IEEE and Wiley."),
     "journal-profiling": ("Journal profiling", "Does the journal fit your article, and what are its rules?"),
     "imrad": ("IMRaD", "The structure of a research article, with figures."),
 }
@@ -47,6 +48,7 @@ LANGUAGES = {"en": "English", "tr": "Türkçe"}
 # the start page in Turkish: folder: (name, description)
 TURKISH = {
     "scientific-article": ("Bilimsel makale nedir?", "Bilgiye küçücük bir ekleme: makale, yüksek lisans tezi ve doktora."),
+    "journal-finder": ("Dergi bulma araçları", "Makaleniz için dergi bulun: Elsevier, Springer, IEEE ve Wiley."),
     "journal-profiling": ("Dergi profili çıkarma", "Dergi makalenize uygun mu ve kuralları neler?"),
     "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
     "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
@@ -87,6 +89,7 @@ def site_profile(language: str, method: str) -> dict:
     """Settings for the website only: title, and links to the start page, the other methods and the source."""
     # "/../" leaves the folder of this version; Quarto makes the links relative to each page
     others = [{"text": name, "href": f"/../{folder}/index.html"} for folder, (_, name, _) in METHODS.items()]
+    guides = [{"text": name, "href": f"/../{page}.html"} for page, (name, _) in PAGES.items()]
     return {
         "advice-lang": language,
         "description": "Example article with writing advice",
@@ -98,7 +101,7 @@ def site_profile(language: str, method: str) -> dict:
             "navbar": {
                 "title": "Journal article template",
                 "left": [{"text": "All versions", "href": "/../../index.html"},
-                         *({"text": name, "href": f"/../{page}.html"} for page, (name, _) in PAGES.items()),
+                         {"text": "Guides", "menu": guides},
                          {"text": "Method", "menu": others}],
             },
         },

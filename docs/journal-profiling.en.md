@@ -3,6 +3,7 @@
 **Choose your journal before you write, because its readers and rules shape your article.**
 Journal profiling has two parts: first check whether the journal fits your topic, then collect its facts.
 Do part 1 for 2-3 journals, and part 2 only for the journal that you choose.
+The [journal finders](journal-finder.en.md) help you to find the first 2-3 journals.
 
 ## The decision
 

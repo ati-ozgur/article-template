@@ -3,6 +3,7 @@
 **Derginizi yazmaya başlamadan önce seçin, çünkü okuyucuları ve kuralları makalenizi şekillendirir.**
 Dergi profili çıkarmanın iki kısmı vardır: önce derginin konunuza uyup uymadığını kontrol edin, sonra dergi hakkındaki bilgileri toplayın.
 Birinci kısmı 2-3 dergi için, ikinci kısmı yalnızca seçtiğiniz dergi için yapın.
+İlk 2-3 dergiyi bulmak için [dergi bulma araçlarını](journal-finder.tr.md) kullanabilirsiniz.
 
 ## Karar
 

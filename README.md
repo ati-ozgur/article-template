@@ -12,6 +12,7 @@ A scientific article is a tiny addition to what humanity knows.
 
 ## Choosing a journal
 
+[Journal finders](docs/journal-finder.en.md) of Elsevier, Springer, IEEE and Wiley suggest journals for your article, also [in Turkish](docs/journal-finder.tr.md).
 [Journal profiling](docs/journal-profiling.en.md) helps you to check whether a journal fits your article and to collect its rules, also [in Turkish](docs/journal-profiling.tr.md).
 
 ## Structure of the article
