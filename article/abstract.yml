@@ -3,6 +3,25 @@
 # (*emphasis*, citations [@key]); separate paragraphs with an empty line.
 
 abstract: |
+  ::: {.advice-en}
+  Write the abstract last, when the results do not change any more.
+  One paragraph is enough, usually 150-250 words; check the limit of your journal.
+  Use one or two sentences for each part:
+
+  1. **Background**: the problem and why it matters.
+  2. **Gap**: what is missing in earlier work.
+  3. **Method**: what you did, with which data and which baseline.
+  4. **Results**: the main result, with numbers.
+  5. **Conclusion**: what the result means.
+
+  - It must be clear without the article: no citations, no references to tables or figures, and explain abbreviations.
+  - Every number must be the same as in the Results.
+  - Do not promise what the article does not show.
+
+  **Title** (in `_quarto.yml`): name the problem and the method, in about 10-15 words, without unusual abbreviations.
+  **Keywords** (in `_quarto.yml`): words that your readers search for, and that are not already in the title.
+  :::
+
   ABSTRACT HERE
 
   This article template is created to change more easily between different journal templates.

@@ -101,7 +101,7 @@ To add one, write a new file that starts with a `##` heading and include it.
 
 ### Writing advice
 
-The section files contain advice on what to write, in English and Turkish:
+The section files and `abstract.yml` contain advice on what to write, in English and Turkish:
 
 ```markdown
 ::: {.advice-en}
