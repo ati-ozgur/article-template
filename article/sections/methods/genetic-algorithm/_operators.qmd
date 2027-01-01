@@ -12,7 +12,18 @@ Explain how the algorithm creates new solutions from old ones.
 
 Known operators need only a name and a citation.
 Explain your own operators in detail, with an example or pseudocode.
-Give the values, e.g. population size and mutation rate, in the experimental setup.
+Give the values, e.g. population size and mutation rate, in the experimental setup via a small table.
+These values are common starting points, not rules; tune them for your problem:
+
+| Parameter             | Common values                      |
+|-----------------------|------------------------------------|
+| Population size       | 50-200                             |
+| Generations           | 100-1000                           |
+| Crossover probability | 0.6-0.95                           |
+| Mutation probability  | 0.01-0.05 per gene, or 1 / genome length |
+| Tournament size       | 2-5                                |
+| Elitism               | 1-2 best solutions                 |
+
 Name the library and its version, e.g. Pyevolve3.
 :::
 

@@ -7,6 +7,7 @@
 | Generations           | *your value*         |
 | Crossover probability | *your value*         |
 | Mutation probability  | *your value*         |
+| Tournament size       | *your value*         |
 | Elitism               | *your value*         |
 | Runs per instance     | *your value*         |
 
