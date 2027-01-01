@@ -20,7 +20,7 @@ Use a table if there are more than a few symbols, and give every symbol only one
 If needed use domain terms.
 The reader should be able to understand the problem from your explanation.
 
-5. Then write the explanation as Objective function and constraints as numbered equations.
+5. Then write the objective function and constraints as numbered equations.
 Explain each equation and constraint in one sentence.
 
 
@@ -34,21 +34,67 @@ The **objective function** says what a good solution is and belongs here.
 The **fitness function** is what the algorithm uses to compare solutions and belongs in the Methods section.
 They can be different, e.g. when the fitness function adds a penalty for broken constraints.
 
-**Example: the knapsack problem.**
-There are $n$ items, and item $i$ has value $v_i$ and weight $w_i$.
-The decision variable $x_i$ is 1 if item $i$ is packed and 0 if not.
-The total value is maximized (@eq-example-objective), and the total weight cannot be more than the capacity $W$ (@eq-example-capacity).
+**Example: the knapsack problem**, written in the same seven steps.
 
-$$
-\max \sum_{i=1}^{n} v_i x_i
-$$ {#eq-example-objective}
+1. **The problem in words.**
+   A delivery company has a van that can carry a limited weight.
+   There are more items than the van can carry, so the company must decide which items to pack.
+   A solution is better if the packed items have a higher total value.
 
-$$
-\sum_{i=1}^{n} w_i x_i \le W, \qquad x_i \in \{0, 1\}
-$$ {#eq-example-capacity}
+2. **A small example.**
+   The van can carry 5 kg, and there are three items:
 
-With $W = 5$, values $(6, 5, 4)$ and weights $(4, 3, 2)$, the best solution is to pack items 2 and 3, with a total value of 9.
-There are $2^n$ possible solutions, so trying all of them is impossible for large $n$.
+   | Item | Value | Weight (kg) |
+   |-----:|------:|------------:|
+   |    1 |     6 |           4 |
+   |    2 |     5 |           3 |
+   |    3 |     4 |           2 |
+
+   Item 1 has the highest value, but no other item fits next to it, so the total value is 6.
+   Items 2 and 3 weigh exactly 5 kg together and have a total value of 9.
+   This is the best solution.
+
+3. **Notation.**
+
+   | Symbol | Type              | Meaning                              |
+   |--------|-------------------|--------------------------------------|
+   | $n$    | Parameter         | Number of items                      |
+   | $v_i$  | Parameter         | Value of item $i$                    |
+   | $w_i$  | Parameter         | Weight of item $i$                   |
+   | $W$    | Parameter         | Weight that the van can carry        |
+   | $x_i$  | Decision variable | 1 if item $i$ is packed, 0 if not    |
+
+4. **Objective and constraints in simple terms.**
+   We want the packed items to be worth as much as possible.
+   Together they must not be heavier than the van can carry.
+   An item is packed completely or left behind; half an item is not possible.
+
+5. **The same as equations.**
+   @eq-example-objective maximizes the total value of the packed items.
+
+   $$
+   \max \sum_{i=1}^{n} v_i x_i
+   $$ {#eq-example-objective}
+
+   @eq-example-capacity keeps the total weight within the limit of the van.
+
+   $$
+   \sum_{i=1}^{n} w_i x_i \le W
+   $$ {#eq-example-capacity}
+
+   @eq-example-binary says that each item is packed or not packed.
+
+   $$
+   x_i \in \{0, 1\}, \qquad i = 1, \dots, n
+   $$ {#eq-example-binary}
+
+6. **Assumptions.**
+   Only the weight is limited, not the volume, because the items are small and heavy.
+   The value of an item does not depend on the other items.
+
+7. **Difficulty.**
+   Each item is packed or not, so there are $2^n$ possible selections: 8 for the three items above, but more than one billion for 30 items.
+   The problem is NP-hard [@Karp1972Reducibility], so exact methods can become too slow for large instances.
 :::
 
 Problem definition here.
