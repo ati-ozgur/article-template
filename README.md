@@ -3,6 +3,20 @@
 A GitHub template for a research article: the text, the code behind it, and the letters to the journal.
 The article is written once in Markdown with [Quarto](https://quarto.org/) and rendered in the format of the journal you submit to: Elsevier, Springer, IEEE, Sage, or Word.
 
+See the template with advice for every section on the website: <https://ati-ozgur.github.io/article-template/>.
+
+## Structure of the article
+
+The article follows IMRaD (also written [IMRAD](https://en.wikipedia.org/wiki/IMRAD)): Introduction, Methods, Results and Discussion.
+
+![IMRaD as an hourglass: the introduction goes from broad to narrow, methods and results are narrow, the discussion goes from narrow to broad](docs/imrad/hourglass.en.svg)
+
+The sections of the template fit into this structure:
+
+![The sections of this template next to the parts of IMRaD](docs/imrad/sections.en.svg)
+
+[More about IMRaD](docs/imrad.en.md), also [in Turkish](docs/imrad.tr.md), with the subsections for genetic algorithms, machine learning, deep learning, and heuristics and exact methods.
+
 ## Folders
 
 | Folder         | What goes in it                                                                     |
@@ -11,6 +25,7 @@ The article is written once in Markdown with [Quarto](https://quarto.org/) and r
 | `article/data/` | Small result files that the article cites                                          |
 | `code/`        | Experiments, with a small working example ([guide](code/README.md))                 |
 | `data/`        | Raw and generated data, not tracked by git ([guide](data/README.md))                |
+| `docs/`        | The IMRaD page and its figures, for the website and this README; not needed for your article |
 | `submissions/` | Cover letter and response to reviewers ([guide](submissions/README.md))             |
 
 The results flow in one direction:
