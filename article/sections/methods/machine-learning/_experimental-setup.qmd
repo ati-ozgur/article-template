@@ -1,0 +1,11 @@
+::: {.advice-en}
+**Setup for machine learning**:
+
+- **Datasets**: say which ones you use, and give the number of examples, features and classes of each.
+- **Runs**: training often uses random numbers, e.g. for the start weights of a neural network, so train each model with several random seeds.
+  Report the mean and spread, not only the best seed.
+- **Budget**: give all models the same effort for tuning, e.g. the same number of tried settings.
+  A tuned model against a baseline with default values is not a fair comparison.
+- **Tuning**: use the validation data, never the test data.
+- **Measures**: the same measures on the same test data for all models, and the time for training and prediction if it matters.
+:::

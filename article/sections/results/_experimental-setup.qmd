@@ -5,30 +5,36 @@ Give everything that another researcher needs to repeat your experiments.
 Plan this before you run them: a missing baseline or too few instances cannot be repaired by better writing.
 
 - **Question**: what does each experiment show? For example: is your algorithm better than the baseline, and how does it scale?
-- **Instances**: which ones, and how many of each size?
-  An instance is one problem to solve, e.g. one schedule; in machine learning it is usually one dataset.
-- **Runs**: an algorithm that uses random numbers, e.g. a genetic algorithm or a neural network, gives a different result in each run, so one run proves nothing.
-  Run it many times on each instance, commonly 30 for genetic algorithms, with different random seeds, and save the seeds.
-- **Budget**: give all algorithms the same budget, e.g. the same number of evaluated solutions, the same time or the same effort for tuning.
+- **Problems or data**: which ones, how many, and why these.
+- **Runs**: an algorithm that uses random numbers gives a different result in each run, so one run proves nothing.
+  Run it many times with different random seeds, and save the seeds.
+- **Budget**: give all algorithms the same budget, also for tuning.
 - **Parameters**: all values in a table, as in the example of your method below.
-- **Tuning**: explain how you chose the values, and tune on other instances or data than those in your results.
-- **Measures**: what you report and why, e.g. the median and spread of the objective function, the distance to the best known solution, the accuracy on test data, or the run time.
+- **Tuning**: explain how you chose the values, and tune on other problems or data than those in your results.
+- **Measures**: what you report and why.
 - **Hardware and software**: processor, graphics card if used, memory, and the versions of the language and libraries.
 
+What this means for your method is in the next box.
 Save the results of every run in a file, not only the averages: the statistical comparison needs them.
 :::
 
-<!-- Parameters of your method. The method is chosen in _quarto.yml (profile: group:). -->
+<!-- Setup and parameters of your method. The method is chosen in _quarto.yml (profile: group:). -->
 
 ::: {.content-visible when-profile="genetic-algorithm"}
+{{< include /sections/methods/genetic-algorithm/_experimental-setup.qmd >}}
+
 {{< include /sections/methods/genetic-algorithm/_parameters.qmd >}}
 :::
 
 ::: {.content-visible when-profile="machine-learning"}
+{{< include /sections/methods/machine-learning/_experimental-setup.qmd >}}
+
 {{< include /sections/methods/machine-learning/_parameters.qmd >}}
 :::
 
 ::: {.content-visible when-profile="optimization"}
+{{< include /sections/methods/optimization/_experimental-setup.qmd >}}
+
 {{< include /sections/methods/optimization/_parameters.qmd >}}
 :::
 

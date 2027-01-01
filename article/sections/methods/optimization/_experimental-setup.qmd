@@ -1,0 +1,11 @@
+::: {.advice-en}
+**Setup for heuristics and exact methods**:
+
+- **Instances**: an instance is one problem to solve, e.g. one schedule.
+  Say which ones you use, and how many of each size.
+  Use public benchmark instances if they exist, so that others can compare.
+- **Runs**: an algorithm with random numbers, e.g. simulated annealing, needs many runs on each instance, commonly 30.
+- **Budget**: the same time limit on the same computer for all algorithms.
+- **Measures**: e.g. the distance to the best known solution in percent, the run time, and the number of instances solved to optimality.
+  If a solver stops at the time limit, report also the gap that it gives.
+:::

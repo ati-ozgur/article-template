@@ -1,0 +1,10 @@
+::: {.advice-en}
+**Setup for genetic algorithms**:
+
+- **Instances**: an instance is one problem to solve, e.g. one schedule.
+  Say which ones you use, and how many of each size.
+- **Runs**: commonly 30 runs on each instance, with different random seeds.
+- **Budget**: the same number of evaluated solutions for all algorithms, or the same time.
+  The same number of generations is not fair if the population sizes differ.
+- **Measures**: e.g. the median and spread of the best fitness over the runs, the distance to the best known solution, and the run time.
+:::
