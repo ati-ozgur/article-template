@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a website that shows the article with its writing advice, once for each method.
 
-    python3 scripts/build-site.py                 # English, all methods
-    python3 scripts/build-site.py --lang en tr    # also in Turkish
+    python3 scripts/build-site.py                 # all methods, in English and Turkish
+    python3 scripts/build-site.py --lang en       # only in English
     python3 -m http.server -d _output/site        # then open http://localhost:8000
 
 Writes _output/site/ with a start page and <language>/<method>/. Each version is rendered in a
@@ -108,7 +108,7 @@ def start_page(languages: list[str]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the website with all methods.")
-    parser.add_argument("--lang", nargs="+", choices=LANGUAGES, default=["en"], help="languages of the advice")
+    parser.add_argument("--lang", nargs="+", choices=LANGUAGES, default=list(LANGUAGES), help="languages of the advice (default: all)")
     languages = list(dict.fromkeys(parser.parse_args().lang))
 
     if SITE.exists():

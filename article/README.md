@@ -373,7 +373,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 `scripts/build-site.py` builds a website that shows the article with its advice, once for each method, and a start page:
 
 ```bash
-python3 scripts/build-site.py                 # English; add --lang en tr for both languages
+python3 scripts/build-site.py                 # English and Turkish; --lang en for one language
 python3 -m http.server -d _output/site        # then open http://localhost:8000
 ```
 
