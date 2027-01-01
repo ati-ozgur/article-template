@@ -368,6 +368,18 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
 - Book settings in `_quarto.yml` that keep the output an article: `top-level-division: section` (journal classes have no `\chapter`), `toc: false`, `crossref: chapters: false` ("Table 1" instead of "Table 2.1") and `papersize: ""` (the journal class decides).
 - `sections/_back-matter.qmd` is included by `sections/conclusion.qmd` instead of being listed in `chapters:`, because a listed file without its own `#` heading gets an empty numbered heading.
 
+### Website with all methods
+
+`scripts/build-site.py` builds a website that shows the article with its advice, once for each method, and a start page:
+
+```bash
+python3 scripts/build-site.py                 # English; add --lang en tr for both languages
+python3 -m http.server -d _output/site        # then open http://localhost:8000
+```
+
+It is for the template, not for your article, and needs no LaTeX.
+To add a method, add it to `METHODS` in the script.
+
 ### Adding a journal
 
 1. Create an extension in `_extensions/<name>/` with an `_extension.yml`, the class
