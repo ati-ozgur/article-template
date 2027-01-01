@@ -3,7 +3,10 @@
 ::: {.advice-en}
 Define the problem here, not your solution.
 A reader should be able to solve the problem with a completely different algorithm after reading this section.
-Do not mention chromosomes, populations or other parts of your algorithm; they belong in the Methods section.
+If your solution uses genetic algorithms, do not mention chromosomes, populations or other parts of your algorithm;
+if your solution uses machine learning, do not mention decision trees etc; they belong in the Methods section.
+
+
 
 Write these parts, in this order:
 
@@ -12,12 +15,20 @@ Write these parts, in this order:
 2. **A small example** that the reader can solve by hand, with its best solution.
    A figure often helps.
 3. **Notation**: sets, parameters (known values) and decision variables (what is decided).
-   Use a table if there are more than a few symbols, and give every symbol only one meaning in the whole article.
-4. **Objective function and constraints** as numbered equations.
-   Explain each equation in one sentence.
-5. **Assumptions**: what you simplified, and why this is acceptable.
-6. **Difficulty**: the size of the search space, and the complexity class if it is known, e.g. NP-hard, with a citation.
-   This is the reason for using a heuristic instead of an exact method.
+Use a table if there are more than a few symbols, and give every symbol only one meaning in the whole article.
+4. Explain the objective function and constraints in simple terms first.
+If needed use domain terms.
+The reader should be able to understand the problem from your explanation.
+
+5. Then write the explanation as Objective function and constraints as numbered equations.
+Explain each equation and constraint in one sentence.
+
+
+
+6. **Assumptions**: what you simplified, and why this is acceptable.
+
+7. **Difficulty**: the size of the search space, and the complexity class if it is known, e.g. NP-hard, with a citation.
+This is the reason for using a heuristic instead of an exact method.
 
 The **objective function** says what a good solution is and belongs here.
 The **fitness function** is what the algorithm uses to compare solutions and belongs in the Methods section.
@@ -42,4 +53,3 @@ There are $2^n$ possible solutions, so trying all of them is impossible for larg
 
 Problem definition here.
 
-{{< lipsum 1 >}}
