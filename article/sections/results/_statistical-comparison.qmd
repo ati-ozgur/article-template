@@ -3,35 +3,27 @@
 ::: {.advice-en}
 A better average can be luck.
 A statistical test shows whether the difference is larger than what chance explains.
-Choose the test when you plan the experiments, because it decides how many instances you need.
+Choose the test when you plan the experiments, because it decides how much data you need.
+The tests for your method are in the next box.
 
-| What you compare                    | Test                                            |
-|-------------------------------------|-------------------------------------------------|
-| 2 algorithms, runs on one instance  | Mann-Whitney U test                             |
-| 2 algorithms, many instances        | Wilcoxon signed-rank test                       |
-| 3 or more algorithms, many instances | Friedman test, then a post-hoc test            |
-
-- **Many instances**: first calculate one value per instance and algorithm, e.g. the median of its runs.
-  Runs on the same instance do not count as more instances: 30 runs on one instance are not 30 instances.
-- **Critical difference diagram**: shows the average ranks of three or more algorithms after a Friedman test, and connects those that are not significantly different [@Demsar2006Statistical].
-  Use it with more than about 10 instances.
-  With few instances, show the results of each instance in a table instead.
 - **Several tests** on the same data: correct the p-values, e.g. with Holm's method.
-- **Effect size**: a small p-value does not mean a large difference.
-  Report also how large it is, e.g. with the Vargha-Delaney $\hat{A}_{12}$ measure [@Arcuri2014Hitchhikers].
-- Report the test, the number of instances and runs, the p-value and the effect size.
+- **Effect size**: a small p-value does not mean a large difference, so report also how large it is.
+- **Report** the test, how many values it compares, the p-value and the effect size.
 - "Not significant" does not mean "equal": you only could not show a difference.
+:::
 
-**Machine learning:** an instance is usually one dataset.
+<!-- Tests for your method. The method is chosen in _quarto.yml (profile: group:). -->
 
-- **Many datasets**: use the table above, with one value per dataset and model, e.g. the mean over the folds.
-- **Folds are not independent**, because their training data overlaps.
-  Do not count them as datasets or as independent runs: a t-test on the folds finds differences that do not exist more often than it should [@Dietterich1998Approximate].
-- **One dataset**: use McNemar's test if each model is trained once, or the 5x2 cross-validation test if you can train each model 10 times [@Dietterich1998Approximate].
-- **Different random seeds** show how stable the training is, not how the model works on other data.
+::: {.content-visible when-profile="genetic-algorithm"}
+{{< include /sections/methods/genetic-algorithm/_statistical-comparison.qmd >}}
+:::
 
-The tests in the table do not assume a normal distribution, which the results of such experiments often do not have.
-In Python, `scipy.stats` has `mannwhitneyu`, `wilcoxon` and `friedmanchisquare`.
+::: {.content-visible when-profile="machine-learning"}
+{{< include /sections/methods/machine-learning/_statistical-comparison.qmd >}}
+:::
+
+::: {.content-visible when-profile="optimization"}
+{{< include /sections/methods/optimization/_statistical-comparison.qmd >}}
 :::
 
 Statistical comparison here.

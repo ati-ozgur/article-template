@@ -107,7 +107,7 @@ quarto render --profile elsevier,genetic-algorithm,scheduling
 
 Two methods can be used together, e.g. `genetic-algorithm,machine-learning` for a genetic algorithm that tunes a neural network.
 
-The files of a method are included in blocks such as `::: {.content-visible when-profile="machine-learning"}` in `sections/background.qmd`, `sections/problem-definition.qmd`, `sections/methods.qmd` and `sections/results/_experimental-setup.qmd`.
+The files of a method are included in blocks such as `::: {.content-visible when-profile="machine-learning"}` in `sections/background.qmd`, `sections/problem-definition.qmd`, `sections/methods.qmd`, `sections/results/_experimental-setup.qmd` and `sections/results/_statistical-comparison.qmd`.
 The methods that you do not use are hidden, so you can keep or delete their blocks and folders.
 
 - **Include** a file with `{{< include /tables/_table-templates.qmd >}}`. Paths start with `/`

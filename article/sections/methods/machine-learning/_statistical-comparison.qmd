@@ -1,0 +1,22 @@
+::: {.advice-en}
+**Tests for machine learning**: what you can test depends on the number of datasets.
+
+| What you compare                              | Test                                  |
+|-----------------------------------------------|---------------------------------------|
+| 2 classifiers, one dataset, each trained once | McNemar's test                        |
+| 2 classifiers, one dataset, each trained 10 times | 5x2 cross-validation test         |
+| 2 models, many datasets                       | Wilcoxon signed-rank test             |
+| 3 or more models, many datasets               | Friedman test, then a post-hoc test   |
+
+- **One dataset**: [@Dietterich1998Approximate] compares the tests for this case.
+- **Many datasets**: first calculate one value per dataset and model, e.g. the mean over the folds.
+- **Folds are not independent**, because their training data overlaps.
+  Do not count them as datasets or as independent runs: a t-test on the folds finds differences that do not exist more often than it should [@Dietterich1998Approximate].
+- **Different random seeds** show how stable the training is, not how the model works on other data.
+- **Critical difference diagram**: shows the average ranks of three or more models after a Friedman test, and connects those that are not significantly different [@Demsar2006Statistical].
+  Use it with more than about 10 datasets.
+  With few datasets, show the results of each dataset in a table instead.
+- **Effect size**: e.g. the difference in accuracy or F1, with a confidence interval.
+
+In Python, `scipy.stats` has `wilcoxon` and `friedmanchisquare`, and `statsmodels` has `mcnemar`.
+:::

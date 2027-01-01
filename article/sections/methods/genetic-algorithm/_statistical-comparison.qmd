@@ -1,0 +1,19 @@
+::: {.advice-en}
+**Tests for genetic algorithms**: an instance is one problem to solve, and each instance has many runs.
+
+| What you compare                    | Test                                            |
+|-------------------------------------|-------------------------------------------------|
+| 2 algorithms, runs on one instance  | Mann-Whitney U test                             |
+| 2 algorithms, many instances        | Wilcoxon signed-rank test                       |
+| 3 or more algorithms, many instances | Friedman test, then a post-hoc test            |
+
+- **Many instances**: first calculate one value per instance and algorithm, e.g. the median of its runs.
+  Runs on the same instance do not count as more instances: 30 runs on one instance are not 30 instances.
+- **Critical difference diagram**: shows the average ranks of three or more algorithms after a Friedman test, and connects those that are not significantly different [@Demsar2006Statistical].
+  Use it with more than about 10 instances.
+  With few instances, show the results of each instance in a table instead.
+- **Effect size** for the runs on one instance: e.g. the Vargha-Delaney $\hat{A}_{12}$ measure [@Arcuri2014Hitchhikers].
+
+These tests do not assume a normal distribution, which the results of such experiments often do not have.
+In Python, `scipy.stats` has `mannwhitneyu`, `wilcoxon` and `friedmanchisquare`.
+:::
