@@ -2,7 +2,13 @@
 
 ::: {.advice-en}
 A result means little alone.
-The baseline is a simpler method that solves the same problem, and your algorithm should be better than it.
+The baseline is a simpler method that solves the same problem.
+Compare your algorithm with it, and report the result even if the baseline wins.
+
+Do not underestimate simple methods.
+Holte [@Holte1993Very] tested classification rules that use only one attribute of the data.
+On most of the datasets, the best of these very simple rules was as accurate as the rules of the majority of machine learning systems.
+Without a simple baseline, you cannot know whether your complex algorithm is worth the effort.
 
 - **Greedy algorithm**: usually the best first choice.
   It builds a solution step by step and always takes the option that looks best now.
