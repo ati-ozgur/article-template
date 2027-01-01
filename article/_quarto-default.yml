@@ -3,6 +3,8 @@
 project:
   output-dir: _output/default
 
+advice: true # show the writing advice
+
 format:
   html:
     number-sections: true

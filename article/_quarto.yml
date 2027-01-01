@@ -54,7 +54,13 @@ link-citations: true
 linenumbers: true
 doublespacing: true
 
+# Writing advice in the section files (see filters/advice.lua): en, tr or both.
+# Only the default profile shows it; journal profiles remove it.
+advice: false
+advice-lang: en
+
 filters:
+  - filters/advice.lua # first, so that removed advice leaves no citations or references
   - filters/manuscript-options.lua
   - filters/html-first-page.lua
   - filters/back-matter.lua

@@ -92,6 +92,27 @@ Files starting with `_` are not listed there; another file includes them.
 - **Raw LaTeX** for one journal only:
   `::: {.content-visible when-profile="sage"}` ... `:::`.
 
+### Writing advice
+
+The section files contain advice on what to write, in English and Turkish:
+
+```markdown
+::: {.advice-en}
+Advice in English.
+:::
+
+::: {.advice-tr}
+Türkçe öneri.
+:::
+```
+
+- The default profile shows the advice in boxes, in HTML, PDF and Word.
+  Journal profiles, `docx` and the audit remove it, so it cannot be submitted by mistake.
+- Choose the language with `advice-lang: en`, `tr` or `both` in `_quarto.yml`.
+  It does not depend on the language of the article (`lang:`).
+- When you have written a part, delete its advice in both languages.
+- Rendering a journal profile lists the files and lines that still have advice.
+
 ### References
 
 BibTeX keys follow the [JabRef](https://www.jabref.org/) citation key pattern `[auth][year][veryshorttitle]`: last name of the first author, year, and first significant word of the title.
@@ -300,6 +321,7 @@ LaTeX class, replace the `.cls` file in `_extensions/<journal>/`.
   makes CSL citations work with classes that load natbib.
 
 - `filters/back-matter.lua`: headings of the statements at the end (author contributions, competing interests, data availability, acknowledgements, funding, AI use) for each journal.
+- `filters/advice.lua`: shows or removes the writing advice.
 - `filters/html-first-page.lua`: HTML has one page per section; authors, abstract and keywords stay on the first page only.
 - `filters/fit-tables.lua`: shrinks tables and figures that do not fit, in PDF only.
 - `filters/turkish-suffix.lua`: Turkish case suffixes after cross-references, only with `lang: tr`.

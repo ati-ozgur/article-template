@@ -12,6 +12,8 @@ packages used by the .tex (e.g. ecrc.sty), the images referenced by
 \\includegraphics, the .bib files if the .tex reads them, and the rendered PDF.
 Word profiles bundle the rendered .docx.
 
+It also lists the writing advice (`::: {.advice-en}`) that is still in the text files.
+
 Run by Quarto (see `post-render` in _quarto.yml); it reads the QUARTO_PROJECT_* variables.
 """
 
@@ -71,6 +73,20 @@ def latex_files_needed(root: Path, tex: str) -> list[tuple[Path, str]]:
     return needed
 
 
+def report_advice(root: Path) -> None:
+    """List the advice left in the text. Journal profiles remove it, so the section may be empty."""
+    files = [root / "index.qmd", *sorted((root / "sections").rglob("*.qmd"))]
+    left = []
+    for path in files:
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if re.match(r"\s*:{3,}\s*(\{[^}]*\.)?advice", line):
+                left.append(f"{path.relative_to(root)}:{number}")
+    if left:
+        print(f"advice: {len(left)} blocks are still in the files and are not in this output:")
+        for place in left:
+            print(f"  {place}")
+
+
 def main() -> int:
     root = Path(os.environ.get("QUARTO_PROJECT_DIR", ".")).resolve()
     out_dir = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", root / "_output")).resolve()
@@ -114,6 +130,8 @@ def main() -> int:
                 z.write(path, path.relative_to(bundle))
 
     print(f"bundle-submission: {len(seen)} files -> {zip_path.relative_to(root)}")
+    if profile not in {"default", "audit"}:
+        report_advice(root)
     return 0
 
 
