@@ -101,20 +101,20 @@ def used_files(root: Path) -> list[Path]:
 
 
 def report_advice(root: Path) -> None:
-    """List the advice left in the text. Journal profiles remove it, so the section may be empty."""
+    """List the advice left in the text, which is printed too."""
     left = []
     for path in used_files(root):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if re.match(r"\s*:{3,}\s*(\{[^}]*\.)?advice", line):
                 left.append(f"{path.relative_to(root)}:{number}")
     if left:
-        print(f"advice: {len(left)} blocks are still in the files and are not in this output:")
+        print(f"advice: {len(left)} blocks are still in the text, delete them before you submit:")
         for place in left:
             print(f"  {place}")
 
 
 def report_placeholders(root: Path) -> None:
-    """List [placeholders] left in the back matter. Unlike the advice, they are printed."""
+    """List [placeholders] left in the back matter."""
     path = root / "sections" / "_back-matter.qmd"
     if not path.exists():
         return

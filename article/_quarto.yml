@@ -64,12 +64,12 @@ linenumbers: true
 doublespacing: true
 
 # Writing advice in the section files (see filters/advice.lua): en, tr or both.
-# Only the default profile shows it; journal profiles remove it.
-advice: false
+# All profiles show it: read it, write your text, then delete it from the file.
+advice: true
 advice-lang: en
 
 filters:
-  - filters/advice.lua # first, so that removed advice leaves no citations or references
+  - filters/advice.lua # first, so that hidden advice, e.g. in the other language, leaves no citations or references
   - filters/manuscript-options.lua
   - filters/html-first-page.lua
   - filters/back-matter.lua

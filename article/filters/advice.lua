@@ -9,12 +9,11 @@
 --   :::
 --
 -- Options, in _quarto.yml or a profile:
---   advice: true        show the advice in boxes; otherwise it is removed, so that it
---                       cannot reach a journal. Only _quarto-default.yml sets it.
+--   advice: true        show the advice in boxes; false hides it. Only _quarto-audit.yml hides it,
+--                       because the numbers in the advice are not results.
 --   advice-lang: en     language to show: en, tr or both
 --
--- Any other class that starts with "advice", e.g. a mistyped one, is removed in the same way,
--- but always shown with `advice: true`.
+-- Any other class that starts with "advice", e.g. a mistyped one, is shown in every language.
 -- scripts/bundle-submission.py lists the advice that is still in the files.
 
 local TITLES = { en = "Writing advice", tr = "Yazım önerisi" }

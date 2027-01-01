@@ -3,7 +3,6 @@
 project:
   output-dir: _output/default
 
-advice: true # show the writing advice
 # For the HTML pages: without it Quarto copies the abstract with its advice and warns about ":::".
 description: "Preview of the article"
 
