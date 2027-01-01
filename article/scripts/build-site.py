@@ -12,6 +12,7 @@ temporary copy of the article, so nothing else in the project changes. Needs Qua
 import argparse
 import html
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -39,12 +40,14 @@ METHODS = {
 # pages in docs/<name>.<language>.md
 PAGES = {
     "scientific-article": ("What is a scientific article?", "A tiny addition to knowledge: article, master's thesis and PhD."),
+    "journal-profiling": ("Journal profiling", "Does the journal fit your article, and what are its rules?"),
     "imrad": ("IMRaD", "The structure of a research article, with figures."),
 }
 LANGUAGES = {"en": "English", "tr": "Türkçe"}
 # the start page in Turkish: folder: (name, description)
 TURKISH = {
     "scientific-article": ("Bilimsel makale nedir?", "Bilgiye küçücük bir ekleme: makale, yüksek lisans tezi ve doktora."),
+    "journal-profiling": ("Dergi profili çıkarma", "Dergi makalenize uygun mu ve kuralları neler?"),
     "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
     "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
     "machine-learning": ("Makine öğrenmesi", "Veri hazırlama, doğrulama, model ve eğitim."),
@@ -66,12 +69,17 @@ img {{ max-width: 100%; height: auto; }}
 table {{ border-collapse: collapse; }}
 th, td {{ border: 1px solid #9ca3af; padding: .4rem .6rem; text-align: left; vertical-align: top; }}
 blockquote {{ margin: 1rem 0; padding-left: 1rem; border-left: 4px solid #1d4ed8; }}
+pre.mermaid {{ background: #fff; color: #fff; border-radius: 10px; padding: 1rem; text-align: center; }}
 </style>
 </head>
 <body>
 {content}
 </body>
 </html>
+"""
+# draws the ```mermaid blocks of docs/, which GitHub draws itself
+MERMAID = """<script src="../mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad: true});</script>
 """
 
 
@@ -140,7 +148,15 @@ def docs_page(name: str, language: str) -> str:
     back = '<p><a href="../index.html">Journal article template</a></p>\n'
     # links between the pages: imrad.en.md on GitHub is imrad.html here
     content = run.stdout.replace(f'.{language}.md"', '.html"')
+    if '<pre class="mermaid">' in content:
+        content = re.sub(r'<pre class="mermaid"><code>(.*?)</code></pre>', r'<pre class="mermaid">\1</pre>', content, flags=re.S) + MERMAID
     return PAGE.format(language=language, title=html.escape(title), content=back + content)
+
+
+def mermaid_script() -> Path:
+    """The Mermaid library that comes with Quarto."""
+    share = subprocess.run(["quarto", "--paths"], capture_output=True, text=True, check=True).stdout.splitlines()[1]
+    return Path(share) / "formats" / "html" / "mermaid" / "mermaid.min.js"
 
 
 def main() -> int:
@@ -160,6 +176,7 @@ def main() -> int:
                 failed = True
                 print(error, file=sys.stderr)
     (SITE / "index.html").write_text(start_page(languages), encoding="utf-8")
+    shutil.copy(mermaid_script(), SITE / "mermaid.min.js")
     for language in languages:
         for name in PAGES:
             (SITE / language / f"{name}.html").write_text(docs_page(name, language), encoding="utf-8")

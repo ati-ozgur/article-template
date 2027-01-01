@@ -10,6 +10,10 @@ See the template with advice for every section on the website: <https://ati-ozgu
 A scientific article is a tiny addition to what humanity knows.
 [What is a scientific article?](docs/scientific-article.en.md) explains this with pictures and compares an article with a master's thesis and a PhD, also [in Turkish](docs/scientific-article.tr.md).
 
+## Choosing a journal
+
+[Journal profiling](docs/journal-profiling.en.md) helps you to check whether a journal fits your article and to collect its rules, also [in Turkish](docs/journal-profiling.tr.md).
+
 ## Structure of the article
 
 The article follows IMRaD (also written [IMRAD](https://en.wikipedia.org/wiki/IMRAD)): Introduction, Methods, Results and Discussion.
@@ -30,7 +34,7 @@ The sections of the template fit into this structure:
 | `article/data/` | Small result files that the article cites                                          |
 | `code/`        | Experiments, with a small working example ([guide](code/README.md))                 |
 | `data/`        | Raw and generated data, not tracked by git ([guide](data/README.md))                |
-| `docs/`        | Pages about scientific articles and IMRaD, for the website and this README; not needed for your article |
+| `docs/`        | Pages about scientific articles, journals and IMRaD, for the website and this README; not needed for your article |
 | `submissions/` | Cover letter and response to reviewers ([guide](submissions/README.md))             |
 
 The results flow in one direction:
