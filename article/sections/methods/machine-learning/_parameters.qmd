@@ -12,3 +12,18 @@ Give the range that you searched, not only the final value.
 
 For other models, use their own parameters, e.g. the number and depth of the trees in a random forest.
 :::
+
+::: {.advice-tr}
+**Makine öğrenmesinin parametreleri**, örnek bir tablo olarak.
+Yalnızca son değeri değil, aradığınız aralığı da verin.
+
+| Parametre           | Aranan aralık        | Son değer            |
+|---------------------|----------------------|----------------------|
+| Öğrenme oranı       | *sizin aralığınız*   | *sizin değeriniz*    |
+| Yığın büyüklüğü (batch size) | *sizin aralığınız* | *sizin değeriniz* |
+| Epok sayısı         | *sizin aralığınız*   | *sizin değeriniz*    |
+| Düzenlileştirme     | *sizin aralığınız*   | *sizin değeriniz*    |
+| Rastgele sayı tohumları |                  | *sizin değerleriniz* |
+
+Diğer modeller için kendi parametrelerini kullanın, örneğin rastgele ormanda ağaçların sayısı ve derinliği.
+:::

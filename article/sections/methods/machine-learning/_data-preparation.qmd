@@ -22,4 +22,26 @@ Leakage has led to results that are far too good in articles of many fields [@Ka
 - Do not use a feature that is not known yet at the time of the prediction.
 :::
 
+::: {.advice-tr}
+Ham veri ile modelin girdisi arasındaki her adımı açıklayın.
+
+- **Hedef**: ne tahmin ediliyor, etiketler nereden geliyor ve ne kadar güvenilir?
+- **Öznitelikler** (features): hangileri, ne anlama geliyorlar ve nasıl seçildiler veya hesaplandılar?
+  Çok sayıdaysalar tablo kullanın.
+- **Eksik ve aykırı değerler**: kaç tane ve onlarla ne yaptınız?
+- **Dönüşümler**: örneğin ölçekleme, kategorilerin kodlanması, görüntülerin yeniden boyutlandırılması veya metnin parçalara (token) bölünmesi.
+- **Sınıf dengesi**: her sınıfta kaç örnek var?
+  Aşırı örnekleme (oversampling) veya sınıf ağırlıkları kullandıysanız belirtin.
+- **Veri artırma** (data augmentation), kullanıldıysa: hangi değişiklikler ve ne sıklıkta?
+
+**Veri sızıntısından (data leakage) kaçının**: test verisindeki bilgi modele ulaşmamalıdır.
+Sızıntı, birçok alandaki makalelerde gerçekte olduğundan çok daha iyi görünen sonuçlara yol açmıştır [@Kapoor2023Leakage].
+
+- Önce veriyi bölün.
+  Ortalamaları, ölçekleri, seçilen öznitelikleri ve eksik değerlerin yerine konacak değerleri yalnızca eğitim verisinden hesaplayın, sonra diğer parçalara uygulayın.
+- Aşırı örneklemeyi ve veri artırmayı yalnızca eğitim verisinde kullanın.
+- Yinelenen kayıtları bölmeden önce çıkarın.
+- Tahmin anında henüz bilinmeyen bir özniteliği kullanmayın.
+:::
+
 Data preparation here.

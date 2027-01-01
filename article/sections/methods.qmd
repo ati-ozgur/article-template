@@ -17,6 +17,21 @@ Diagrams can be written as text with [Mermaid](https://quarto.org/docs/authoring
 Refer to every table and figure in the text.
 :::
 
+::: {.advice-tr}
+Bu bölüm problemi nasıl çözdüğünüzü, başkalarının çalışmanızı tekrarlayabileceği kadar ayrıntılı açıklar.
+Ne yaptığınızı ve neden yaptığınızı anlatın, ama burada sonuç vermeyin.
+Her alt bölümün `sections/methods/` içinde kendi dosyası vardır; tek bir yönteme, örneğin genetik algoritmaya ait alt bölümler orada kendi klasöründedir.
+
+**Tablolar:** aşağıdaki örnekte olduğu gibi her tabloyu `tables/` içinde kendi dosyasına koyun ve `include` kısa koduyla ekleyin.
+Tablonun etiketi ve dosya adı aynı olmalıdır, @tbl-templates örneğindeki gibi.
+Tabloları Markdown tablosu (pipe table) olarak yazın; böylece hem PDF hem Word çıktısında çalışırlar.
+Excel veya CSV verisinden Markdown tablosu üretmek için <https://www.tablesgenerator.com/markdown_tables> adresini kullanabilirsiniz.
+
+**Şekiller** etiketli Markdown resimleri olarak yazılır, bkz. @fig-example.
+Diyagramlar [Mermaid](https://quarto.org/docs/authoring/diagrams.html) ile metin olarak yazılabilir, örnek için `sections/methods/genetic-algorithm/_background.qmd` dosyasına bakın.
+Her tabloya ve şekle metinde gönderme yapın.
+:::
+
 @tbl-templates and @fig-example are examples, replace them with your own.
 
 {{< include /tables/_table-templates.qmd >}}

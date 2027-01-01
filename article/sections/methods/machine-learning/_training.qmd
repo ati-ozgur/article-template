@@ -18,4 +18,22 @@ Explain how the model was trained, with enough detail that others can repeat it.
 Give the final values in the experimental setup.
 :::
 
+::: {.advice-tr}
+Modelin nasıl eğitildiğini, başkalarının tekrarlayabileceği kadar ayrıntılı açıklayın.
+
+- **Kayıp fonksiyonu** (loss function): denklemini veya adını verin ve probleme neden uygun olduğunu açıklayın.
+  Çoğu zaman sonuçlarda verdiğiniz ölçüden farklıdır, örneğin eğitimde çapraz entropi, sonuçlarda F1.
+- **Hiperparametreler**: onları nasıl (ızgara, rastgele veya Bayes araması), hangi aralıklarda ve kaç denemeyle aradınız?
+  Bunun için doğrulama verisini kullanın, test verisini asla kullanmayın.
+- **Bütün modeller için aynı çaba**: ayarlanmış bir modeli varsayılan ayarlı bir temel modelle karşılaştırmak adil değildir.
+- **Aşırı öğrenmeye (overfitting) karşı**: örneğin düzenlileştirme, dropout veya erken durdurma.
+  Eğitim ve doğrulama verisinin kaybını bir şekilde gösterin.
+- **Yapay sinir ağları için** ayrıca: optimizasyon algoritması (optimizer), öğrenme oranı ve nasıl değiştiği, yığın büyüklüğü (batch size), epok sayısı ve durma kuralı.
+- **Rastgele sayı tohumları**: farklı tohumlarla birkaç kez eğitin; ortalamayı veya medyanı ve yayılımı verin.
+  Eğitim çok pahalıysa kaç çalıştırma yapabildiğinizi söyleyin.
+- **Maliyet**: donanım ve eğitim süresi.
+
+Son değerleri deney düzeneği (Experimental setup) bölümünde verin.
+:::
+
 Training here.

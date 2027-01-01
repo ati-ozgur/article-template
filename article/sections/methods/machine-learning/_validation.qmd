@@ -24,4 +24,28 @@ Explain how you know that the model works on data that it has not seen.
 - If one kind of error is worse than the other, e.g. a missed disease, say so and measure it.
 :::
 
+::: {.advice-tr}
+Modelin görmediği veride çalıştığını nereden bildiğinizi açıklayın.
+
+- **Üç parça**: modeli eğitmek için eğitim verisi, modeller ve ayarlar arasında seçim yapmak için doğrulama verisi, son sonuç için test verisi.
+  Her parçanın büyüklüğünü verin.
+- **Test verisini yalnızca bir kez**, en sonda kullanın.
+  Bir modeli test sonucuna bakarak seçerseniz bu sonuç gerçekte olduğundan iyi görünür.
+- **Çapraz doğrulama** küçük veri kümeleri için yararlıdır: kat (fold) ve tekrar sayısını verin.
+  Modeli de onunla ayarlıyorsanız ayrı bir test verisi tutun veya iç içe (nested) çapraz doğrulama kullanın.
+- **Doğru şekilde bölün**:
+  - her parçada sınıf dengesini koruyun (tabakalı bölme, stratified split)
+  - bir kişinin, makinenin veya yerin bütün verisini aynı parçada tutun
+  - zamana bağlı veride geçmişle eğitin, gelecekle test edin
+- Bütün modeller için aynı bölmeyi kullanın ve bölmeyi veya rastgele sayı tohumunu yayımlayın.
+
+**Ölçüler**: eğitimden önce seçin ve probleme neden uygun olduklarını açıklayın.
+
+- Sınıflandırma: bir sınıf seyrekse doğruluk (accuracy) yanıltıcıdır.
+  Örneklerin %99'u sağlıklıysa her zaman "sağlıklı" diyen bir modelin doğruluğu %99'dur.
+  Örneğin kesinlik (precision), duyarlılık (recall), F1 veya kesinlik-duyarlılık eğrisinin altındaki alanı verin ve karışıklık matrisini (confusion matrix) gösterin.
+- Regresyon: örneğin hedefin biriminde ortalama mutlak hata veya ortalama karesel hatanın karekökü (RMSE).
+- Bir hata türü diğerinden daha kötüyse, örneğin gözden kaçan bir hastalık, bunu söyleyin ve ölçün.
+:::
+
 Validation here.

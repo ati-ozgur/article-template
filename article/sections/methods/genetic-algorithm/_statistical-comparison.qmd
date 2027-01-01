@@ -17,3 +17,23 @@
 These tests do not assume a normal distribution, which the results of such experiments often do not have.
 In Python, `scipy.stats` has `mannwhitneyu`, `wilcoxon` and `friedmanchisquare`.
 :::
+
+::: {.advice-tr}
+**Genetik algoritmalar için testler**: problem örneği çözülecek tek bir problemdir ve her problem örneği birçok kez çalıştırılır.
+
+| Neyi karşılaştırıyorsunuz           | Test                                            |
+|-------------------------------------|-------------------------------------------------|
+| 2 algoritma, tek problem örneğindeki çalıştırmalar | Mann-Whitney U testi             |
+| 2 algoritma, çok sayıda problem örneği | Wilcoxon işaretli sıralar testi              |
+| 3 veya daha fazla algoritma, çok sayıda problem örneği | Friedman testi, ardından bir post-hoc test |
+
+- **Çok sayıda problem örneği**: önce her problem örneği ve algoritma için tek bir değer hesaplayın, örneğin çalıştırmaların medyanı.
+  Aynı problem örneğindeki çalıştırmalar yeni problem örneği sayılmaz: bir problem örneğinde 30 çalıştırma, 30 problem örneği değildir.
+- **Kritik fark diyagramı** (critical difference diagram): Friedman testinden sonra üç veya daha fazla algoritmanın ortalama sıralarını gösterir ve aralarında anlamlı fark olmayanları birleştirir [@Demsar2006Statistical].
+  Yaklaşık 10'dan fazla problem örneğiyle kullanın.
+  Problem örneği azsa bunun yerine her birinin sonuçlarını bir tabloda gösterin.
+- Tek problem örneğindeki çalıştırmalar için **etki büyüklüğü** (effect size): örneğin Vargha-Delaney $\hat{A}_{12}$ ölçüsü [@Arcuri2014Hitchhikers].
+
+Bu testler normal dağılım varsaymaz; bu tür deneylerin sonuçları da çoğu zaman normal dağılmaz.
+Python'da `scipy.stats` içinde `mannwhitneyu`, `wilcoxon` ve `friedmanchisquare` vardır.
+:::

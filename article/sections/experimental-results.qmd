@@ -15,6 +15,19 @@ Say what you found; explain why in the Discussion.
 - Take every number from a file in `data/`, and check them with `scripts/audit/audit.py`.
 :::
 
+::: {.advice-tr}
+Ne bulduğunuzu söyleyin; nedenini Discussion bölümünde açıklayın.
+
+- Her kısma yanıtladığı soruyla başlayın, sonra tabloyu veya şekli gösterin, sonra ne gösterdiğini sözle anlatın.
+- Her tabloda temel algoritmayla karşılaştırın.
+- Yalnızca en iyi çalıştırmayı değil, bütün çalıştırmaların medyanını ve yayılımını verin.
+- Kötü sonuçları da yazın, örneğin temel algoritmanın kazandığı problem örneklerini.
+- Kelimelere dikkat edin: "12 problem örneğinin 8'inde daha iyi" bir sonuçtur, "çok daha iyi" ise bir görüştür.
+  "Anlamlı" (significant) kelimesini yalnızca istatistiksel bir testin sonucu için kullanın.
+- Çoğu zaman yararlı olan şekiller: çalıştırmaların kutu grafikleri ve algoritmanın ilerleyişi, örneğin zaman içindeki en iyi çözüm veya her epoktaki kayıp.
+- Her sayıyı `data/` içindeki bir dosyadan alın ve sayıları `scripts/audit/audit.py` ile kontrol edin.
+:::
+
 {{< include /sections/results/_experimental-setup.qmd >}}
 
 ## Example results {#sec-example-results}

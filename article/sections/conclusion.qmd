@@ -16,6 +16,22 @@ Keep it short, one to three paragraphs.
 - Check that every number is the same as in the Results.
 :::
 
+::: {.advice-tr}
+Birçok okuyucu yalnızca özeti ve sonucu okur, bu yüzden bu bölüm makalenin geri kalanı olmadan anlaşılmalıdır.
+Kısa tutun, bir ila üç paragraf.
+
+1. **Ne yaptınız**: problem ve yöntem, bir veya iki cümleyle.
+2. **Ne buldunuz**: ana sonuç, en önemli sayısıyla.
+3. **Ne anlama geliyor**: sonucun neden yararlı olduğu ve en önemli kısıtlılığı.
+4. **Gelecek çalışmalar**: kısıtlılıklarınızdan çıkan bir ila üç somut adım.
+   "Algoritmayı geliştireceğiz" hiçbir şey söylemez; "algoritmayı 1000'den fazla ürün içeren problem örneklerinde test edeceğiz" söyler.
+
+- Burada yeni bir şey yazmayın: yeni sonuç ve genellikle atıf olmasın.
+- Özetten cümle kopyalamayın.
+- Introduction bölümündeki soruyu yanıtladığını kontrol edin.
+- Her sayının Results bölümündekiyle aynı olduğunu kontrol edin.
+:::
+
 Conclusion here.
 
 {{< lipsum 1 >}}

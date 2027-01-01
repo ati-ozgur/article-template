@@ -32,4 +32,36 @@ With two machines and processing times of 3, 3, 2, 2 and 2 hours, this rule need
 A heuristic is fast, but it does not guarantee the best solution.
 :::
 
+::: {.advice-tr}
+Sezgisel yönteminizi açıklayın, örneğin öncelik kuralı, yerel arama, benzetimli tavlama (simulated annealing) veya tabu araması.
+
+- İki veya üç cümleyle fikri anlatarak başlayın: bu yöntem probleminizde neden işe yarasın?
+- Algoritmayı kısa, numaralı satırlarla **sözde kod** (pseudocode) olarak gösterin (uzun satırlar sayfaya sığmaz) ve önemli satırları metinde açıklayın.
+  Problem Definition bölümündeki sembolleri kullanın.
+- Çözümün nasıl saklandığını açıklayın, örneğin her makine için bir iş listesi olarak.
+- İlk çözümün nasıl kurulduğunu, nasıl değiştirildiğini (komşuluk) ve algoritmanın ne zaman durduğunu açıklayın.
+- Çözümün geçerli olmasını nasıl sağladığınızı söyleyin.
+- Eşitliklerin nasıl bozulduğunu söyleyin, örneğin işlem süresi aynı olan iki iş: bu, sonucu değiştirebilir.
+- Adımları Problem Definition bölümündeki küçük örnek üzerinde gösterin.
+- Bilinen bir algoritmayı değiştirdiyseniz ona atıf yapın ve tam olarak neyin yeni olduğunu söyleyin.
+
+**Örnek: önce en uzun işlem süresi** (longest processing time first), özdeş makineler için basit bir kural [@Graham1969Bounds]:
+
+```text
+Girdi:  işlem süreleri p[1..n], makine sayısı m
+Çıktı:  her iş için bir makine
+
+1  işleri işlem süresine göre sırala, en uzun önce
+2  her k makinesi için yük[k] = 0
+3  bu sırayla her j işi için:
+4      k = yükü en küçük olan ilk makine
+5      j işini k makinesine koy
+6      yük[k] = yük[k] + p[j]
+7  her işin makinesini döndür
+```
+
+İki makine ve 3, 3, 2, 2 ve 2 saatlik işlem süreleriyle bu kural 7 saat gerektirir, ama en iyi çizelge yalnızca 6 saat sürer.
+Sezgisel yöntem hızlıdır, ama en iyi çözümü garanti etmez.
+:::
+
 Algorithm here.

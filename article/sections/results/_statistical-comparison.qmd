@@ -12,6 +12,18 @@ The tests for your method are in the next box.
 - "Not significant" does not mean "equal": you only could not show a difference.
 :::
 
+::: {.advice-tr}
+Daha iyi bir ortalama şans eseri olabilir.
+İstatistiksel test, farkın şansla açıklanabilecek olandan büyük olup olmadığını gösterir.
+Testi deneyleri planlarken seçin, çünkü ne kadar veriye ihtiyacınız olduğunu o belirler.
+Yönteminize uygun testler bir sonraki kutudadır.
+
+- Aynı veride **birden fazla test**: p-değerlerini düzeltin, örneğin Holm yöntemiyle.
+- **Etki büyüklüğü** (effect size): küçük bir p-değeri büyük bir fark anlamına gelmez, bu yüzden farkın ne kadar büyük olduğunu da verin.
+- Testi, kaç değeri karşılaştırdığını, p-değerini ve etki büyüklüğünü **yazın**.
+- "Anlamlı değil", "eşit" demek değildir: yalnızca bir fark gösterememişsinizdir.
+:::
+
 <!-- Tests for your method. The method is chosen in _quarto.yml (profile: group:). -->
 
 ::: {.content-visible when-profile="genetic-algorithm"}

@@ -21,6 +21,27 @@ Do not show new results here.
 Do not claim more than you tested: results on 12 instances of one problem do not show that an algorithm is better in general.
 :::
 
+::: {.advice-tr}
+Sonuçların ne anlama geldiğini açıklayın.
+Results bölümü ne bulduğunuzu söyler; bu bölüm nedenini ve neden önemli olduğunu söyler.
+
+1. **Ana bulgu**: Introduction bölümündeki soruyu bir veya iki cümleyle yanıtlayın.
+   Bütün sayıları tekrarlamayın.
+2. **Açıklama**: algoritmanız temel algoritmadan neden daha iyi çalışıyor veya çalışmıyor?
+   Hangi açıklamaları test ettiğinizi, hangilerinin yalnızca olası nedenler olduğunu söyleyin ("bunun nedeni ... olabilir").
+3. **Literatürle karşılaştırma**: sonuçlarınız Related Works bölümündeki makalelerle uyuşuyor mu?
+   Uyuşmuyorsa nedeni ne olabilir?
+4. **Beklenmedik ve kötü sonuçlar**: algoritma hangi problem örneklerinde başarısız oldu?
+   Hakemler bunları nasılsa görür ve dürüst bir açıklama makaleyi güçlendirir.
+5. **Pratik anlamı**: bunu kim kullanabilir ve maliyeti nedir, örneğin çalışma süresi olarak?
+6. **Kısıtlılıklar**: çıkarımlarınızı ne yanlış kılabilir veya yalnızca sizin verinizle sınırlayabilir?
+   Örneğin: yalnızca sentetik veri, az sayıda veya küçük problem örnekleri, temel algoritmanın az ayarlanması, basitleştirilmiş varsayımlar.
+   Her kısıtlılığın yalnızca adını değil, sonuçlar üzerindeki etkisini de açıklayın.
+
+Burada yeni sonuç göstermeyin.
+Test ettiğinizden fazlasını iddia etmeyin: bir problemin 12 problem örneğindeki sonuçlar, bir algoritmanın genel olarak daha iyi olduğunu göstermez.
+:::
+
 Discussion here.
 
 {{< lipsum 1 >}}

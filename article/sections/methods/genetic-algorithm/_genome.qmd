@@ -14,4 +14,18 @@ The genome (chromosome) is how a solution is written for the genetic algorithm.
 For the knapsack problem, the genome is a binary string with one gene per item: `011` packs items 2 and 3.
 :::
 
+::: {.advice-tr}
+Genom (kromozom), bir çözümün genetik algoritma için nasıl yazıldığıdır.
+
+- Türünü belirtin, örneğin ikili dizi, tam sayı listesi, gerçek sayı listesi, permütasyon veya ağaç, ve probleme neden uygun olduğunu açıklayın.
+- Bir genin ne anlama geldiğini, hangi değerleri alabildiğini ve genomun ne kadar uzun olduğunu açıklayın.
+- Küçük bir örnek gösterin: bir genom ve temsil ettiği çözüm.
+  Problem Definition bölümündeki örneğin aynısını kullanın.
+- Açık değilse genomun çözüme nasıl dönüştürüldüğünü açıklayın.
+- Bir genom geçersiz bir çözümü temsil edebilir mi?
+  Edebilirse bununla nasıl başa çıktığınızı söyleyin: ceza, onarım veya yalnızca geçerli çözümler üreten operatörler.
+
+Sırt çantası problemi için genom, her ürün için bir gen içeren ikili bir dizidir: `011`, Ürün 2 ve Ürün 3'ü yükler.
+:::
+
 Genome here.

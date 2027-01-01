@@ -14,4 +14,18 @@ Describe the network so that others can build the same one.
 - Compare with a simpler model: more layers are not always better.
 :::
 
+::: {.advice-tr}
+Ağı, başkalarının aynısını kurabileceği şekilde anlatın.
+
+- Mimariyi bir şekilde gösterin ve ayrıntıları bir tabloda verin: katmanlar, büyüklükler, aktivasyon fonksiyonları.
+- Eğitilebilir parametre sayısını verin.
+- **Önceden eğitilmiş model** (pretrained model): adını, tam sürümünü ve kaynağını, hangi veriyle eğitildiğini ve hangi katmanları yeniden eğittiğinizi belirtin.
+  Test verinizin onun eğitim verisinde bulunmadığını kontrol edin.
+- **Dil modelleri ve diğer servisler**: tam sürümü, tarihi, istemin (prompt) tamamını ve ayarları verin.
+  Servis değişebilir, bu yüzden yanıtları kaydedin.
+- **Ablasyon** (ablation): bir ağa yeni bir parça eklerseniz sonuçları bu parçayla ve parça olmadan gösterin.
+  Yoksa bu parçanın işe yarayıp yaramadığını kimse bilemez.
+- Daha basit bir modelle karşılaştırın: daha fazla katman her zaman daha iyi değildir.
+:::
+
 Network architecture here.

@@ -8,3 +8,14 @@
   The same number of generations is not fair if the population sizes differ.
 - **Measures**: e.g. the median and spread of the best fitness over the runs, the distance to the best known solution, and the run time.
 :::
+
+::: {.advice-tr}
+**Genetik algoritmalar için deney düzeneği**:
+
+- **Problem örnekleri**: problem örneği (instance), çözülecek tek bir problemdir, örneğin tek bir çizelge.
+  Hangilerini ve her büyüklükten kaç tane kullandığınızı söyleyin.
+- **Çalıştırmalar**: genellikle her problem örneğinde farklı rastgele sayı tohumlarıyla 30 çalıştırma.
+- **Bütçe**: bütün algoritmalar için aynı sayıda değerlendirilen çözüm veya aynı süre.
+  Popülasyon büyüklükleri farklıysa aynı nesil sayısı adil değildir.
+- **Ölçüler**: örneğin çalıştırmalardaki en iyi uygunluğun medyanı ve yayılımı, bilinen en iyi çözüme uzaklık ve çalışma süresi.
+:::

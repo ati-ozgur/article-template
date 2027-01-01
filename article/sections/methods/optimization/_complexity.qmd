@@ -13,4 +13,17 @@ Explain how the run time of your algorithm grows with the size of the problem.
 - Show the measured run times in the Results, and check that they agree with the theory.
 :::
 
+::: {.advice-tr}
+Algoritmanızın çalışma süresinin problemin büyüklüğüyle nasıl arttığını açıklayın.
+
+- Zaman karmaşıklığını büyük O gösterimiyle verin ve $n$ ile diğer sembollerin ne anlama geldiğini söyleyin.
+  Yukarıdaki örnek için: $n$ işi sıralamak için $O(n \log n)$, artı yükü en küçük makineyi yığın (heap) ile bulmak için $O(n \log m)$.
+- Bir sınıra kadar tekrarlanan algoritmada tek bir yinelemenin karmaşıklığını verin.
+- Sorun olabilecekse belleği de verin.
+- Bilinen bir garanti varsa atıfla birlikte verin.
+  Örneğin: önce en uzun işlem süresi kuralı, $m$ makinede olası en iyi sürenin $\frac{4}{3} - \frac{1}{3m}$ katından fazlasını hiçbir zaman gerektirmez [@Graham1969Bounds].
+- Bunu, Problem Definition bölümüne ait olan problemin karmaşıklığıyla (örneğin NP-zor) karıştırmayın.
+- Ölçülen çalışma sürelerini Results bölümünde gösterin ve teoriyle uyuştuklarını kontrol edin.
+:::
+
 Complexity here.

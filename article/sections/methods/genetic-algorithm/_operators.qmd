@@ -27,4 +27,31 @@ These values are common starting points, not rules; tune them for your problem:
 Name the library and its version, e.g. Pyevolve3.
 :::
 
+::: {.advice-tr}
+Algoritmanın eski çözümlerden yeni çözümleri nasıl ürettiğini açıklayın.
+
+- **Başlangıç popülasyonu**: rastgele mi, yoksa kısmen temel algoritma gibi sezgisel bir yöntemle mi oluşturuluyor?
+- **Seçilim** (selection): örneğin turnuva (büyüklüğüyle birlikte), rulet tekerleği veya sıralama.
+- **Çaprazlama** (crossover) ve **mutasyon**: operatörün adı, bir atıf ve sizin genomunuzda nasıl çalıştığı.
+  Operatörler genoma uygun olmalıdır: permütasyonda tek noktalı çaprazlama geçersiz çözümler üretir.
+- **Yer değiştirme ve elitizm**: sonraki nesle kimler kalıyor?
+- **Durma ölçütü**: örneğin nesil sayısı, uygunluk hesaplama sayısı veya belirli sayıda nesil boyunca iyileşme olmaması.
+
+Bilinen operatörler için yalnızca ad ve atıf yeterlidir.
+Kendi operatörlerinizi bir örnekle veya sözde kodla ayrıntılı açıklayın.
+Değerleri, örneğin popülasyon büyüklüğünü ve mutasyon oranını, deney düzeneği (Experimental setup) bölümünde küçük bir tabloyla verin.
+Aşağıdaki değerler yaygın başlangıç noktalarıdır, kural değildir; onları kendi probleminiz için ayarlayın:
+
+| Parametre             | Yaygın değerler                    |
+|-----------------------|------------------------------------|
+| Popülasyon büyüklüğü  | 50-200                             |
+| Nesil sayısı          | 100-1000                           |
+| Çaprazlama olasılığı  | 0.6-0.95                           |
+| Mutasyon olasılığı    | Gen başına 0.01-0.05 veya 1 / genom uzunluğu |
+| Turnuva büyüklüğü     | 2-5                                |
+| Elitizm               | En iyi 1-2 çözüm                   |
+
+Kütüphanenin adını ve sürümünü belirtin, örneğin Pyevolve3.
+:::
+
 Genetic operators here.

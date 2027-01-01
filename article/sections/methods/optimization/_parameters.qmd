@@ -15,3 +15,21 @@ Delete the rows that your algorithm does not have, e.g. the temperature is only 
 An algorithm without random numbers gives the same solution in each run, so one run per instance is enough.
 Use many instances instead, and repeat the runs only to measure the time.
 :::
+
+::: {.advice-tr}
+**Sezgisel yöntemin veya çözücünün parametreleri**, örnek bir tablo olarak:
+
+| Parametre                         | Değer                |
+|-----------------------------------|----------------------|
+| Süre sınırı                       | *sizin değeriniz*    |
+| En fazla yineleme sayısı          | *sizin değeriniz*    |
+| İyileşme olmayan yineleme sayısı  | *sizin değeriniz*    |
+| Komşuluk büyüklüğü                | *sizin değeriniz*    |
+| Başlangıç sıcaklığı ve soğuma oranı | *sizin değerleriniz* |
+| Çözücü, sürümü ve kabul edilen fark (gap) | *sizin değerleriniz* |
+| Problem örneği başına çalıştırma  | *sizin değeriniz*    |
+
+Algoritmanızda olmayan satırları silin, örneğin sıcaklık yalnızca benzetimli tavlama içindir.
+Rastgele sayı kullanmayan bir algoritma her çalıştırmada aynı çözümü verir, bu yüzden problem örneği başına tek çalıştırma yeterlidir.
+Bunun yerine çok sayıda problem örneği kullanın ve yalnızca süreyi ölçmek için çalıştırmaları tekrarlayın.
+:::

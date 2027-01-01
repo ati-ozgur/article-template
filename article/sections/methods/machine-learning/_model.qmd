@@ -12,4 +12,16 @@ Explain which model you used and why it suits the problem and the data.
 - Name the library and its version, e.g. scikit-learn or PyTorch.
 :::
 
+::: {.advice-tr}
+Hangi modeli kullandığınızı ve bu modelin probleme ve veriye neden uygun olduğunu açıklayın.
+
+- Modelin adını verin ve özgün makalesine atıf yapın.
+- Girdiyi ve çıktıyı açıklayın: türleri ve büyüklükleri.
+- Bilinen modeller için kısa bir tanım ve bir atıf yeterlidir.
+  Kendi değişikliklerinizi denklemlerle veya bir şekille ayrıntılı açıklayın.
+- Onu başka hangi modellerle, neden bunlarla karşılaştırdığınızı söyleyin.
+- Okuyucuların kararlara güvenmesi gerekiyorsa, örneğin sağlık alanında, modelin nasıl yorumlanabileceğini açıklayın.
+- Kütüphanenin adını ve sürümünü belirtin, örneğin scikit-learn veya PyTorch.
+:::
+
 Model here.

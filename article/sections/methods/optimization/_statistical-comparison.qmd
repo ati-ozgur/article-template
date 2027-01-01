@@ -19,3 +19,25 @@
 These tests do not assume a normal distribution, which the results of such experiments often do not have.
 In Python, `scipy.stats` has `mannwhitneyu`, `wilcoxon` and `friedmanchisquare`.
 :::
+
+::: {.advice-tr}
+**Sezgisel ve kesin yöntemler için testler**: problem örneği çözülecek tek bir problemdir, örneğin tek bir çizelge.
+
+| Neyi karşılaştırıyorsunuz           | Test                                            |
+|-------------------------------------|-------------------------------------------------|
+| 2 algoritma, çok sayıda problem örneği | Wilcoxon işaretli sıralar testi              |
+| 3 veya daha fazla algoritma, çok sayıda problem örneği | Friedman testi, ardından bir post-hoc test |
+| Rastgele sayı kullanan 2 algoritma, tek problem örneğindeki çalıştırmalar | Mann-Whitney U testi |
+
+- **Rastgele sayı yoksa**: her algoritma problem örneği başına tek bir değer verir, bu yüzden çok sayıda problem örneği gerekir.
+- **Rastgele sayı varsa**, örneğin benzetimli tavlama: önce her problem örneği ve algoritma için tek bir değer hesaplayın, örneğin çalıştırmaların medyanı.
+  Aynı problem örneğindeki çalıştırmalar yeni problem örneği sayılmaz: bir problem örneğinde 30 çalıştırma, 30 problem örneği değildir.
+- **Farklı büyüklükler**: bilinen en iyi çözüme uzaklığı yüzde olarak karşılaştırın, çünkü küçük ve büyük problem örneklerinin amaç değerleri karşılaştırılamaz.
+- **Kritik fark diyagramı** (critical difference diagram): Friedman testinden sonra üç veya daha fazla algoritmanın ortalama sıralarını gösterir ve aralarında anlamlı fark olmayanları birleştirir [@Demsar2006Statistical].
+  Yaklaşık 10'dan fazla problem örneğiyle kullanın.
+  Problem örneği azsa bunun yerine her birinin sonuçlarını bir tabloda gösterin.
+- **Etki büyüklüğü** (effect size): örneğin yüzde olarak medyan fark ve tek problem örneğindeki çalıştırmalar için Vargha-Delaney $\hat{A}_{12}$ ölçüsü [@Arcuri2014Hitchhikers].
+
+Bu testler normal dağılım varsaymaz; bu tür deneylerin sonuçları da çoğu zaman normal dağılmaz.
+Python'da `scipy.stats` içinde `mannwhitneyu`, `wilcoxon` ve `friedmanchisquare` vardır.
+:::

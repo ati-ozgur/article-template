@@ -9,3 +9,15 @@
 - **Measures**: e.g. the distance to the best known solution in percent, the run time, and the number of instances solved to optimality.
   If a solver stops at the time limit, report also the gap that it gives.
 :::
+
+::: {.advice-tr}
+**Sezgisel ve kesin yöntemler için deney düzeneği**:
+
+- **Problem örnekleri**: problem örneği (instance), çözülecek tek bir problemdir, örneğin tek bir çizelge.
+  Hangilerini ve her büyüklükten kaç tane kullandığınızı söyleyin.
+  Varsa herkese açık karşılaştırma (benchmark) problemlerini kullanın; böylece başkaları karşılaştırma yapabilir.
+- **Çalıştırmalar**: rastgele sayı kullanan bir algoritma, örneğin benzetimli tavlama, her problem örneğinde çok sayıda, genellikle 30 çalıştırma gerektirir.
+- **Bütçe**: bütün algoritmalar için aynı bilgisayarda aynı süre sınırı.
+- **Ölçüler**: örneğin bilinen en iyi çözüme yüzde olarak uzaklık, çalışma süresi ve en iyi çözümü kanıtlanan problem örneği sayısı.
+  Çözücü süre sınırında durursa verdiği farkı (gap) da yazın.
+:::

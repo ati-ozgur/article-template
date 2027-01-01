@@ -20,3 +20,26 @@
 
 In Python, `scipy.stats` has `wilcoxon` and `friedmanchisquare`, and `statsmodels` has `mcnemar`.
 :::
+
+::: {.advice-tr}
+**Makine öğrenmesi için testler**: neyi test edebileceğiniz veri kümesi sayısına bağlıdır.
+
+| Neyi karşılaştırıyorsunuz                     | Test                                  |
+|-----------------------------------------------|---------------------------------------|
+| 2 sınıflandırıcı, tek veri kümesi, her biri bir kez eğitilmiş | McNemar testi         |
+| 2 sınıflandırıcı, tek veri kümesi, her biri 10 kez eğitilmiş | 5x2 çapraz doğrulama testi |
+| 2 model, çok sayıda veri kümesi               | Wilcoxon işaretli sıralar testi       |
+| 3 veya daha fazla model, çok sayıda veri kümesi | Friedman testi, ardından bir post-hoc test |
+
+- **Tek veri kümesi**: [@Dietterich1998Approximate] bu durum için testleri karşılaştırır.
+- **Çok sayıda veri kümesi**: önce her veri kümesi ve model için tek bir değer hesaplayın, örneğin katların ortalaması.
+- **Katlar bağımsız değildir**, çünkü eğitim verileri örtüşür.
+  Onları veri kümesi veya bağımsız çalıştırma olarak saymayın: katlar üzerinde yapılan t-testi, gerçekte olmayan farkları olması gerekenden daha sık bulur [@Dietterich1998Approximate].
+- **Farklı rastgele sayı tohumları** modelin başka veride nasıl çalıştığını değil, eğitimin ne kadar kararlı olduğunu gösterir.
+- **Kritik fark diyagramı** (critical difference diagram): Friedman testinden sonra üç veya daha fazla modelin ortalama sıralarını gösterir ve aralarında anlamlı fark olmayanları birleştirir [@Demsar2006Statistical].
+  Yaklaşık 10'dan fazla veri kümesiyle kullanın.
+  Veri kümesi azsa bunun yerine her birinin sonuçlarını bir tabloda gösterin.
+- **Etki büyüklüğü** (effect size): örneğin doğruluk veya F1 farkı, güven aralığıyla birlikte.
+
+Python'da `scipy.stats` içinde `wilcoxon` ve `friedmanchisquare`, `statsmodels` içinde `mcnemar` vardır.
+:::

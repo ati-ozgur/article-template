@@ -9,3 +9,15 @@
 - **Tuning**: use the validation data, never the test data.
 - **Measures**: the same measures on the same test data for all models, and the time for training and prediction if it matters.
 :::
+
+::: {.advice-tr}
+**Makine öğrenmesi için deney düzeneği**:
+
+- **Veri kümeleri**: hangilerini kullandığınızı söyleyin ve her birinin örnek, öznitelik ve sınıf sayısını verin.
+- **Çalıştırmalar**: eğitim çoğu zaman rastgele sayılar kullanır, örneğin yapay sinir ağının başlangıç ağırlıkları için; bu yüzden her modeli birkaç rastgele sayı tohumuyla eğitin.
+  Yalnızca en iyi tohumu değil, ortalamayı ve yayılımı verin.
+- **Bütçe**: ayarlama için bütün modellere aynı çabayı harcayın, örneğin aynı sayıda ayar deneyin.
+  Ayarlanmış bir modeli varsayılan değerli bir temel modelle karşılaştırmak adil değildir.
+- **Ayarlama**: doğrulama verisini kullanın, test verisini asla kullanmayın.
+- **Ölçüler**: bütün modeller için aynı test verisinde aynı ölçüler ve önemliyse eğitim ve tahmin süresi.
+:::

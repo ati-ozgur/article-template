@@ -12,3 +12,17 @@
 | Runs per instance     | *your value*         |
 
 :::
+
+::: {.advice-tr}
+**Genetik algoritmanın parametreleri**, örnek bir tablo olarak:
+
+| Parametre             | Değer                |
+|-----------------------|----------------------|
+| Popülasyon büyüklüğü  | *sizin değeriniz*    |
+| Nesil sayısı          | *sizin değeriniz*    |
+| Çaprazlama olasılığı  | *sizin değeriniz*    |
+| Mutasyon olasılığı    | *sizin değeriniz*    |
+| Turnuva büyüklüğü     | *sizin değeriniz*    |
+| Elitizm               | *sizin değeriniz*    |
+| Problem örneği başına çalıştırma | *sizin değeriniz* |
+:::

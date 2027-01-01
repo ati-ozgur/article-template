@@ -13,4 +13,17 @@ Use this subsection if an exact method is your contribution, or to measure how g
 - Say up to which size the method works, because this is the reason for a heuristic.
 :::
 
+::: {.advice-tr}
+Kesin yöntem en iyi çözümü bulur ve bunun en iyisi olduğunu kanıtlar, örneğin tam sayılı programlama, kısıt programlama veya dal-sınır (branch and bound).
+Katkınız kesin bir yöntemse veya sezgisel yönteminizin küçük problem örneklerinde ne kadar iyi olduğunu ölçmek istiyorsanız bu alt bölümü kullanın.
+
+- Problem Definition bölümündeki denklemlere gönderme yapın ve burada yalnızca çözücü için değiştirdiklerinizi verin.
+  Örneğin: değişkenlerin en büyüğünün veya çarpımının nasıl doğrusal hale getirildiği.
+- Çözücünün adını, sürümünü ve değiştirdiğiniz bütün ayarları belirtin.
+- **Süre sınırını** verin ve kaç problem örneğinin sonuna kadar çözüldüğünü söyleyin.
+- Çözücü erken durursa en iyi çözümü ile sınırı (bound) arasındaki **farkı** (gap) verin.
+  Böyle bir çözümün en iyi olduğu kanıtlanmamıştır, bu yüzden ona optimal demeyin.
+- Yöntemin hangi büyüklüğe kadar çalıştığını söyleyin, çünkü sezgisel yöntem kullanmanın nedeni budur.
+:::
+
 Exact method here.

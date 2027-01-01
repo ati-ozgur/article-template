@@ -18,4 +18,22 @@ f(x) = \sum_{i=1}^{n} v_i x_i - p \cdot \max\left(0, \sum_{i=1}^{n} w_i x_i - W\
 $$ {#eq-example-fitness}
 :::
 
+::: {.advice-tr}
+Uygunluk fonksiyonu (fitness function) her genoma bir sayı verir ve algoritma çözümleri bu sayıyla karşılaştırır.
+
+- Problem Definition bölümündeki sembollerle, numaralı bir denklem olarak yazın.
+- En büyük mü yoksa en küçük mü yapılmaya çalışıldığını belirtin.
+- Amaç fonksiyonundan nasıl ayrıldığını açıklayın, örneğin cezalar, ağırlıklar veya ölçekleme.
+- Ağırlıkları ve cezaları nasıl seçtiğinizi açıklayın.
+  Ceza çok küçükse en iyi genom geçersiz bir çözüm olabilir.
+- Birden fazla amaç varsa bunların nasıl birleştirildiğini açıklayın veya çok amaçlı bir algoritma kullanın.
+- Sonuçları amaç fonksiyonuyla verin, çünkü okuyucular cezaları yorumlayamaz.
+
+Değerleri $v_i$, ağırlıkları $w_i$ ve kapasitesi $W$ olan sırt çantası probleminde, kapasiteyi aşan her birim için $p$ cezası ödenir:
+
+$$
+f(x) = \sum_{i=1}^{n} v_i x_i - p \cdot \max\left(0, \sum_{i=1}^{n} w_i x_i - W\right)
+$$ {#eq-example-fitness-tr}
+:::
+
 Fitness function here.
