@@ -77,8 +77,13 @@ def latex_files_needed(root: Path, tex: str) -> list[tuple[Path, str]]:
 def report_advice(root: Path) -> None:
     """List the advice left in the text. Journal profiles remove it, so the section may be empty."""
     files = [root / "index.qmd", *sorted((root / "sections").rglob("*.qmd"))]
+    config = (root / "_quarto.yml").read_text(encoding="utf-8")
     left = []
     for path in files:
+        # files without "_" are sections: skip those that are not in the chapters list, e.g. background.qmd
+        name = path.relative_to(root).as_posix()
+        if not path.name.startswith("_") and not re.search(rf"^\s*-\s*{re.escape(name)}\b", config, re.M):
+            continue
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if re.match(r"\s*:{3,}\s*(\{[^}]*\.)?advice", line):
                 left.append(f"{path.relative_to(root)}:{number}")
