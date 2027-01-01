@@ -142,7 +142,7 @@ If you change a key that is already cited, also change it in the text.
 - **PDF figures** are ignored by git, like all PDF files, because scripts normally create them.
   The GitHub workflow does not run these scripts, so it needs the figures in the repository.
   Add a PDF figure with `git add -f images/figure.pdf`.
-- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/methods/_operators.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
+- **Diagrams** can be written as text in a `{mermaid}` block, see the example in `sections/background.qmd` and the [Quarto guide](https://quarto.org/docs/authoring/diagrams.html).
   Set the size with `%%| fig-width:` (in inches).
 
 ### Tables and figures that do not fit

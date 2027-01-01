@@ -13,7 +13,7 @@ Write tables as Markdown pipe tables so that they work in both PDF and Word outp
 You can use <https://www.tablesgenerator.com/markdown_tables> to generate Markdown tables from Excel or CSV data.
 
 **Figures** are written as Markdown images with a label, see @fig-example.
-Diagrams can be written as text with [Mermaid](https://quarto.org/docs/authoring/diagrams.html), see @fig-ga-flow.
+Diagrams can be written as text with [Mermaid](https://quarto.org/docs/authoring/diagrams.html), see the example in `sections/background.qmd`.
 Refer to every table and figure in the text.
 :::
 

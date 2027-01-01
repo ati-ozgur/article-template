@@ -16,19 +16,4 @@ Give the values, e.g. population size and mutation rate, in the experimental set
 Name the library and its version, e.g. Pyevolve3.
 :::
 
-@fig-ga-flow shows the flow of the genetic algorithm.
-
-```{mermaid}
-%%| label: fig-ga-flow
-%%| fig-cap: "Example GA flow"
-%%| fig-width: 2.6
-flowchart TD
-  A([Start]) --> B[Create initial population]
-  B --> C[Evaluate fitness]
-  C --> D{Stop?}
-  D -- No --> E[Selection]
-  E --> F[Crossover]
-  F --> G[Mutation]
-  G --> C
-  D -- Yes --> H([Return best solution])
-```
+Genetic operators here.

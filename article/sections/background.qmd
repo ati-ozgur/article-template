@@ -26,3 +26,20 @@ If the application is not well known, explain it in the Problem Definition secti
 :::
 
 Background here.
+
+@fig-ga-flow shows the flow of the genetic algorithm.
+
+```{mermaid}
+%%| label: fig-ga-flow
+%%| fig-cap: "Example GA flow"
+%%| fig-width: 2.6
+flowchart TD
+  A([Start]) --> B[Create initial population]
+  B --> C[Evaluate fitness]
+  C --> D{Stop?}
+  D -- No --> E[Selection]
+  E --> F[Crossover]
+  F --> G[Mutation]
+  G --> C
+  D -- Yes --> H([Return best solution])
+```
