@@ -4,20 +4,53 @@
 Show what others did about the same problem or with similar methods, and what is still missing.
 The gap that you find here is the reason for your article, and it must agree with the gap in the Introduction.
 
-- **Search** in more than one database, e.g. Scopus, Web of Science, IEEE Xplore, Google Scholar or TR Dizin.
-  Save the search words, the databases and the dates.
-- **Group the articles by topic**, e.g. by problem, by method or by data, and write one paragraph for each group.
-  Do not write one paragraph for each article ("A did this. B did that.").
-- **Compare, do not only summarize**: what do the articles of a group have in common, where do they differ, and what did they not do?
-- **Use a table**, as in @tbl-related-works, with one row for each article and columns for the features that matter in your work.
-  Your own article can be the last row: the table then shows what is new.
-- **End with the gap**: one or two sentences that say what is missing and how your article fills it.
-- Cite recent articles, also from your target journal, and the original source of each method.
-- Be fair to the work of others, and do not write "nobody has done this" but "to the best of our knowledge".
+1. First start the AI literature search.
+   Talk with your advisor about the prompt which will introduce the problem.
+   Use:
 
-**Read at least the abstract, method and results of every article that you cite.**
-AI tools can invent references, or describe real articles wrongly.
-Find every article yourself, e.g. with its DOI, and check that it says what you write about it.
+   - Gemini
+   - Claude
+   - ChatGPT
+
+2. Look at reviews or surveys first if they exists.
+
+3. Look at their common references first.
+   This will be the most similar to your topic.
+
+4. **Search** in more than one database.
+   Start with Google Scholar, search in dergipark of Turkish articles (TR Dizin).
+   Other according to your aim:
+
+   - Scopus
+   - Web of Science
+   - IEEE Xplore
+
+   Save the search words, the databases and the dates.
+
+5. **Group the articles by topic**, e.g. by problem, by method or by data, and write one paragraph for each group.
+
+   Do not write one paragraph for each article ("A did this. B did that.").
+
+   Add the bibtex entries to different files according to your groups (by problem, by method or by data)
+
+6. **Compare, do not only summarize**: what do the articles of a group have in common, where do they differ, and what did they not do?
+
+7. **Use a table**, as in @tbl-related-works, with one row for each article and columns for the features that matter in your work.
+   Your own article can be the last row: the table then shows what is new.
+
+8. **End with the gap**: one or two sentences that say what is missing and how your article fills it.
+   This gap should be first mentioned in the contribution part of your introduction.
+
+9. Cite recent articles, also from your target journal, and the original source of each method.
+
+10. Be fair to the work of others, and do not write "nobody has done this" but "to the best of authors knowledge".
+
+11. **Read at least the abstract, method and results of every article that you cite.**
+
+12. AI tools can invent references, or describe real articles wrongly.
+    Find every article yourself, e.g. with its DOI, and check that it says what you write about it.
+    Check the article in the jabref using DOIs.
+    They should show the same article in their web pages.
 :::
 
 Özgür et al. [@Ozgur2021review] reviewed 90 articles.
