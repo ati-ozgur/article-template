@@ -9,7 +9,7 @@ book:
   chapters:
     - index.qmd # introduction; Quarto books require this file name
     - sections/related-works.qmd
-    # - sections/background.qmd # optional: what readers of the journal need to know first
+    - sections/background.qmd # turn off (put # before the line) for journals about evolutionary computation
     - sections/problem-definition.qmd
     - sections/methods.qmd
     - sections/experimental-results.qmd

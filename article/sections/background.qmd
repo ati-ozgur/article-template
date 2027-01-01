@@ -1,12 +1,15 @@
 # Background {#sec-background}
 
 ::: {.advice-en}
-This section is optional.
-Use it only if readers of your target journal need this knowledge to understand the rest of the article.
+**Warning: turn this section off if your target journal is about evolutionary computation.**
+Its readers already know genetic algorithms.
+To turn it off, put `#` before `- sections/background.qmd` in `_quarto.yml`.
+
+In other journals, explain here what the readers need to know to understand the rest of the article.
 
 - **Journal about your application**, e.g. logistics or health: explain the basics of genetic algorithms briefly, because many readers do not know them.
-- **Journal about evolutionary computation**: do not explain genetic algorithms.
-  Explain the application if it is not well known.
+- **Journal about evolutionary computation**: no Background section.
+  If the application is not well known, explain it in the Problem Definition section.
 
 Look at the recent articles that you found in your target journal: do they have such a section, and what do they explain there?
 
