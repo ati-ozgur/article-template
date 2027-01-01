@@ -44,6 +44,7 @@ PAGES = {
     "journal-finder": ("Journal finders", "Find journals for your article: Elsevier, Springer, IEEE and Wiley."),
     "journal-profiling": ("Journal profiling", "Does the journal fit your article, and what are its rules?"),
     "imrad": ("IMRaD", "The structure of a research article, with figures."),
+    "plagiarism": ("Plagiarism", "What it is, how to avoid it, and why stock sentences are allowed."),
     "tools": ("Tools", "JabRef for references, Tables Generator for tables, Mermaid for diagrams."),
 }
 LANGUAGES = {"en": "English", "tr": "Türkçe"}
@@ -53,6 +54,7 @@ TURKISH = {
     "journal-finder": ("Dergi bulma araçları", "Makaleniz için dergi bulun: Elsevier, Springer, IEEE ve Wiley."),
     "journal-profiling": ("Dergi profili çıkarma", "Dergi makalenize uygun mu ve kuralları neler?"),
     "imrad": ("IMRaD", "Araştırma makalesinin yapısı, şekillerle."),
+    "plagiarism": ("İntihal", "Nedir, nasıl kaçınılır ve kalıp cümleler neden serbesttir."),
     "tools": ("Araçlar", "Kaynaklar için JabRef, tablolar için Tables Generator, diyagramlar için Mermaid."),
     "genetic-algorithm": ("Genetik algoritma", "Genom, uygunluk fonksiyonu ve genetik operatörler."),
     "machine-learning": ("Makine öğrenmesi", "Veri hazırlama, doğrulama, model ve eğitim."),
